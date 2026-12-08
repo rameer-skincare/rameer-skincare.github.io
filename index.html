@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAMEER Skincare | رامير</title>
+<meta name="description" content="منتجات رامير للعناية بالبشرة: اختاري منتجك واطلبيه على الواتساب.">
+<meta property="og:title" content="RAMEER Skincare | رامير">
+<meta property="og:description" content="منتجات رامير للعناية بالبشرة: اختاري منتجك واطلبيه على الواتساب.">
+<meta property="og:image" content="https://rameer-skincare.github.io/images/banner-winter.jpeg">
+<meta property="og:url" content="https://rameer-skincare.github.io/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1d4a2b; --green-2:#2c6640; --cream:#f5efe4; --cream-2:#ebe2d2;
+  --gold:#c6a45a; --ink:#1c2a20; --muted:#6c7368; --white:#fff;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- الهيدر ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--cream-2)}
+.top-in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green)}
+.brand .r{width:42px;height:42px;border-radius:50%;background:var(--green);color:var(--cream);display:grid;place-items:center;font:700 22px Georgia,serif;border:2px solid var(--gold)}
+.brand b{font:700 19px Georgia,serif;letter-spacing:2px;display:block;line-height:1}
+.brand small{font-size:10px;letter-spacing:4px;color:var(--muted)}
+.back{display:none;align-items:center;gap:6px;background:none;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:700}
+.back:hover{background:var(--green);color:var(--cream)}
+.cart-btn{position:relative;background:var(--green);color:var(--cream);border:none;border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.cart-btn:hover{background:var(--green-2)}
+.badge{min-width:22px;height:22px;border-radius:999px;background:var(--gold);color:var(--green);font-size:13px;display:grid;place-items:center;padding:0 6px}
+.badge.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.45)}}
+
+main{max-width:1100px;margin:auto;padding:18px}
+.view{display:none;animation:fade .35s}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- الرئيسية ---------- */
+.hero{border-radius:var(--radius);overflow:hidden;background:var(--white);display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-bottom:26px;box-shadow:0 10px 30px rgba(29,74,43,.08)}
+.hero img{width:100%;height:100%;max-height:420px;object-fit:cover;object-position:center 45%}
+.hero .txt{padding:28px}
+.hero h1{color:var(--green);font-size:34px;line-height:1.3}
+.hero p{color:var(--muted);font-size:18px;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tab{border:1px solid var(--green);background:none;color:var(--green);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:700}
+.tab.on,.tab:hover{background:var(--green);color:var(--cream)}
+.sec-title{color:var(--green);font-size:22px;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.sec-title:after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--gold),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+
+.card{background:var(--white);border-radius:var(--radius);overflow:hidden;cursor:pointer;border:2px solid transparent;
+  transition:transform .3s,box-shadow .3s,border-color .3s;box-shadow:0 4px 14px rgba(29,74,43,.06);outline:none}
+.card .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--cream-2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card .peek{position:absolute;inset:auto 0 0 0;padding:12px;background:linear-gradient(to top,rgba(29,74,43,.9),transparent);
+  color:var(--cream);font-weight:700;text-align:center;opacity:0;transform:translateY(10px);transition:.3s}
+.card .info{padding:12px 14px 14px}
+.card h3{font-size:16px;line-height:1.4;color:var(--ink)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.card .type{font-size:13px;color:var(--muted)}
+.price{color:var(--green);font-weight:800}
+/* لما السهم ييجي على المنتج */
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 16px 34px rgba(29,74,43,.18)}
+.card:hover .ph img,.card:focus-visible .ph img{transform:scale(1.06)}
+.card:hover .peek,.card:focus-visible .peek{opacity:1;transform:none}
+
+/* ---------- صفحة المنتج ---------- */
+.prod{display:grid;grid-template-columns:1fr;gap:22px;max-width:560px;margin:auto}
+.prod .ph{border-radius:var(--radius);overflow:hidden;background:var(--white);box-shadow:0 10px 30px rgba(29,74,43,.1)}
+.prod .ph img{width:100%}
+.prod h2{color:var(--green);font-size:28px;line-height:1.35}
+.prod .en{color:var(--muted);font-size:15px;direction:ltr;text-align:right;margin-top:2px}
+.prod .big-price{font-size:26px;color:var(--green);font-weight:800;margin:10px 0 4px}
+.prod .desc{font-size:17px;margin:12px 0}
+.prod h4{color:var(--green);font-size:17px;margin:18px 0 8px}
+.feat{list-style:none;display:grid;gap:8px}
+.feat li{background:var(--white);border-radius:12px;padding:9px 14px;display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.feat li:before{content:"✦";color:var(--gold)}
+.specs{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--cream-2);border-radius:999px;padding:5px 12px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--cream-2);background:var(--white);border-radius:12px;padding:8px 14px;font-size:15px;direction:ltr}
+.opt.on{border-color:var(--green);background:var(--green);color:var(--cream)}
+.buy{margin-top:22px;background:var(--white);border-radius:var(--radius);padding:16px;display:grid;gap:14px}
+.qty{display:flex;align-items:center;justify-content:space-between}
+.counter{display:flex;align-items:center;border:1.5px solid var(--green);border-radius:999px;overflow:hidden}
+.counter button{width:44px;height:42px;border:none;background:none;font-size:22px;color:var(--green)}
+.counter button:hover{background:var(--cream)}
+.counter span{min-width:40px;text-align:center;font-size:19px;font-weight:800}
+.btn{border:none;border-radius:999px;padding:14px 20px;font-size:17px;font-weight:800;background:var(--green);color:var(--cream);width:100%;transition:.2s}
+.btn:hover{background:var(--green-2)}
+.btn.gold{background:var(--gold);color:var(--green)}
+.btn.ghost{background:none;border:1.5px solid var(--green);color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- السلة ---------- */
+.box{background:var(--white);border-radius:var(--radius);padding:18px;max-width:680px;margin:auto}
+.box h2{color:var(--green);margin-bottom:12px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--cream-2)}
+.line img{width:64px;height:84px;object-fit:cover;border-radius:10px}
+.line .nm{font-weight:700}
+.line .sub{font-size:13px;color:var(--muted)}
+.line .counter button{width:34px;height:34px;font-size:18px}
+.line .counter span{min-width:28px;font-size:16px}
+.rm{background:none;border:none;color:#a14a3a;font-size:13px;margin-top:4px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:var(--green);padding:16px 0}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+
+/* ---------- التشيك أوت ---------- */
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:15px}
+.field input{border:1.5px solid var(--cream-2);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:var(--cream)}
+.field input:focus{outline:none;border-color:var(--green);background:var(--white)}
+.field .err{color:#a14a3a;font-size:13px;display:none}
+.field.bad input{border-color:#a14a3a}.field.bad .err{display:block}
+.summary{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+.summary div{display:flex;justify-content:space-between}
+.send{display:grid;gap:10px}
+.wa{background:#1f8f4e}.wa:hover{background:#17773f}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--green);color:var(--cream);padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 40px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}.hero .txt{padding:20px}.hero h1{font-size:26px}
+  .prod{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card h3{font-size:14px}.brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <button class="back" id="back">→ رجوع</button>
+  <a class="brand" href="#/" id="brand"><span class="r">R</span><span><b>RAMEER</b><small>SKINCARE</small></span></a>
+  <button class="cart-btn" id="cartBtn">🛍️ السلة <span class="badge" id="badge">0</span></button>
+</div></header>
+
+<main>
+  <!-- الرئيسية -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div class="txt">
+        <h1>منتجات رامير<br>للعناية بالبشرة</h1>
+        <p>اختاري المنتج، وأضيفيه للسلة، ونبعتلك الطلب لعند بابك.</p>
+      </div>
+      <img src="images/banner-winter.jpeg" alt="سيرومات رامير">
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="sections"></div>
+  </section>
+
+  <!-- المنتج -->
+  <section class="view" id="v-prod"></section>
+
+  <!-- السلة -->
+  <section class="view" id="v-cart"><div class="box" id="cartBox"></div></section>
+
+  <!-- التشيك أوت -->
+  <section class="view" id="v-checkout"><div class="box" id="coBox"></div></section>
+
+  <footer>RAMEER Skincare</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   الإعدادات: هون بس بتتغيّر الأرقام واللينكات
+   ========================================================= */
+const CONFIG = {
+  whatsapp: "962777688096",  // 0777688096 (أكّده أمير 8/12/2026)
+  instagram: "",             // يوزرنيم إنستغرام بدون @ (لسا ما وصل)
+  currency: "د.أ",
+  defaultPrice: 15
+};
+
+/* =========================================================
+   المنتجات: الكلام مأخوذ من صور رامير نفسها
+   ========================================================= */
+const TYPES = [
+  {id:"serum", name:"سيرومات"},
+  {id:"toner", name:"تونر"},
+  {id:"spf",   name:"واقي شمس"}
+];
+const P = CONFIG.defaultPrice;
+const PRODUCTS = [
+  {id:"vitc", type:"serum", img:"vitamin-c-serum.jpeg", price:P,
+   name:"سيروم فيتامين سي للتفتيح والنضارة", en:"Brightening & Lightening Vitamin C",
+   desc:"حمض الأسكوربيك 10% + حمض الفيروليك 0.5%.",
+   feats:["لجميع أنواع البشرة","للبشرة الباهتة","للشد والتجاعيد","لمكافحة الشيخوخة","للبشرة المحتاجة للترطيب","للون البشرة غير الموحد"],
+   specs:["10% Ascorbic Acid","0.5% Ferulic Acid","30 ml"]},
+  {id:"arbutin", type:"serum", img:"alpha-arbutin-serum.jpeg", price:P,
+   name:"سيروم ألفا أربوتين للبقع والتصبغات", en:"Arbutin 2% + Hyaluronic Acid Brightening Serum",
+   desc:"استعيدي نقاء بشرتك وإشراقتها مع سيروم بيساعد على توحيد اللون وتقليل مظهر البقع الداكنة.",
+   feats:["تفتيح متكامل: بيساعد على تقليل مظهر آثار حب الشباب والكلف","توحيد لون البشرة: بيحسّن مظهر تفاوت اللون وبيعطي نضارة ملحوظة","ترطيب عميق: حمض الهيالورونيك بيرطّب البشرة وبيعطيها ملمس ناعم","الحماية من الشمس: استخدمي واقي شمس ضمن روتينك الصباحي"],
+   specs:["Arbutin 2%","Hyaluronic Acid","30 ml"]},
+  {id:"nia10", type:"serum", img:"niacinamide-10-serum.jpeg", price:P,
+   name:"سيروم النياسيناميد 10% ومركّب فيتامين B", en:"10% Niacinamide & Vitamin B Complex Serum",
+   desc:"سيروم بالنياسيناميد ومركّب فيتامين B للبشرة الدهنية والمسام الواسعة.",
+   feats:["بيساعد على تقليل مظهر المسام الواسعة","بيساعد على توحيد لون البشرة وتقليل مظهر آثار الحبوب","بيدعم حاجز البشرة وبيعطيها مظهر حيوي","بيساعد على توازن إفراز الدهون","مناسب للبشرة الدهنية ذات المسام الواسعة والمعرّضة للحبوب"],
+   specs:["10% Niacinamide","Vitamin B Complex","30 ml"]},
+  {id:"nia5", type:"serum", img:"niacinamide-5-zinc-serum.jpeg", price:P,
+   name:"سيروم النياسيناميد 5% مع الزنك", en:"Niacinamide 5% + Zinc PCA 1%",
+   desc:"سيروم لشد المسام وتفتيح البشرة.",
+   feats:["تحسين مظهر المسام","تقليل ظهور الحبوب","بيوازن الدهون وبيخفّف اللمعة","بيدعم حاجز البشرة وبيهدّي الاحمرار"],
+   specs:["Niacinamide 5%","Zinc PCA 1%","30 ml"]},
+  {id:"hyal", type:"serum", img:"hyaluronic-serum.jpeg", price:P,
+   name:"سيروم الهيالورونيك للترطيب العميق", en:"Hyaluronic Acid 2% + B5 Hydration Serum",
+   desc:"ترطيب عميق بسيروم الهيالورونيك. طريقة الاستخدام: ضعي بضع قطرات على بشرة نظيفة ورطبة قليلاً، وبعدين مرطّبك المفضّل. صباحاً ومساءً.",
+   feats:["بيساعد على ترطيب البشرة بعمق","بيحافظ على نعومة البشرة ونضارتها","بيدعم حاجز البشرة وبيمنع فقدان الرطوبة","مناسب لجميع أنواع البشرة، خاصة الجافة"],
+   specs:["Hyaluronic Acid 2%","B5","30 ml"]},
+  {id:"toner", type:"toner", img:"oil-control-toner.jpeg", price:P,
+   name:"تونر التحكم بالزيوت والمسام", en:"2% BHA Salicylic Acid Oil Control Toner",
+   desc:"بمكوّنات فعّالة لتنقية البشرة ومعالجة المسام.",
+   feats:["بينظّف المسام بعمق","بيقلّل إنتاج الزيوت الزائدة","بيساعد على شد المسام","بيعطي البشرة مظهر أنقى","مناسب للبشرة الدهنية والمختلطة"],
+   specs:["BHA 2% حمض الساليسيليك","200 ml"]},
+  {id:"spf", type:"spf", img:"sunscreen-spf50.jpeg", price:P,
+   name:"واقي شمس SPF 50+", en:"SPF 50+ UVA UVB PA++++",
+   desc:"اختاري واقي الشمس المناسب لبشرتك. اطلبي استشارة من رامير لمعرفة شو بتحتاج بشرتك.",
+   options:["Oily Touch Protection","Blemish Defense","Invisible UV Protection"],
+   feats:["حماية من أشعة UVA و UVB","درجة حماية \u2066PA++++\u2069"],
+   specs:["SPF 50+","UVA UVB"]}
+];
+
+/* =========================================================
+   السلة (بتنحفظ على الجهاز)
+   ========================================================= */
+let cart = JSON.parse(localStorage.getItem("rameer-cart")||"[]");
+const save = () => { localStorage.setItem("rameer-cart", JSON.stringify(cart)); drawBadge(); };
+const byId = id => PRODUCTS.find(p=>p.id===id);
+const money = n => `${n} ${CONFIG.currency}`;
+const count = () => cart.reduce((s,l)=>s+l.qty,0);
+const total = () => cart.reduce((s,l)=>s+l.qty*byId(l.id).price,0);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function drawBadge(bump){ const b=$("#badge"); b.textContent=count(); if(bump){b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");} }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),1800); }
+
+/* ---------- الرئيسية ---------- */
+let activeTab="all";
+function drawHome(){
+  $("#tabs").innerHTML = [{id:"all",name:"الكل"},...TYPES].map(t=>`<button class="tab ${t.id===activeTab?"on":""}" data-t="${t.id}">${t.name}</button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{activeTab=b.dataset.t;drawHome();});
+  const types = activeTab==="all"?TYPES:TYPES.filter(t=>t.id===activeTab);
+  $("#sections").innerHTML = types.map(t=>{
+    const items=PRODUCTS.filter(p=>p.type===t.id);
+    return `<h2 class="sec-title">${t.name}</h2><div class="grid">${items.map(card).join("")}</div>`;
+  }).join("");
+  document.querySelectorAll(".card").forEach(c=>{
+    c.onclick=()=>go("#/p/"+c.dataset.id);
+    c.onkeydown=e=>{if(e.key==="Enter")go("#/p/"+c.dataset.id);};
+  });
+}
+const card = p => `<div class="card" tabindex="0" data-id="${p.id}">
+  <div class="ph"><img src="images/${p.img}" alt="${esc(p.name)}" loading="lazy"><div class="peek">شوفي المنتج ←</div></div>
+  <div class="info"><h3>${esc(p.name)}</h3><div class="row"><span class="type">${TYPES.find(t=>t.id===p.type).name}</span><span class="price">${money(p.price)}</span></div></div>
+</div>`;
+
+/* ---------- المنتج ---------- */
+function drawProduct(id){
+  const p=byId(id); if(!p) return go("#/");
+  let qty=1, opt=p.options?null:"";
+  const v=$("#v-prod");
+  v.innerHTML=`<div class="prod">
+    <div class="ph"><img src="images/${p.img}" alt="${esc(p.name)}"></div>
+    <div>
+      <h2>${esc(p.name)}</h2><div class="en">${esc(p.en)}</div>
+      <div class="big-price">${money(p.price)}</div>
+      <p class="desc">${esc(p.desc)}</p>
+      <h4>الصفات والفوائد</h4>
+      <ul class="feat">${p.feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+      <h4>المكوّنات والحجم</h4>
+      <div class="specs">${p.specs.map(s=>`<span class="chip" dir="auto">${esc(s)}</span>`).join("")}</div>
+      ${p.options?`<h4>اختاري النوع</h4><div class="opts">${p.options.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`:""}
+      <div class="buy">
+        <div class="qty"><b>العدد</b><div class="counter"><button id="minus">−</button><span id="q">1</span><button id="plus">+</button></div></div>
+        <button class="btn" id="add" ${p.options?"disabled":""}>${p.options?"اختاري النوع أول":"إضافة إلى السلة"}</button>
+      </div>
+    </div></div>`;
+  $("#plus").onclick=()=>{qty++;$("#q").textContent=qty;};
+  $("#minus").onclick=()=>{if(qty>1)qty--;$("#q").textContent=qty;};
+  v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    opt=b.dataset.o; v.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===b));
+    const a=$("#add"); a.disabled=false; a.textContent="إضافة إلى السلة";
+  });
+  $("#add").onclick=()=>{
+    const line=cart.find(l=>l.id===p.id&&l.opt===opt);
+    line?line.qty+=qty:cart.push({id:p.id,opt,qty});
+    save(); drawBadge(true); toast(`انضاف ${qty} للسلة ✓`);
+    const a=$("#add"); a.textContent="✓ انضاف! ارجعي للمنتجات من «رجوع» فوق"; a.classList.add("gold");
+    setTimeout(()=>{a.textContent="إضافة إلى السلة";a.classList.remove("gold");},2200);
+  };
+}
+
+/* ---------- السلة ---------- */
+function drawCart(){
+  const b=$("#cartBox");
+  if(!cart.length){ b.innerHTML=`<h2>السلة</h2><div class="empty">السلة فاضية</div><button class="btn ghost" onclick="go('#/')">تصفّحي المنتجات</button>`; return; }
+  b.innerHTML=`<h2>السلة</h2>${cart.map((l,i)=>{const p=byId(l.id);return `<div class="line">
+      <img src="images/${p.img}" alt="">
+      <div><div class="nm">${esc(p.name)}</div>${l.opt?`<div class="sub" dir="ltr" style="text-align:right">${esc(l.opt)}</div>`:""}<div class="sub">${money(p.price)} للحبة</div><button class="rm" data-i="${i}">إزالة</button></div>
+      <div style="display:grid;gap:6px;justify-items:end"><div class="counter"><button data-m="${i}">−</button><span>${l.qty}</span><button data-p="${i}">+</button></div><b class="price">${money(p.price*l.qty)}</b></div>
+    </div>`;}).join("")}
+    <div class="total"><span>المجموع</span><span>${money(total())}</span></div>
+    <div class="send"><button class="btn" onclick="go('#/checkout')">إتمام الطلب (Check out)</button><button class="btn ghost" onclick="go('#/')">إضافة منتجات تانية</button></div>`;
+  b.querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>{cart[x.dataset.p].qty++;save();drawCart();});
+  b.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>{const l=cart[x.dataset.m];l.qty>1?l.qty--:cart.splice(x.dataset.m,1);save();drawCart();});
+  b.querySelectorAll(".rm").forEach(x=>x.onclick=()=>{cart.splice(x.dataset.i,1);save();drawCart();});
+}
+
+/* ---------- التشيك أوت ---------- */
+function drawCheckout(){
+  if(!cart.length) return go("#/cart");
+  const b=$("#coBox");
+  b.innerHTML=`<h2>معلومات التوصيل</h2>
+    <div class="summary">${cart.map(l=>{const p=byId(l.id);return `<div><span>${esc(p.name)}${l.opt?" ("+esc(l.opt)+")":""} × ${l.qty}</span><span>${money(p.price*l.qty)}</span></div>`;}).join("")}
+      <div style="margin-top:6px;font-weight:800;color:var(--green)"><span>المجموع</span><span>${money(total())}</span></div></div>
+    <div class="field" id="f-name"><label>الاسم</label><input id="name" autocomplete="name"><span class="err">اكتبي الاسم</span></div>
+    <div class="field" id="f-phone"><label>رقم التلفون</label><input id="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" dir="ltr" style="text-align:right" autocomplete="tel"><span class="err">رقم التلفون لازم يكون 10 أرقام ويبلّش بـ 07</span></div>
+    <div class="field" id="f-area"><label>المنطقة (للتوصيل)</label><input id="area" placeholder="مثلاً: خلدا، الصويفية…"><span class="err">اكتبي المنطقة</span></div>
+    <div class="field" id="f-mark"><label>أقرب معلم</label><input id="mark" placeholder="مثلاً: قرب مسجد…، بجانب صيدلية…"><span class="err">اكتبي أقرب معلم</span></div>
+    <div class="send">
+      <button class="btn wa" id="sendWa">إرسال الطلب على الواتساب</button>
+      ${CONFIG.instagram?`<button class="btn ghost" id="sendIg">إرسال الطلب على الإنستغرام</button>`:""}
+    </div>`;
+  const saved=JSON.parse(localStorage.getItem("rameer-info")||"{}");
+  ["name","phone","area","mark"].forEach(k=>{ if(saved[k]) $("#"+k).value=saved[k]; });
+  $("#sendWa").onclick=()=>{ const m=msg(); if(m) window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`,"_blank"); };
+  if(CONFIG.instagram) $("#sendIg").onclick=async()=>{ const m=msg(); if(!m) return;
+    try{await navigator.clipboard.writeText(m);}catch(e){}
+    toast("الطلب انسخ، الصقيه بالرسالة"); setTimeout(()=>window.open(`https://ig.me/m/${CONFIG.instagram}`,"_blank"),900); };
+}
+function msg(){
+  const v=k=>$("#"+k).value.trim(); let ok=true;
+  const check=(k,cond)=>{ $("#f-"+k).classList.toggle("bad",!cond); if(!cond) ok=false; };
+  const phone=v("phone").replace(/[\s-]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  check("name",v("name")); check("phone",/^07\d{8}$/.test(phone)); check("area",v("area")); check("mark",v("mark"));
+  if(!ok) return null;
+  localStorage.setItem("rameer-info",JSON.stringify({name:v("name"),phone,area:v("area"),mark:v("mark")}));
+  return [
+    "طلب جديد من متجر رامير 🌿","",
+    `الاسم: ${v("name")}`, `التلفون: ${phone}`, `المنطقة: ${v("area")}`, `أقرب معلم: ${v("mark")}`,"",
+    "الطلب:",
+    ...cart.map(l=>{const p=byId(l.id);return `• ${p.name}${l.opt?" ("+l.opt+")":""} × ${l.qty} = ${money(p.price*l.qty)}`;}),"",
+    `المجموع: ${money(total())}`
+  ].join("\n");
+}
+
+/* ---------- التنقّل ---------- */
+function go(h){ location.hash=h; }
+function route(){
+  const h=location.hash||"#/";
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  $("#back").style.display = (h==="#/"||h==="#")?"none":"flex";
+  if(h.startsWith("#/p/")){ drawProduct(h.slice(4)); $("#v-prod").classList.add("on"); }
+  else if(h==="#/cart"){ drawCart(); $("#v-cart").classList.add("on"); }
+  else if(h==="#/checkout"){ drawCheckout(); $("#v-checkout").classList.add("on"); }
+  else { drawHome(); $("#v-home").classList.add("on"); }
+  window.scrollTo({top:0});
+}
+$("#back").onclick=()=>{ const h=location.hash; if(h==="#/checkout") go("#/cart"); else go("#/"); };
+$("#cartBtn").onclick=()=>go("#/cart");
+window.addEventListener("hashchange",route);
+drawBadge(); route();
+</script>
+</body>
+</html>
