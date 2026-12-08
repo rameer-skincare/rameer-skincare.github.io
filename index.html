@@ -347,12 +347,33 @@ function msg(){
   check("name",v("name")); check("phone",/^07\d{8}$/.test(phone)); check("area",v("area")); check("mark",v("mark"));
   if(!ok) return null;
   localStorage.setItem("rameer-info",JSON.stringify({name:v("name"),phone,area:v("area"),mark:v("mark")}));
+  // رقم الطلب: من التاريخ والوقت (مثلاً R-0812-2130)
+  const d=new Date(), z=n=>String(n).padStart(2,"0");
+  const orderNo=`R-${z(d.getDate())}${z(d.getMonth()+1)}-${z(d.getHours())}${z(d.getMinutes())}`;
+  const nums=["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"];
+  const line="━━━━━━━━━━━━━━";
+  const items=cart.map((l,i)=>{const p=byId(l.id);
+    return `${nums[i]||(i+1)+"."} *${p.name}*${l.opt?`\n      النوع: ${l.opt}`:""}\n      الكمية: ${l.qty} × ${money(p.price)} = *${money(p.price*l.qty)}*`;});
   return [
-    "طلب جديد من متجر رامير 🌿","",
-    `الاسم: ${v("name")}`, `التلفون: ${phone}`, `المنطقة: ${v("area")}`, `أقرب معلم: ${v("mark")}`,"",
-    "الطلب:",
-    ...cart.map(l=>{const p=byId(l.id);return `• ${p.name}${l.opt?" ("+l.opt+")":""} × ${l.qty} = ${money(p.price*l.qty)}`;}),"",
-    `المجموع: ${money(total())}`
+    "🌿 *طلب جديد | RAMEER Skincare*",
+    `🧾 رقم الطلب: ${orderNo}`,
+    line,
+    "👤 *معلومات التواصل*",
+    `الاسم: ${v("name")}`,
+    `التلفون: ${phone}`,
+    "",
+    "📍 *عنوان التوصيل*",
+    `المنطقة: ${v("area")}`,
+    `أقرب معلم: ${v("mark")}`,
+    line,
+    "🛍️ *الطلب*",
+    "",
+    items.join("\n\n"),
+    line,
+    `📦 عدد القطع: ${count()}`,
+    `💰 *المجموع: ${money(total())}*`,
+    line,
+    "شكراً لاختيارك رامير 🤍"
   ].join("\n");
 }
 
