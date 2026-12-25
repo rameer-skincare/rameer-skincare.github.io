@@ -380,6 +380,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= الفيلم: بيشتغل لحاله ================= */
 const story = $("#story"), media = $("#media"), vid = $("#vid"), rep = $("#replay");
+const SPEED = 1.3; vid.defaultPlaybackRate = SPEED; vid.playbackRate = SPEED;
+["loadedmetadata","play"].forEach(e => vid.addEventListener(e, () => { vid.playbackRate = SPEED; }));
 let VW = innerWidth, VH = innerHeight, t = 0;
 addEventListener("resize", () => { VW = innerWidth; VH = innerHeight; });
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
