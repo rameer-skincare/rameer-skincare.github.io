@@ -169,6 +169,7 @@ body.pvopen{overflow:hidden}
 .pv .back{position:fixed;top:max(14px,calc(var(--u)*18));right:max(16px,calc(var(--u)*28));z-index:36;height:40px;padding:0 18px;border-radius:99px;background:#fff;box-shadow:0 4px 18px rgba(28,42,32,.1);font-size:14px;font-weight:500}
 .pv .ph{border-radius:16px;overflow:hidden;background:#e7dfd1;box-shadow:0 10px 30px rgba(28,42,32,.08)}
 .pv .ph img{display:block;width:100%}
+.pv .phs{display:grid;gap:16px}
 .pv h2{font-weight:500;font-size:30px;line-height:1.3}
 .pv .en{font-family:"Inter Tight";color:var(--ink2);font-size:14px;direction:ltr;text-align:right;margin-top:4px}
 .pv .pr{font-size:26px;font-weight:500;margin:14px 0 6px}
@@ -287,7 +288,7 @@ body.bagopen .panel{transform:none}
 <section id="shop" aria-label="المتجر">
   <div class="wrap">
     <div class="prod">
-      <div class="card rv" data-open="arbutin" role="img" aria-label="سيروم ألفا أربوتين من The Purest Solutions" style="background-image:url(images/card.jpg);background-size:auto 112%;background-position:24% 60%"></div>
+      <div class="card rv" data-open="arbutin" role="img" aria-label="سيروم ألفا أربوتين من The Purest Solutions" style="background-image:url(images/water/arbutin.jpg);background-size:cover;background-position:50% 50%"></div>
       <div class="info">
         <div class="eyebrow rv" style="transition-delay:.08s">المتجر</div>
         <h1 class="rv" data-open="arbutin" style="transition-delay:.14s">سيروم ألفا <b>أربوتين</b></h1>
@@ -313,7 +314,7 @@ body.bagopen .panel{transform:none}
       <h2 class="rv">اختاري روتينك</h2>
       <div class="grid" id="grid"></div>
     </div>
-    <footer class="rv"><div class="wm">RAMEER</div><small>نسخة تجربة، مش منشورة</small></footer>
+    <footer class="rv"><div class="wm">RAMEER</div><small>RAMEER Skincare · The Purest Solutions</small></footer>
   </div>
 </section>
 
@@ -334,40 +335,40 @@ const CONFIG = { whatsapp:"962777688096", currency:"د.أ", defaultPrice:15 };
 const P = CONFIG.defaultPrice;
 /* كل منتج بشرحه وصفاته، منسوخ من المتجر الحي */
 const PRODUCTS = [
-  {id:"vitc", type:"serum", img:"vitamin-c-serum.jpeg", price:P,
+  {id:"vitc", photo:"water/vitc.jpg", type:"serum", img:"vitamin-c-serum.jpeg", price:P,
    name:"سيروم فيتامين سي للتفتيح والنضارة", en:"Brightening & Lightening Vitamin C",
    desc:"حمض الأسكوربيك 10% + حمض الفيروليك 0.5%.",
    feats:["لجميع أنواع البشرة","للبشرة الباهتة","للشد والتجاعيد","لمكافحة الشيخوخة","للبشرة المحتاجة للترطيب","للون البشرة غير الموحد"],
    specs:["10% Ascorbic Acid","0.5% Ferulic Acid","30 ml"]},
-  {id:"arbutin", type:"serum", img:"alpha-arbutin-serum.jpeg", price:P,
+  {id:"arbutin", photo:"water/arbutin.jpg", type:"serum", img:"alpha-arbutin-serum.jpeg", price:P,
    name:"سيروم ألفا أربوتين للبقع والتصبغات", en:"Arbutin 2% + Hyaluronic Acid Brightening Serum",
    desc:"استعيدي نقاء بشرتك وإشراقتها مع سيروم بيساعد على توحيد اللون وتقليل مظهر البقع الداكنة.",
    feats:["تفتيح متكامل: بيساعد على تقليل مظهر آثار حب الشباب والكلف","توحيد لون البشرة: بيحسّن مظهر تفاوت اللون وبيعطي نضارة ملحوظة","ترطيب عميق: حمض الهيالورونيك بيرطّب البشرة وبيعطيها ملمس ناعم","الحماية من الشمس: استخدمي واقي شمس ضمن روتينك الصباحي"],
    specs:["Arbutin 2%","Hyaluronic Acid","30 ml"]},
-  {id:"nia10", type:"serum", img:"niacinamide-10-serum.jpeg", price:P,
+  {id:"nia10", photo:"water/nia10.jpg", type:"serum", img:"niacinamide-10-serum.jpeg", price:P,
    name:"سيروم النياسيناميد 10% ومركّب فيتامين B", en:"10% Niacinamide & Vitamin B Complex Serum",
    desc:"سيروم بالنياسيناميد ومركّب فيتامين B للبشرة الدهنية والمسام الواسعة.",
    feats:["بيساعد على تقليل مظهر المسام الواسعة","بيساعد على توحيد لون البشرة وتقليل مظهر آثار الحبوب","بيدعم حاجز البشرة وبيعطيها مظهر حيوي","بيساعد على توازن إفراز الدهون","مناسب للبشرة الدهنية ذات المسام الواسعة والمعرّضة للحبوب"],
    specs:["10% Niacinamide","Vitamin B Complex","30 ml"]},
-  {id:"nia5", type:"serum", img:"niacinamide-5-zinc-serum.jpeg", price:P,
+  {id:"nia5", photo:"water/nia5.jpg", type:"serum", img:"niacinamide-5-zinc-serum.jpeg", price:P,
    name:"سيروم النياسيناميد 5% مع الزنك", en:"Niacinamide 5% + Zinc PCA 1%",
    desc:"سيروم لشد المسام وتفتيح البشرة.",
    feats:["تحسين مظهر المسام","تقليل ظهور الحبوب","بيوازن الدهون وبيخفّف اللمعة","بيدعم حاجز البشرة وبيهدّي الاحمرار"],
    specs:["Niacinamide 5%","Zinc PCA 1%","30 ml"]},
-  {id:"hyal", type:"serum", img:"hyaluronic-serum.jpeg", price:P,
+  {id:"hyal", photo:"water/hyal.jpg", type:"serum", img:"hyaluronic-serum.jpeg", price:P,
    name:"سيروم الهيالورونيك للترطيب العميق", en:"Hyaluronic Acid 2% + B5 Hydration Serum",
    desc:"ترطيب عميق بسيروم الهيالورونيك. طريقة الاستخدام: ضعي بضع قطرات على بشرة نظيفة ورطبة قليلاً، وبعدين مرطّبك المفضّل. صباحاً ومساءً.",
    feats:["بيساعد على ترطيب البشرة بعمق","بيحافظ على نعومة البشرة ونضارتها","بيدعم حاجز البشرة وبيمنع فقدان الرطوبة","مناسب لجميع أنواع البشرة، خاصة الجافة"],
    specs:["Hyaluronic Acid 2%","B5","30 ml"]},
-  {id:"toner", type:"toner", img:"oil-control-toner.jpeg", price:P,
+  {id:"toner", photo:"water/toner.jpg", type:"toner", img:"oil-control-toner.jpeg", price:P,
    name:"تونر التحكم بالزيوت والمسام", en:"2% BHA Salicylic Acid Oil Control Toner",
    desc:"بمكوّنات فعّالة لتنقية البشرة ومعالجة المسام.",
    feats:["بينظّف المسام بعمق","بيقلّل إنتاج الزيوت الزائدة","بيساعد على شد المسام","بيعطي البشرة مظهر أنقى","مناسب للبشرة الدهنية والمختلطة"],
    specs:["BHA 2% حمض الساليسيليك","200 ml"]},
-  {id:"spf", type:"spf", img:"sunscreen-spf50.jpeg", price:P,
+  {id:"spf", photo:"water/spf.jpg", type:"spf", img:"sunscreen-spf50.jpeg", price:P,
    name:"واقي شمس SPF 50+", en:"SPF 50+ UVA UVB PA++++",
    desc:"اختاري واقي الشمس المناسب لبشرتك. اطلبي استشارة من رامير لمعرفة شو بتحتاج بشرتك.",
-   options:["Oily Touch Protection","Blemish Defense","Invisible UV Protection"],
+   options:["Dry-Touch Protection","Blemish Defense","Invisible UV Protection"],
    feats:["حماية من أشعة UVA و UVB","درجة حماية \u2066PA++++\u2069"],
    specs:["SPF 50+","UVA UVB"]}
 ];
@@ -453,7 +454,7 @@ $("#heroAdd").onclick = () => { add("arbutin"); document.getElementById("shop").
 document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => add(b.dataset.add));
 $("#grid").innerHTML = PRODUCTS.map((p, i) => `
   <div class="item rv" style="transition-delay:${(i % 4) * .08}s">
-    <div class="ph" data-open="${p.id}" style="background-image:url(images/${p.img})" role="img" aria-label="${esc(p.name)}"></div>
+    <div class="ph" data-open="${p.id}" style="background-image:url(images/${p.photo||p.img})" role="img" aria-label="${esc(p.name)}"></div>
     <h4 data-open="${p.id}">${esc(p.name)}</h4>
     ${p.options ? `<select data-opt="${p.id}" aria-label="النوع">${p.options.map(o => `<option>${esc(o)}</option>`).join("")}</select>` : ""}
     <div class="row"><span class="pr">${money(p.price)}</span><button class="add" data-g="${p.id}">أضيفي</button></div>
@@ -466,7 +467,7 @@ function showProd(id){
   const p = byId(id); if (!p) return closeProd();
   let qty = 1;
   $("#pvIn").innerHTML = `
-    <div class="ph"><img src="images/${p.img}" alt="${esc(p.name)}"></div>
+    <div class="phs"><div class="ph"><img src="images/${p.photo||p.img}" alt="${esc(p.name)}"></div>${p.photo?`<div class="ph"><img src="images/${p.img}" alt="${esc(p.name)} من رامير" loading="lazy"></div>`:""}</div>
     <div>
       <h2>${esc(p.name)}</h2><div class="en">${esc(p.en)}</div>
       <div class="pr">${money(p.price)}</div>
@@ -496,7 +497,7 @@ function drawBag(){
   const body = $("#bagBody");
   if (!cart.length){ body.innerHTML = `<div class="empty">سلّتك فاضية</div>`; return; }
   body.innerHTML = cart.map((l, i) => { const p = byId(l.id); return `
-    <div class="line"><div class="ph" style="background-image:url(images/${p.img})"></div>
+    <div class="line"><div class="ph" style="background-image:url(images/${p.photo||p.img})"></div>
       <div><div class="nm">${esc(p.name)}</div>${l.opt ? `<div class="sub" dir="ltr" style="text-align:right">${esc(l.opt)}</div>` : ""}<div class="sub">${money(p.price)} للحبة</div></div>
       <div class="qty"><button data-m="${i}">−</button><span>${l.qty}</span><button data-p="${i}">+</button></div></div>`; }).join("") + `
     <div class="tot"><span>المجموع</span><span>${money(total())}</span></div>
