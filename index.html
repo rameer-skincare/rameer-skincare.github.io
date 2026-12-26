@@ -10,10 +10,18 @@
 <meta property="og:image" content="https://rameer-skincare.github.io/images/banner-winter.jpeg">
 <meta property="og:url" content="https://rameer-skincare.github.io/">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/tajawal-arabic-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 300 600; font-display: swap; src: url(fonts/inter-tight-latin-300-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/tajawal-arabic-300.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/tajawal-latin-300.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/tajawal-arabic-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/tajawal-latin-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-arabic-500.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/tajawal-latin-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/tajawal-arabic-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/tajawal-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* نسخة تجربة: نفس فكرة برومبت LUMÉ (فيديو بيمشي مع السكرول + قسم متجر)، على إعلان رامير ومنتجاتها */
 :root{
   --ink:#1c2a20; --ink2:#5d665a; --cream:#f5efe4; --section:#f7f3ea; --stage:#0d1f15;
@@ -439,22 +447,58 @@ body.bagopen .panel{transform:none}
   .all h2{font-size:23px}
 }
 @media (min-width:600px) and (max-width:820px),(min-width:600px) and (orientation:portrait){ .copy{height:120px} .h-desc,.chap h2{font-size:28px} }
+/* ---------- v16: one full-width header with the logo, bigger products on computers, one heading ---------- */
+:root{--nh:58px;--sh:58px;--hh:calc(var(--nh) + var(--sh));--top:var(--hh)}
+.nav{top:0;left:0;right:0;transform:none;height:var(--nh);padding:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:block;pointer-events:none}
+.logo{position:absolute;left:50%;top:0;height:var(--nh);transform:translateX(-50%);display:flex;direction:ltr;align-items:center;gap:9px;padding:0 10px;pointer-events:auto;transition:transform .3s var(--ease),opacity .2s}
+.logo img{display:block;height:40px;width:auto} .logo img+img{height:19px;margin-top:5px}
+.bag{position:absolute;left:max(12px,calc((100% - 1240px)/2 - 10px));top:7px;width:44px;height:44px;pointer-events:auto;transition:top .3s var(--ease)}
+.bag svg{width:24px;height:24px} .badge{top:2px;left:0;min-width:18px;height:18px;font-size:11px;line-height:18px}
+.cbar{height:var(--hh);padding-top:calc(var(--nh) + 4px);transition:height .3s var(--ease),padding-top .3s var(--ease)}
+#ctabs{transition:margin-left .3s var(--ease)}
+#boxes,#shop{scroll-margin-top:var(--hh)}
+.tight .logo{transform:translate(-50%,-110%);opacity:0;pointer-events:none}
+.tight .cbar{height:var(--sh);padding-top:8px} .tight .bag{top:7px}
+.badge.zero{display:none}
+.flogo{display:block;width:104px;height:auto;margin:0 auto}
+.gh,.all h2{font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.35}
+.all h2{margin:0} #grid{margin-top:14px} #grid .gh{margin-top:26px;padding-bottom:10px} #grid .gh:first-child{margin-top:0}
+.all:has(#gTitle[hidden]) #grid{margin-top:0}
+@media (min-width:821px) and (orientation:landscape){
+  .wrap{width:min(1240px,calc(100% - 96px))} .band .wrap{width:min(1080px,calc(100% - 96px))}
+  .grid{gap:26px 24px} .item h4{font-size:16px;min-height:1.4em} .item .ln{font-size:14px} .item .pr{font-size:17px} .add{height:40px;padding:0 20px;font-size:14px}
+}
+@media (max-width:820px),(orientation:portrait){
+  :root{--nh:52px;--sh:58px}
+  .logo img{height:36px} .logo img+img{height:17px}
+  .bag{left:8px;top:4px}
+  .tight #ctabs{max-width:calc(100% - 54px);margin:0 0 0 52px;padding-left:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px);mask-image:linear-gradient(to right,transparent,#000 16px)}
+  #shop{padding-top:16px}
+}
+/* ---------- v17: clearer titles ---------- */
+.item{gap:6px}
+#grid .item h4{min-height:0;margin-top:4px;line-height:1.35;font-weight:400}
+.item h4 b{display:block;font-weight:700;font-size:16.5px;color:#14231a}
+.item h4 span{display:block;font-size:14px;color:var(--ink)}
+.item .ln{color:#656c61;font-size:13px;line-height:1.55}
+.item .pr{font-weight:700;font-size:16px;color:#14231a}
+#grid .gh,.all #gTitle{font-weight:700;font-size:26px;color:#14231a}
+#grid .gh{margin-top:44px;padding-bottom:12px} #grid .gh:first-child{margin-top:4px}
+@media (min-width:821px) and (orientation:landscape){
+  .item h4 b{font-size:19px} .item h4 span{font-size:15.5px} .item .ln{font-size:14px} .item .pr{font-size:18px}
+  #grid .gh,.all #gTitle{font-size:32px} #grid .gh{margin-top:56px} #grid .gh:first-child{margin-top:6px}
+}
+@media (max-width:359px){ .item h4 b{font-size:15px} .item h4 span{font-size:13px} }
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="القائمة">
-  <a class="wm" href="#story">RAMEER</a>
-  <div class="links">
-    <a href="#" data-t="2.1">القطرة</a>
-    <a href="#" data-t="6.6">الاستعمال</a>
-    <a href="#shop">المنتجات</a>
-  </div>
+  <a class="logo" href="#story" aria-label="رامير، أول الصفحة"><img src="images/logo/mark.webp" alt="" width="171" height="180"><img src="images/logo/word.webp" alt="RAMEER" width="295" height="72"></a>
   <button class="bag" id="bagBtn" aria-label="السلة">
     <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
-    <span class="badge" id="badge">0</span>
+    <span class="badge zero" id="badge">0</span>
   </button>
-  <a class="pill dark" href="#shop">تسوّقي</a>
 </nav>
 <div class="cbar" id="cbar"><div class="tabs" id="ctabs" role="group" aria-label="التصنيفات"></div></div>
 
@@ -511,8 +555,7 @@ body.bagopen .panel{transform:none}
 <section id="shop" aria-label="المتجر">
   <div class="wrap">
     <div class="all" id="all">
-      <div class="eyebrow" id="gEye" hidden>كل المنتجات</div>
-      <h2 id="gTitle">اختاري روتينك</h2>
+      <h2 id="gTitle" hidden></h2>
       <div class="grid" id="grid"></div>
     </div>
   </div>
@@ -527,7 +570,7 @@ body.bagopen .panel{transform:none}
       <div class="rv" style="transition-delay:.1s"><small>02</small><h3>The Purest Solutions</h3><p>كل المنتجات من الماركة نفسها.</p></div>
       <div class="rv" style="transition-delay:.2s"><small>03</small><h3>طلب برسالة وحدة</h3><p>اختاري، وابعتي طلبك على الواتساب.</p></div>
     </div>
-    <footer class="rv"><div class="wm">RAMEER</div><small>RAMEER Skincare · The Purest Solutions</small></footer>
+    <footer class="rv"><img class="flogo" src="images/logo/full.webp" alt="RAMEER Skincare" width="313" height="420" loading="lazy"><small>RAMEER Skincare · The Purest Solutions</small></footer>
   </div>
 </section>
 
@@ -749,8 +792,6 @@ vid.addEventListener("ended", film);
 ptog.onclick = () => { held = !held; film(); };
 new IntersectionObserver(e => { inView = e[0].isIntersecting; film(); }, { threshold:.25 }).observe(media);
 new MutationObserver(film).observe(document.body, { attributes:true, attributeFilter:["class"] });
-function playAt(x){ scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); held = false; vid.currentTime = x; inView = true; film(); }
-document.querySelectorAll("[data-t]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); playAt(+a.dataset.t); }));
 film(); ["pointerdown","touchstart"].forEach(e => addEventListener(e, () => { if (vid.paused && !vid.ended && !held) film(); }, { once: true }));
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("on")));
 setTimeout(() => document.body.classList.add("on"), 1500);
@@ -763,7 +804,7 @@ const count = () => cart.reduce((s, l) => s + l.qty, 0);
 const total = () => cart.reduce((s, l) => s + l.qty * byId(l.id).price, 0);
 function save(bump){
   localStorage.setItem("rameer-trial-cart", JSON.stringify(cart));
-  const bd = $("#badge"); bd.textContent = count();
+  const bd = $("#badge"); bd.textContent = count(); bd.classList.toggle("zero", !count());
   if (bump){ bd.classList.remove("bump"); void bd.offsetWidth; bd.classList.add("bump"); }
   drawBag();
 }
@@ -774,7 +815,7 @@ function add(id, opt){
 }
 $("#heroPrice").textContent = money(byId("arbutin").price);
 if ($("#mainPrice")) $("#mainPrice").textContent = money(byId("arbutin").price);
-$("#heroAdd").onclick = () => { add("arbutin"); document.getElementById("shop").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+$("#heroAdd").onclick = () => { add("arbutin"); go($("#shop")); };
 document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => add(b.dataset.add));
 const TYPES = [["serum","سيرومات"],["toner","تونر"],["cleanser","غسول"],["spf","حماية من الشمس"]];
 let cat = "all";
@@ -809,10 +850,20 @@ const LINES = {
  spfinv:"بيحمي وبيرطّب، للبشرة الناشفة.",
  spfblem:"فيه لون خفيف، بيوحّد وبيحمي."
 };
+/* card title in two lines: what it is (bold) + what it is for; the full name stays in the product page and the order */
+const SHORT = {
+ vitc:["سيروم فيتامين سي","للتفتيح والنضارة"], arbutin:["سيروم ألفا أربوتين","للبقع والتصبغات"],
+ nia10:["سيروم النياسيناميد","10% ومركّب فيتامين B"], nia5:["سيروم النياسيناميد","5% مع الزنك"],
+ hyal:["سيروم الهيالورونيك","للترطيب العميق"], retinol:["سيروم الريتينول","1% مع السيراميد"],
+ toner:["تونر التحكم","بالزيوت والمسام"], pha:["تونر التنعيم","والإشراقة"], glycolic:["تونر التقشير","والتنقية"],
+ cleanser:["غسول الوجه","المرطّب اللطيف"], bb:["بي بي كريم","لتوحيد اللون","SPF 50"],
+ spfdry:["واقي شمس","بدون لمعة","SPF 50+"], spfinv:["واقي شمس مرطّب","","SPF 50+"], spfblem:["واقي شمس ملوّن","","SPF 50+"]
+};
+const title = p => { const [a,b,c] = SHORT[p.id] || [p.name,""]; return `<b>${esc(a)}</b> <span>${esc(b)}${b && c ? " · " : ""}${c ? `<bdi dir="ltr">${c}</bdi>` : ""}</span>`; };
 const itemHTML = p => `
   <div class="item">
     <div class="ph" data-open="${p.id}" style="background-image:url(images/${p.photo||p.img})" role="img" aria-label="${esc(p.name)}">${PICKS.includes(p.id)?`<span class="bs"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>الأكثر مبيعاً</span>`:""}</div>
-    <h4 data-open="${p.id}">${esc(p.name)}</h4>
+    <h4 data-open="${p.id}">${title(p)}</h4>
     <p class="ln">${esc(LINES[p.id]||"")}</p>
     ${p.options ? `<select data-opt="${p.id}" aria-label="النوع">${p.options.map(o => `<option>${esc(o)}</option>`).join("")}</select>` : ""}
     <div class="row"><span class="pr">${money(p.price)}</span><button class="add" data-g="${p.id}">أضيفي</button></div>
@@ -827,7 +878,25 @@ document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
 });
 document.querySelectorAll("#grid [data-open]").forEach(el => el.onclick = () => openProd(el.dataset.open));
 }
-const go = el => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+/* phone: going down hides the logo row, going up brings it back */
+const phone = matchMedia("(max-width:820px),(orientation:portrait)"), H = k => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k));
+let lastY = scrollY, hold = 0;
+const tight = v => document.body.classList.toggle("tight", v && phone.matches);
+const barH = () => document.body.classList.contains("tight") ? H("--sh") : H("--nh") + H("--sh");
+function go(el){ // the target lands right under the bar, whichever height the bar will have
+  const y = el.getBoundingClientRect().top + scrollY, down = y - barH() > scrollY + 4, up = y - barH() < scrollY - 4;
+  if (down) tight(true); else if (up) tight(false);
+  hold = performance.now() + 1200; lastY = y - barH(); scrollTo({ top: y - barH(), behavior: reduce ? "auto" : "smooth" });
+}
+addEventListener("scroll", () => {
+  if (performance.now() < hold){ if (Math.abs(scrollY - lastY) < 2) hold = 0; return; }
+  if (scrollY < 40) tight(false); else if (Math.abs(scrollY - lastY) > 8) tight(scrollY > lastY); else return;
+  lastY = scrollY;
+}, { passive:true });
+phone.addEventListener("change", () => tight(false));
+$(".nav").addEventListener("focusin", e => { if (e.target.matches(".logo")) tight(false); });
+$(".logo").onclick = e => { e.preventDefault(); tight(false); lastY = 0; hold = performance.now() + 1200; scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); };
+document.querySelectorAll('a[href="#shop"]').forEach(a => a.onclick = e => { e.preventDefault(); go($("#shop")); });
 let spot = ""; // "boxes" while the boxes are on screen
 const CHIPS = [["all","الكل",PRODUCTS.filter(p => p.type!=="box").length],["boxes","البوكسات",BOXES.length],...CONCERNS.map(c => [c[0],c[1],c[2].length])];
 $("#ctabs").innerHTML = CHIPS.map(c => `<button data-cc="${c[0]}">${c[1]}<small>${c[2]}</small></button>`).join("");
@@ -840,11 +909,11 @@ function drawConcerns(){
 chips.forEach(b => b.onclick = () => {
   if (b.dataset.cc==="boxes") return go($("#boxes"));
   const c = CONCERNS.find(x => x[0]===b.dataset.cc); cat = b.dataset.cc; spot = "";
-  $("#gEye").textContent = c ? "حسب مشكلة البشرة" : "كل المنتجات"; $("#gEye").hidden = !c; $("#gTitle").textContent = c ? c[1] : "اختاري روتينك";
+  $("#gTitle").textContent = c ? c[1] : ""; $("#gTitle").hidden = !c;
   drawGrid(); drawConcerns(); go($("#shop"));
 });
 function where(){ // strip is clear over the film, solid over the shop, and follows what is on screen
-  const hh = $("#cbar").offsetHeight, x = $("#boxes").getBoundingClientRect(), mid = hh + (innerHeight - hh) * .45;
+  const hh = barH(), x = $("#boxes").getBoundingClientRect(), mid = hh + (innerHeight - hh) * .45;
   const s2 = x.top < mid && x.bottom > mid ? "boxes" : "";
   if (s2 === spot) return;
   spot = s2; drawConcerns();
@@ -908,7 +977,6 @@ addEventListener("resize", () => bGo(bi, false));
 bs.querySelectorAll("[data-open]").forEach(el => el.onclick = () => openProd(el.dataset.open));
 bs.querySelectorAll("[data-box]").forEach(el => el.onclick = () => add(el.dataset.box, ""));
 bMark();
-document.querySelectorAll(".toall").forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
 drawGrid(); drawConcerns(); where();
 function offInfo(p){
   if (p.items) return `<div class="off"><h3>شو جوّا البوكس</h3>` + p.items.map((x,i) => { const q = byId(x[0]), f = INFO[x[0]]; return `<section class="bi" data-go="${x[0]}"><img src="images/${q.photo||q.img}" alt=""><div><h4>${i+1}. <bdi>${esc(boxItem(x))}</bdi></h4><p>${esc(x[1]||f.how||"")}</p></div></section>`; }).join("") + `<div class="src">كبسة على أي منتج بتفتح مواصفاته.</div></div>`;
