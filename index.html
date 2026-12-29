@@ -941,19 +941,19 @@ const PRODUCTS = [
    feats:["ترطيب قوي ومظهر مضوّي","بيوحّد لون البشرة","تغطية خفيفة لمتوسطة","حماية من أشعة UVA و UVB"],
    specs:["4D Hyaluronic Acid","Ceramide Complex","SPF 50+","Light to Medium","40 ml"]},
   
-  {id:"teatree", type:"body", img:"oriental/teatree.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+  {id:"teatree", type:"body", img:"oriental/teatree.jpg", price:5, brand:"Oriental Nuts",
    name:"صابون شجرة الشاي", en:"Tea Tree Soap",
    desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بزيت شجرة الشاي وزبدة الشيا وملح البحر الميت.", feats:[], specs:[]},
-  {id:"rosemary", type:"body", img:"oriental/rosemary.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+  {id:"rosemary", type:"body", img:"oriental/rosemary.jpg", price:5, brand:"Oriental Nuts",
    name:"صابون إكليل الجبل", en:"Rosemary Soap",
    desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بورق إكليل الجبل وزيته. للجسم والوجه وفروة الراس.", feats:[], specs:[]},
-  {id:"deadsea", type:"body", img:"oriental/deadsea.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+  {id:"deadsea", type:"body", img:"oriental/deadsea.jpg", price:5, brand:"Oriental Nuts",
    name:"صابون البحر الميت", en:"Dead Sea Soap",
    desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بطينة البحر الميت وملحه وزبدة المانجا.", feats:[], specs:[]},
-  {id:"aroma", type:"body", img:"oriental/aroma.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+  {id:"aroma", type:"body", img:"oriental/aroma.jpg", price:5, brand:"Oriental Nuts",
    name:"زبدة الجسم Aroma", en:"Aroma Body Butter",
    desc:"زبدة جسم نباتية، خفيفة وبتنمتص بسرعة، وريحتها فانيلا وجيرانيوم وكينا.", feats:[], specs:[]},
-  {id:"legacy", type:"body", img:"oriental/legacy.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+  {id:"legacy", type:"body", img:"oriental/legacy.jpg", price:5, brand:"Oriental Nuts",
    name:"زبدة الجسم Legacy", en:"Legacy Body Butter",
    desc:"زبدة جسم نباتية غنية للبشرة الجافة، بزبدة الشيا والكاكاو وزيت الأرجان.", feats:[], specs:[]}
 ];
@@ -1197,7 +1197,7 @@ const BOXES = [
    desc:"خطوتين لجسم ناعم ومرطّب: صابون لطيف بطين البحر الميت، وبعده زبدة غنية للبشرة الجافة.",
    items:[["deadsea","بالحمّام: بلّليها، ودلّكي فيها جسمك بلطف لحد ما ترغّي، واشطفي منيح."],["legacy","بعد الحمّام: دلّكيها بلطف على جسمك، وركّزي على الأماكن الأنشف."]]}
 ];
-BOXES.forEach(b => { if (TRIAL) b.price = b.items.reduce((s,[id]) => s + byId(id).price, 0); }); 
+BOXES.forEach(b => { b.price = b.items.reduce((s,[id]) => s + byId(id).price, 0); }); 
 PRODUCTS.push(...BOXES);
 cart = cart.filter(l => { const p = byId(l.id); return p && p.price != null; });
 /* keeps the plus of "SPF 50+" on its right side inside Arabic text */
