@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+/* اللغة: عربي دايماً إلا إذا الزبونة كبست EN. الترجمة كلها بملف en.js */
+try { if (localStorage.getItem("rameer-lang") === "en"){ document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; document.write('<script src="en.js"><\/script>'); } } catch (e) {}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RAMEER Skincare | رامير</title>
 <meta name="description" content="منتجات رامير للعناية بالبشرة: اختاري منتجك واطلبيه على الواتساب.">
@@ -10,6 +14,7 @@
 <meta property="og:image" content="https://rameer-skincare.github.io/images/banner-winter.jpeg">
 <meta property="og:url" content="https://rameer-skincare.github.io/">
 <meta property="og:type" content="website">
+<link rel="preload" href="images/logo/full.webp" as="image">
 <link rel="preload" href="fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/tajawal-arabic-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -205,6 +210,7 @@ body.pvopen .pv{opacity:1;pointer-events:auto;transform:none}
 body.pvopen{overflow:hidden}
 .pv .in{width:min(980px,calc(100% - 40px));margin:0 auto;padding:96px 0 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .pv .back{position:fixed;top:max(14px,calc(var(--u)*18));right:max(16px,calc(var(--u)*28));z-index:36;height:40px;padding:0 18px;border-radius:99px;background:#fff;box-shadow:0 4px 18px rgba(28,42,32,.1);font-size:14px;font-weight:500}
+.pvbag{position:fixed;top:max(14px,calc(var(--u)*18));left:max(16px,calc(var(--u)*28));z-index:36;width:44px;height:44px;display:grid;place-items:center;border-radius:99px;background:#fff;box-shadow:0 4px 18px rgba(28,42,32,.1)} .pvbag svg{width:23px;height:23px;fill:none;stroke:var(--ink);stroke-width:1.5} .pvbag .badge{top:-3px;left:-4px}
 .pv .ph{border-radius:16px;overflow:hidden;background:#e7dfd1;box-shadow:0 10px 30px rgba(28,42,32,.08)}
 .pv .ph img{display:block;width:100%}
 .pv .phs{display:grid;gap:16px}
@@ -300,11 +306,11 @@ body.bagopen .panel{transform:none}
 .panel .body{flex:1;overflow:auto;padding:8px 22px 22px}
 .line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .line .ph{width:56px;height:68px;border-radius:8px;background:#e7dfd1 center/cover}
-.line .nm{font-size:14px;font-weight:500;line-height:1.4}
+.line .nm{font-size:14px;font-weight:500;line-height:1.4} .line button.ph,.line button.nm{display:block;border:0;padding:0;color:inherit;text-align:start;cursor:pointer} .line button.nm{background:none;font-family:inherit}
 .line .sub{font-size:12px;color:var(--ink2)}
 .qty{display:flex;align-items:center;gap:10px;font-size:14px}
 .qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-size:15px}
-.tot{display:flex;justify-content:space-between;padding:16px 0;font-weight:500;font-size:16px}
+.tot{display:flex;justify-content:space-between;padding:16px 0;font-weight:500;font-size:16px} .tot span:last-child{font-weight:700;font-size:22px;line-height:1.1}
 .form{display:grid;gap:10px}
 .form input{font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .form input.bad{border-color:#b23b2e}
@@ -457,8 +463,8 @@ body.bagopen .panel{transform:none}
 .cbar{height:var(--hh);padding-top:calc(var(--nh) + 4px);transition:height .3s var(--ease),padding-top .3s var(--ease)}
 #ctabs{transition:margin-left .3s var(--ease)}
 #boxes,#shop{scroll-margin-top:var(--hh)}
-.tight .logo{transform:translate(-50%,-110%);opacity:0;pointer-events:none}
-.tight .cbar{height:var(--sh);padding-top:8px} .tight .bag{top:7px}
+
+
 .badge.zero{display:none}
 .flogo{display:block;width:104px;height:auto;margin:0 auto}
 .gh,.all h2{font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.35}
@@ -472,7 +478,7 @@ body.bagopen .panel{transform:none}
   :root{--nh:52px;--sh:58px}
   .logo img{height:36px} .logo img+img{height:17px}
   .bag{left:8px;top:4px}
-  .tight #ctabs{max-width:calc(100% - 54px);margin:0 0 0 52px;padding-left:16px;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px);mask-image:linear-gradient(to right,transparent,#000 16px)}
+ 
   #shop{padding-top:16px}
 }
 /* ---------- v17: clearer titles ---------- */
@@ -481,26 +487,229 @@ body.bagopen .panel{transform:none}
 .item h4 b{display:block;font-weight:700;font-size:16.5px;color:#14231a}
 .item h4 span{display:block;font-size:14px;color:var(--ink)}
 .item .ln{color:#656c61;font-size:13px;line-height:1.55}
-.item .pr{font-weight:700;font-size:16px;color:#14231a}
+.item .pr{font-weight:700;font-size:21px;line-height:1.2;color:#14231a}
 #grid .gh,.all #gTitle{font-weight:700;font-size:26px;color:#14231a}
 #grid .gh{margin-top:44px;padding-bottom:12px} #grid .gh:first-child{margin-top:4px}
 @media (min-width:821px) and (orientation:landscape){
-  .item h4 b{font-size:19px} .item h4 span{font-size:15.5px} .item .ln{font-size:14px} .item .pr{font-size:18px}
+  .item h4 b{font-size:19px} .item h4 span{font-size:15.5px} .item .ln{font-size:14px} .item .pr{font-size:24px}
   #grid .gh,.all #gTitle{font-size:32px} #grid .gh{margin-top:56px} #grid .gh:first-child{margin-top:6px}
 }
 @media (max-width:359px){ .item h4 b{font-size:15px} .item h4 span{font-size:13px} }
+
+/* ===== صفحة المنتج بالترتيب الجديد ===== */
+.nw{margin-top:18px;display:grid;gap:12px}
+.nw .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:16px}
+.nw .fx div{padding:12px 8px;text-align:center}
+.nw .fx div+div{border-inline-start:1px solid var(--line)}
+.nw .fx small{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:2px}
+.nw .fx b{font-weight:700;font-size:15px;line-height:1.35}
+.nw .cd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.nw .cd h4{margin:0 0 12px;font-size:17px;color:#14231a}
+.nw .cd ul{gap:9px}
+.nw .cd li{font-size:15.5px;padding-right:26px}
+.nw .cd ul.ok li::before{width:15px;height:9px;top:.42em;right:0;border-radius:0;background:none;border:solid var(--accent);border-width:0 0 2px 2px;transform:rotate(-45deg);width:12px;height:6px}
+.nw ol{list-style:none;display:grid;gap:12px;counter-reset:s}
+.nw .cd ol li,.nw .cb ol li{counter-increment:s;padding-right:42px;min-height:28px;display:flex;align-items:center;line-height:1.5}
+.nw ol li::before{content:counter(s);width:28px;height:28px;top:0;border-radius:50%;background:var(--ink);color:#fff;font:600 14px/28px "Inter Tight",sans-serif;text-align:center}
+.nw .sub2{font-size:14.5px;color:var(--ink2);margin:-6px 0 14px;line-height:1.6}
+.nw .nt{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f4e9d2;font-size:14.5px;line-height:1.65}
+.nw .nt b{display:block;font-weight:700}
+.nw details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.nw details summary{font-size:17px;padding:16px 0;color:#14231a}
+.nw .ig{padding:12px 0;border-top:1px solid var(--line)}
+.nw .ig b{display:block;font-size:15px}
+.nw .ig p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin-top:2px}
+.nw details ul{padding-bottom:16px}
+.nw .nt.al{margin-top:0;background:#f6e0d6}
+.nw .one{font-size:15.5px;line-height:1.6}
+.nw .chips{padding-bottom:12px}
+.nw .fx b{font-size:14.5px}
+.pv .pr{font-size:32px;font-weight:700} .pv .pr.soon{font-size:22px!important}
+.pr.soon{font-size:15px!important;color:var(--ink2);font-weight:500}
+.band .pr.soon{color:#e9dfc9;font-size:17px!important}
+.buy .pill[disabled]{opacity:.55;cursor:default}
+.nw .src{font-size:12px;color:var(--ink2)}
+/* ===== قائمة الثلاث شحطات، والشريط تحت الفيلم، والواتساب، وأسفل الصفحة ===== */
+.nbg{position:fixed;z-index:28;top:0;left:0;right:0;height:var(--nh);background:var(--section);box-shadow:0 1px 0 var(--line)}
+#story{padding-top:var(--nh)}
+.cbar{position:sticky;top:var(--nh);left:auto;right:auto;height:var(--sh);padding-top:8px;transition:top .3s var(--ease)}
+
+.mbtn{position:absolute;right:max(12px,calc((100% - 1240px)/2 - 10px));top:7px;width:44px;height:44px;display:grid;place-items:center;pointer-events:auto;color:#14231a}
+.mbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.menu{position:fixed;z-index:41;top:0;bottom:0;right:0;width:min(340px,86%);background:var(--section);transform:translateX(102%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.15);overflow:auto}
+body.menuopen .menu{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+body.menuopen .veil{opacity:1;pointer-events:auto}
+body.menuopen{overflow:hidden}
+.menu header{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 14px 12px;border-bottom:1px solid var(--line)}
+.menu header img{height:62px;width:auto;display:block}
+.menu header button{width:44px;height:44px;font-size:18px}
+.menu nav{padding:6px 22px 24px}
+.menu nav button{display:block;width:100%;text-align:right;padding:15px 0;font-size:18px;font-weight:500;color:#14231a;border-bottom:1px solid var(--line)}
+.menu nav button:last-child{border-bottom:0}
+.wab{position:fixed;z-index:27;right:16px;bottom:max(18px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 6px 18px rgba(13,31,21,.28)}
+.wab svg{width:30px;height:30px;fill:#fff}
+body.pvopen .wab,body.bagopen .wab,body.menuopen .wab{visibility:hidden}
+.soc{display:flex;justify-content:center;gap:26px;margin:26px 0 20px}
+.soc>*{display:grid;justify-items:center;gap:8px;text-decoration:none;color:#14231a;font-size:14px;font-weight:500}
+.soc i{width:54px;height:54px;border-radius:50%;background:#17382a;color:#f7f3ea;display:grid;place-items:center}
+.soc svg{width:26px;height:26px;fill:currentColor}
+footer{padding-bottom:88px}
+body:not(.bagopen) .panel,body:not(.menuopen) .menu{box-shadow:none}
+@media (max-width:380px){ .btabs{gap:6px!important} .btabs button{white-space:nowrap;padding-inline:4px!important;font-size:13.5px!important} .item .pr.soon{white-space:nowrap;font-size:13.5px!important} .item:has(.pr.soon) .add{padding-inline:12px} }
+@media (max-width:820px),(orientation:portrait){
+  .mbtn{right:8px;top:4px}
+ 
+}
+/* صور المنتج على التلفون: صورة وحدة كاملة، وتحتها مربعات صغيرة */
+@media (max-width:820px),(orientation:portrait){
+  .gal{margin:0 auto;width:min(100%,calc(48svh*.8))}
+  .gmain{padding:0;scroll-padding:0;gap:12px;border-radius:16px}
+  .gmain img{flex:0 0 100%;width:100%;height:auto;scroll-snap-stop:always}
+  .gth{display:flex;justify-content:center;gap:7px;margin:12px calc((100% - min(100vw - 40px,520px))/2) 0;overflow:visible}
+  .gth button{flex:0 1 54px;min-width:0;border-radius:11px;border-color:transparent;box-shadow:0 0 0 1px var(--line)}
+  .gth button.on{border-color:var(--ink);box-shadow:none}
+  .gth img{aspect-ratio:1/1;border-radius:8px}
+}
+/* ===== تقصير آخر الصفحة: البوكسات بشاشة وحدة على التلفون، والميزات صف واحد ===== */
+.feats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:0;padding:4px 0 26px;border-bottom:1px solid var(--line)}
+.feats div{border-top:0;padding-top:0;display:grid;justify-items:center;align-content:start;gap:9px;text-align:center}
+.feats svg{width:34px;height:34px;fill:none;stroke:#17382a;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.feats h3{margin:0;font-size:15px;line-height:1.4;font-weight:500}
+footer{margin-top:30px}
+.sn{display:none}
+@media (max-width:820px),(orientation:portrait){
+  .band{padding:24px 0 22px;margin:44px 0 30px}
+  .bhead .btabs{margin-top:12px}
+  .bslides{margin-top:14px} .bslides .bcard{gap:14px}
+  .btx{position:relative} .btx h3{font-size:20px;line-height:1.4} .btx>p{display:none}
+  .btx .more{position:absolute;left:0;top:0;margin:0;padding:4px 0;font-size:13.5px}
+  .btx ul{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+  .btx li{display:block;padding:0;border:0;text-align:center}
+  .btx li img{width:100%;height:78px;border-radius:10px;object-position:50% 46%}
+  .fn{display:none} .sn{display:block;margin-top:6px;font-weight:500;font-size:13px;line-height:1.35}
+  .bbuy{margin-top:12px} .bprog{margin-top:16px}
+  /* البوكس كامل تحت السطرين الثابتين، وسعره فوق زر الواتساب */
+  .bcard .bph{height:clamp(210px,calc(100svh - 582px),340px);aspect-ratio:auto}
+  .feats h3{font-size:14px}
+}
+/* افتتاحية رامير: شاشة سادة بنصها القرص، وبتنفصل نصين. مرة وحدة بأول الزيارة */
+.door{position:fixed;inset:0;z-index:9999;direction:ltr;overflow:hidden;cursor:pointer}
+.nodoor .door{display:none}
+.door>div{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:#17382a;will-change:transform}
+.door>.dl{left:0} .door>.dr{right:0}
+.door b{position:absolute;top:50%;width:var(--e);height:var(--e);margin-top:calc(var(--e)/-2);border-radius:50%;background:#f7f3ea;display:flex;align-items:center;justify-content:center;opacity:0;--e:clamp(220px,44vmin,330px)}
+.dl b{right:calc(var(--e)/-2)} .dr b{left:calc(var(--e)/-2)}
+.door img{height:66%;width:auto;display:block}
+.door.go b{animation:demb .3s cubic-bezier(.16,1,.3,1) both}
+.door.go .dl{animation:dopl .8s cubic-bezier(.65,0,.2,1) .7s both}
+.door.go .dr{animation:dopr .8s cubic-bezier(.65,0,.2,1) .7s both}
+@keyframes demb{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes dopl{to{transform:translateX(-101%)}}
+@keyframes dopr{to{transform:translateX(101%)}}
+.ptog[hidden]{display:none}
+
+
+.panel header{direction:rtl;justify-content:flex-start;padding:12px 20px}
+.panel header .bk i{font-style:normal;font-size:17px}
+.panel header .bk{display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;background:#fff;box-shadow:0 4px 18px rgba(28,42,32,.1);font-size:14px;font-weight:500}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+.ctop div{font-size:19px;font-weight:700} .ctop small{font-size:15px;font-weight:400;color:var(--ink2);margin-inline-start:4px}
+.ctop button,.empty button{height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+.empty button{display:block;margin:18px auto 0;color:var(--ink)}
+
+.line{grid-template-columns:72px 1fr auto;align-items:stretch} .line .ph{width:72px;height:84px} .line .nm{font-size:15px}
+.lp{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end} .lp b{font-size:19px;font-weight:700;line-height:1.3}
+.line .qty{gap:8px;font-size:16px;font-weight:600} .line .qty button{width:34px;height:34px;font-size:18px;font-weight:400;background:#fff} .line .qty span{min-width:22px;text-align:center}
+@media (max-width:345px){ .line{grid-template-columns:60px 1fr auto;gap:10px} .line .ph{width:60px} .line .qty{gap:5px} .line .qty button{width:32px} }
+/* ---------- صفحة الطلب بالصور ---------- */
+.ord{position:fixed;inset:0;z-index:70;background:var(--section);overflow:auto;visibility:hidden} body.ordopen .ord{visibility:visible} body.ordopen{overflow:hidden}
+.oin{width:min(560px,calc(100% - 36px));margin:0 auto;padding:26px 0 40px} .olg{display:block;height:104px;width:auto;margin:0 auto 18px}
+.ohd{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:14px 6px;border-radius:14px;background:#17382a;color:#fff;text-align:center} .ohd div+div{border-inline-start:1px solid rgba(255,255,255,.18)}
+.ohd small{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-bottom:3px} .ohd b{font-size:17px;font-weight:700;white-space:nowrap}
+.ol{display:grid;grid-template-columns:92px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)} .ol .ph{position:relative;height:112px;border-radius:12px;background:#e7dfd1 center/cover}
+.ol .ph i{position:absolute;top:-8px;inset-inline-start:-8px;min-width:30px;height:30px;border-radius:99px;background:#d9bd7c;color:#17281e;font:700 16px/30px "Inter Tight",sans-serif;text-align:center}
+.ol .nm{font-size:16px;font-weight:500;line-height:1.45} .ol ul{margin:5px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--ink2);line-height:1.65} .ol .sub{margin-top:6px;font-size:14.5px;color:var(--ink2)} .ol .lt{font-size:19px}
+.obk{display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;background:#fff;box-shadow:0 4px 18px rgba(28,42,32,.1);font-size:14px;font-weight:500} .obk i{font-style:normal;font-size:17px} html[dir=ltr] .obk i{transform:scaleX(-1)}
+.mine h2{margin:22px 0 8px;font-size:24px;font-weight:700} .mo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;padding:16px 0;border-bottom:1px solid var(--line);text-align:start}
+.mp{display:flex} .mp i{width:50px;height:62px;border-radius:10px;background:#e7dfd1 center/cover;border:2px solid var(--section)} .mp i+i{margin-inline-start:-26px}
+.mt b{display:block;font-size:16px;font-weight:700;text-align:start} html[dir=rtl] .mt b{text-align:right} .mt small{display:block;margin-top:3px;font-size:13.5px;color:var(--ink2)} .ms{font-size:18px;font-weight:700;white-space:nowrap}
+.onote{margin:16px 0 0;text-align:center;font-size:13.5px;color:var(--ink2)}
+.ih{margin:10px 0 0;font-size:19px;font-weight:700}
+.panel .form{margin-top:14px;gap:12px} .form label{display:grid;gap:5px} .form .to{display:grid;gap:5px} .form label>span,.to>span{font-size:13.5px;color:var(--ink2)}
+.form input{width:100%;min-width:0;height:48px;font:inherit;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background-color:#fff;color:var(--ink)}
+.form .cb input[aria-expanded="true"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231c2a20' stroke-width='1.6'%3E%3Cpath d='M1 7l5-5 5 5'/%3E%3C/svg%3E")!important}
+.form .cb input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231c2a20' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 16px center;padding-inline-end:38px;text-overflow:ellipsis} .form input::placeholder{color:var(--ink2);opacity:.8}
+html[dir="ltr"] .form .cb input{background-position:right 16px center} .form input[type=tel]{direction:ltr;text-align:right} html[dir="ltr"] .form input[type=tel]{text-align:left}
+.form .bad{border-color:#b23b2e}
+.nt{margin-top:-4px} .nt .ntb{min-height:36px;padding:4px 0;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px} .nt p{margin:2px 0 4px;font-size:15px;line-height:1.7;color:var(--ink2);white-space:pre-line;overflow-wrap:anywhere}
+.nt textarea{display:block;width:100%;margin-top:4px;padding:11px 14px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;resize:none} .nt .nts{display:block;height:42px;margin-top:10px;padding:0 30px;border:0;border-radius:99px;background:#17382a;color:#fff;font-size:15px;font-weight:600}
+.panel .send{width:100%;margin-top:14px}
+.rt{margin:18px 0 0} .rth{display:flex;justify-content:space-between;align-items:center;min-height:40px;margin-bottom:8px} .rth h3{margin:0;font-size:18px;font-weight:700}
+.rth button{width:40px;height:40px;border-radius:99px;border:1px solid var(--line);background:#fff;display:grid;place-items:center} .rth svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8} html[dir=ltr] .rth svg{transform:scaleX(-1)}
+.rts{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 1px;scroll-padding:0 1px} .rts::-webkit-scrollbar{display:none}
+.rc{flex:0 0 calc((100% - 20px)/3);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0} .rc .ph{aspect-ratio:1/1.08;border-radius:12px;background:#e7dfd1 center/cover}
+.rc .nm{margin-top:8px;font-size:13px;line-height:1.45} .rc .nm b{display:block;font-weight:600} .rc .nm span{display:block;color:var(--ink2)} .rc .pr{margin:auto 0 0;padding:6px 0 0;font-size:16px;font-weight:700}
+.rc .ph{position:relative} .rc button{position:absolute;bottom:0;inset-inline-end:0;width:48px;height:48px;padding:0;border:0;background:none;display:grid;place-items:center}
+.rc button svg{box-sizing:border-box;width:34px;height:34px;padding:8px;border-radius:99px;background:#17382a;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;box-shadow:0 2px 8px rgba(0,0,0,.22)} .rc button:active svg{transform:scale(.9)}
+.rtd{display:flex;justify-content:center;gap:7px;margin-top:12px} .rtd i{width:7px;height:7px;border-radius:99px;background:rgba(23,56,42,.22);transition:width .25s} .rtd i.on{width:20px;background:#17382a}
+.sum{margin:18px 0 0;padding:4px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.sum div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;font-size:15px}
+.sum div+div{border-top:1px solid var(--line)} .sum small{font-size:13.5px;color:var(--ink2);font-weight:400}
+/* التنبيه ما بيغطّي الكبسات */
+.toast{pointer-events:none;white-space:nowrap} body.bagopen .toast{left:calc(min(420px,100%)/2)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px} .seg button{height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:500}
+.seg button[aria-pressed="true"]{background:#17382a;border-color:#17382a;color:#fff} .form .to.bad .seg button{border-color:#b23b2e}
+.form input:disabled{opacity:1;color:var(--ink2);background-color:transparent}
+.cb{position:relative} .cbl{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:6;max-height:236px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(28,42,32,.16)} .cbl[hidden]{display:none}
+.cbl button{display:block;width:100%;min-height:46px;padding:10px 14px;border:0;border-bottom:1px solid rgba(28,42,32,.07);background:none;font-size:16px;text-align:start;color:var(--ink)} .cbl button:last-child{border-bottom:0} .cbl button.on,.cbl button:hover{background:#f1ebdf} .cbl p{margin:0;padding:13px 14px;font-size:14.5px;color:var(--ink2)}
+.sum .all{font-weight:700;font-size:17px} .sum .all b{font-size:20px}
+
+.cnt{display:flex;align-items:center;justify-content:space-between;height:34px;border-radius:99px;background:#17382a;color:#fff;font:600 15px/1 "Inter Tight",sans-serif}
+.cnt button{position:relative;width:34px;height:100%;font-size:19px;line-height:1;color:inherit;touch-action:manipulation}
+.cnt button::after{content:"";position:absolute;inset:-6px 0}
+.cnt span{min-width:20px;text-align:center}
+.bbuy [data-slot]{display:flex} .bbuy .cnt{width:190px;height:48px;background:#d9bd7c;color:#17281e;font-size:18px} .bbuy .cnt button{width:60px;font-size:24px}
+@media (min-width:821px) and (orientation:landscape){ .item .cnt{height:40px} .item .cnt button{width:38px} }
+@media (max-width:820px),(orientation:portrait){ .bbuy [data-slot]{flex:1} .bbuy .gold,.bbuy .cnt{flex:1;width:auto} }
+@media (max-width:345px){ .item .cnt button{width:30px} }
+/* ---------- زر اللغة، ونسخة الإنجليزي (من الشمال لليمين) ---------- */
+.lang{position:absolute;left:calc(max(12px,(100% - 1240px)/2 - 10px) + 46px);top:7px;width:44px;height:44px;display:grid;place-items:center;pointer-events:auto;font:600 15px/1 "Inter Tight","Tajawal",sans-serif;color:#14231a}
+.lang span{display:grid;place-items:center;min-width:34px;height:28px;padding:0 6px;border:1.5px solid currentColor;border-radius:99px}
+html[dir=ltr] .lang{font:700 17px/1 "Tajawal",sans-serif} html[dir=ltr] .lang span{padding-bottom:9px}
+@media (max-width:820px),(orientation:portrait){ .lang{left:52px;top:4px} }
+
+html[dir=ltr] .menu header{padding:14px 12px 14px 22px} html[dir=ltr] .menu nav button{text-align:left}
+html[dir=ltr] .pv .en,html[dir=ltr] .info .en{text-align:left}
+html[dir=ltr] .pv li{padding-right:0;padding-left:18px} html[dir=ltr] .pv li::before{right:auto;left:0}
+html[dir=ltr] .nw .cd li{padding-right:0;padding-left:26px} html[dir=ltr] .nw .cd ol li{padding-right:0;padding-left:42px}
+html[dir=ltr] .nw .cd ul.ok li::before{right:auto;left:0}
+html[dir=ltr] .bs{right:auto;left:10px} html[dir=ltr] .toall{left:auto;right:0}
+@media (max-width:820px),(orientation:portrait){ html[dir=ltr] .bs{left:8px} html[dir=ltr] .btx .more{left:auto;right:0} }
 </style>
 </head>
 <body>
+<div class="door" id="door" aria-hidden="true"><div class="dl"><b><img src="images/logo/full.webp" alt=""></b></div><div class="dr"><b><img src="images/logo/full.webp" alt=""></b></div></div>
+<script>
+(() => { // الباب: مرة بالزيارة، وما بيطلع للي داخلة على رابط منتج، وكبسة بتتخطّاه
+  const d = document.getElementById("door"), H = document.documentElement; let seen = false;
+  try { seen = !!sessionStorage.getItem("door"); sessionStorage.setItem("door", "1"); } catch (e) {}
+  if (seen || /^#[po]\//.test(location.hash) || matchMedia("(prefers-reduced-motion: reduce)").matches){ H.classList.add("nodoor"); return; }
+  const go = () => { if (d.classList.contains("go")) return; d.classList.add("go"); setTimeout(() => d.remove(), 1550); };
+  const im = d.querySelector("img"); im.complete && im.naturalWidth ? go() : (im.onload = go, setTimeout(go, 1500));
+  d.onclick = () => d.remove();
+})();
+</script>
 
 <nav class="nav" aria-label="القائمة">
   <a class="logo" href="#story" aria-label="رامير، أول الصفحة"><img src="images/logo/mark.webp" alt="" width="171" height="180"><img src="images/logo/word.webp" alt="RAMEER" width="295" height="72"></a>
+  <button class="mbtn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg></button>
   <button class="bag" id="bagBtn" aria-label="السلة">
     <svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
     <span class="badge zero" id="badge">0</span>
   </button>
+  <button class="lang" id="langBtn" aria-label="English" lang="en"><span>EN</span></button>
 </nav>
-<div class="cbar" id="cbar"><div class="tabs" id="ctabs" role="group" aria-label="التصنيفات"></div></div>
+<div class="nbg" aria-hidden="true"></div>
 
 <section id="story" aria-label="قصة السيروم">
   <div class="stage">
@@ -552,6 +761,8 @@ body.bagopen .panel{transform:none}
   </div>
 </section>
 
+<div class="cbar" id="cbar"><div class="tabs" id="ctabs" role="group" aria-label="التصنيفات"></div></div>
+
 <section id="shop" aria-label="المتجر">
   <div class="wrap">
     <div class="all" id="all">
@@ -566,21 +777,28 @@ body.bagopen .panel{transform:none}
   </div></div>
   <div class="wrap">
     <div class="feats">
-      <div class="rv"><small>01</small><h3>مجرّبة عن تجربة</h3><p>منتجات استعملناها بنفسنا قبل ما نبيعها.</p></div>
-      <div class="rv" style="transition-delay:.1s"><small>02</small><h3>The Purest Solutions</h3><p>منتجاتنا من هالماركة، ومعها كريم العيون من <bdi>SiNOZ</bdi>.</p></div>
-      <div class="rv" style="transition-delay:.2s"><small>03</small><h3>طلب برسالة وحدة</h3><p>اختاري، وابعتي طلبك على الواتساب.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500s-8-4.700-8-10.700A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 8 2.800c0 6-8 10.700-8 10.700z"/><path d="M8.800 12.200l2.300 2.200 4-4.200"/></svg><h3>مجرّبة عن تجربة</h3></div>
+      <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.200 2.800h3.600v4h-3.600zM8.800 6.800h6.400v2.400H8.800zM8.800 9.200C7.300 10 6.500 11.300 6.500 13v6.200a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V13c0-1.700-.8-3-2.300-3.800M6.500 13.700h11M6.500 17.500h11"/></svg><h3>The Purest Solutions</h3></div>
+      <div class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 11.700a8.300 8.300 0 0 1-12.200 7.300L3.700 20.300 5 15.800a8.300 8.300 0 1 1 15.500-4.100z"/><path d="M8.500 10.300h7M8.500 13.500h4.500"/></svg><h3>طلب برسالة وحدة</h3></div>
     </div>
-    <footer class="rv"><img class="flogo" src="images/logo/full.webp" alt="RAMEER Skincare" width="313" height="420" loading="lazy"><small>RAMEER Skincare · The Purest Solutions</small></footer>
+    <footer class="rv"><img class="flogo" src="images/logo/full.webp" alt="RAMEER Skincare" width="313" height="420" loading="lazy"><div class="soc" id="soc"></div><small>RAMEER Skincare · The Purest Solutions</small></footer>
   </div>
 </section>
 
+<div class="ord" id="ord" role="document" aria-label="الطلب بالصور"></div>
 <div class="pv" id="pv" role="dialog" aria-label="تفاصيل المنتج">
   <button class="back" id="pvBack">→ رجوع</button>
+  <button class="pvbag" id="pvBag" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 12h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="badge zero">0</span></button>
   <div class="in" id="pvIn"></div>
 </div>
 <div class="veil" id="veil"></div>
+<aside class="menu" id="menu" aria-label="الأقسام">
+  <header><img src="images/logo/full.webp" alt="RAMEER Skincare" width="313" height="420"><button id="closeMenu" aria-label="سكّري القائمة">✕</button></header>
+  <nav id="mlist"></nav>
+</aside>
+<a class="wab" id="wab" target="_blank" rel="noopener" aria-label="احكي معنا على الواتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 4.54 0 8.23 3.69 8.23 8.23s-3.69 8.24-8.23 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
 <aside class="panel" id="panel" aria-label="السلة">
-  <header><span>سلّتك</span><button id="closeBag" aria-label="سكّري السلة">✕</button></header>
+  <header><button class="bk" id="closeBag"><i aria-hidden="true">→</i> <span>الصفحة الرئيسية</span></button></header>
   <div class="body" id="bagBody"></div>
 </aside>
 <div class="lb" id="lb" role="dialog" aria-label="صور المنتج"></div>
@@ -588,115 +806,156 @@ body.bagopen .panel{transform:none}
 
 <script>
 /* ================= الإعدادات (نفس المتجر الحي) ================= */
-const CONFIG = { whatsapp:"962777688096", currency:"د.أ", defaultPrice:15 };
-const P = CONFIG.defaultPrice;
+const CONFIG = { whatsapp:"962777688096", currency:"$", instagram:"", facebook:"" }; 
+
+const TRIAL = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname);
+
+const DELIVERY = { jo:{ name:"الأردن", fee: 5, cheap:{ "عمّان":3 }, gov:["عمّان","إربد","الزرقاء","البلقاء","مادبا","جرش","عجلون","المفرق","الكرك","الطفيلة","معان","العقبة"] }, sy:{ name:"سوريا", fee: 5, gov:["دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","درعا","السويداء","القنيطرة","دير الزور","الرقة","الحسكة"] } };
+const FEE_OK = true;
+const JOD = 0.71, jd = n => `\u2066${n}\u2069 ${T("د.أ")}`, toJd = n => Math.round(n * JOD);
+
+const inJd = k => k === "jo", feeText = (k, D) => inJd(k) ? jd(D) : money(D), sumText = (k, sum, D) => inJd(k) ? jd(toJd(sum) + (D || 0)) : money(sum + (D || 0));
+/* undefined: لسا ما اختارت · null: لسا ما تأكدت القيمة · رقم: قيمة التوصيل */
+const feeOf = (k, g) => { const c = DELIVERY[k]; if (!c) return undefined; if (!FEE_OK) return null; return c.cheap ? (g ? c.cheap[g] ?? c.fee : undefined) : c.fee; };
+/* ================= الإنجليزي ================= */
+const EN = document.documentElement.lang === "en" && typeof EN_DATA !== "undefined" ? EN_DATA : null;
+if (!EN){ document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+const T = x => EN && EN.UI[x] || x;
+function trans(n){ // بيترجم كلام الصفحة نفسها، وما بيلمس اللي الزبونة بتكتبه
+  if (n.nodeType === 3){ const k = n.nodeValue.trim(); if (k && EN.UI[k]) n.nodeValue = n.nodeValue.replace(k, () => EN.UI[k]); return; }
+  if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName)) return;
+  ["aria-label","alt","placeholder"].forEach(a => { const v = n.getAttribute(a); if (v && EN.UI[v]) n.setAttribute(a, EN.UI[v]); });
+  n.childNodes.forEach(trans);
+}
+if (EN){
+  document.title = EN.title; trans(document.body);
+  new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(trans))).observe(document.body, { childList:true, subtree:true });
+  const b = document.getElementById("langBtn"); b.lang = "ar"; b.setAttribute("aria-label", "عربي"); b.firstChild.textContent = "ع";
+}
+document.getElementById("langBtn").onclick = () => { try { localStorage.setItem("rameer-lang", EN ? "ar" : "en"); } catch (e) { return; } history.scrollRestoration = "auto"; location.reload(); };
 /* كل منتج بشرحه وصفاته، منسوخ من المتجر الحي */
 const PRODUCTS = [
-  {id:"vitc", photo:"water/vitc.jpg", type:"serum", img:"vitamin-c-serum.jpeg", price:P,
+  {id:"vitc", photo:"water/vitc.jpg", type:"serum", img:"vitamin-c-serum.jpeg", price:16,
    name:"سيروم فيتامين سي للتفتيح والنضارة", en:"Brightening & Lightening Vitamin C",
    desc:"حمض الأسكوربيك 10% + حمض الفيروليك 0.5%.",
    feats:["لجميع أنواع البشرة","للبشرة الباهتة","للشد والتجاعيد","لمكافحة الشيخوخة","للبشرة المحتاجة للترطيب","للون البشرة غير الموحد"],
    specs:["10% Ascorbic Acid","0.5% Ferulic Acid","30 ml"]},
-  {id:"arbutin", photo:"water/arbutin.jpg", type:"serum", img:"alpha-arbutin-serum.jpeg", price:P,
+  {id:"arbutin", photo:"water/arbutin.jpg", type:"serum", img:"alpha-arbutin-serum.jpeg", price:13,
    name:"سيروم ألفا أربوتين للبقع والتصبغات", en:"Arbutin 2% + Hyaluronic Acid Brightening Serum",
    desc:"استعيدي نقاء بشرتك وإشراقتها مع سيروم بيساعد على توحيد اللون وتقليل مظهر البقع الداكنة.",
    feats:["تفتيح متكامل: بيساعد على تقليل مظهر آثار حب الشباب والكلف","توحيد لون البشرة: بيحسّن مظهر تفاوت اللون وبيعطي نضارة ملحوظة","ترطيب عميق: حمض الهيالورونيك بيرطّب البشرة وبيعطيها ملمس ناعم","الحماية من الشمس: استخدمي واقي شمس ضمن روتينك الصباحي"],
    specs:["Arbutin 2%","Hyaluronic Acid","30 ml"]},
-  {id:"nia10", photo:"water/nia10.jpg", type:"serum", img:"niacinamide-10-serum.jpeg", price:P,
+  {id:"nia10", photo:"water/nia10.jpg", type:"serum", img:"niacinamide-10-serum.jpeg", price:15,
    name:"سيروم النياسيناميد 10% ومركّب فيتامين B", en:"10% Niacinamide & Vitamin B Complex Serum",
    desc:"سيروم بالنياسيناميد ومركّب فيتامين B للبشرة الدهنية والمسام الواسعة.",
    feats:["بيساعد على تقليل مظهر المسام الواسعة","بيساعد على توحيد لون البشرة وتقليل مظهر آثار الحبوب","بيدعم حاجز البشرة وبيعطيها مظهر حيوي","بيساعد على توازن إفراز الدهون","مناسب للبشرة الدهنية ذات المسام الواسعة والمعرّضة للحبوب"],
    specs:["10% Niacinamide","Vitamin B Complex","30 ml"]},
-  {id:"nia5", photo:"water/nia5.jpg", type:"serum", img:"niacinamide-5-zinc-serum.jpeg", price:P,
+  {id:"nia5", photo:"water/nia5.jpg", type:"serum", img:"niacinamide-5-zinc-serum.jpeg", price:15,
    name:"سيروم النياسيناميد 5% مع الزنك", en:"Niacinamide 5% + Zinc PCA 1%",
    desc:"سيروم لشد المسام وتفتيح البشرة.",
    feats:["تحسين مظهر المسام","تقليل ظهور الحبوب","بيوازن الدهون وبيخفّف اللمعة","بيدعم حاجز البشرة وبيهدّي الاحمرار"],
    specs:["Niacinamide 5%","Zinc PCA 1%","30 ml"]},
-  {id:"hyal", photo:"water/hyal.jpg", type:"serum", img:"hyaluronic-serum.jpeg", price:P,
+  {id:"hyal", photo:"water/hyal.jpg", type:"serum", img:"hyaluronic-serum.jpeg", price:15,
    name:"سيروم الهيالورونيك للترطيب العميق", en:"Hyaluronic Acid 2% + B5 Hydration Serum",
    desc:"ترطيب عميق بسيروم الهيالورونيك. طريقة الاستخدام: ضعي بضع قطرات على بشرة نظيفة ورطبة قليلاً، وبعدين مرطّبك المفضّل. صباحاً ومساءً.",
    feats:["بيساعد على ترطيب البشرة بعمق","بيحافظ على نعومة البشرة ونضارتها","بيدعم حاجز البشرة وبيمنع فقدان الرطوبة","مناسب لجميع أنواع البشرة، خاصة الجافة"],
    specs:["Hyaluronic Acid 2%","B5","30 ml"]},
-  {id:"retinol", type:"serum", img:"water/retinol.jpg", price:P,
+  {id:"retinol", type:"serum", img:"water/retinol.jpg", price:20,
    name:"سيروم الريتينول 1% مع السيراميد", en:"1% Retinol + Ceramide Rejuvenating Retinol Serum",
    desc:"سيروم للتجديد، بيستهدف نعومة مظهر البشرة، والتجاعيد، والخطوط الرفيعة.",
    feats:["للتجديد ونعومة مظهر البشرة","للتجاعيد والخطوط الرفيعة"],
    specs:["1% Retinol","Ceramide","30 ml"]},
-  {id:"toner", photo:"water/toner.jpg", type:"toner", img:"oil-control-toner.jpeg", price:P,
+  {id:"toner", photo:"water/toner.jpg", type:"toner", img:"oil-control-toner.jpeg", price:17,
    name:"تونر التحكم بالزيوت والمسام", en:"2% BHA Salicylic Acid Oil Control Toner",
    desc:"بمكوّنات فعّالة لتنقية البشرة ومعالجة المسام.",
    feats:["بينظّف المسام بعمق","بيقلّل إنتاج الزيوت الزائدة","بيساعد على شد المسام","بيعطي البشرة مظهر أنقى","مناسب للبشرة الدهنية والمختلطة"],
    specs:["BHA 2% حمض الساليسيليك","200 ml"]},
-  {id:"pha", type:"toner", img:"water/pha.jpg", price:P,
+  {id:"pha", type:"toner", img:"water/pha.jpg", price:17,
    name:"تونر التنعيم والإشراقة", en:"Refine and Glow Toner",
    desc:"بيجدّد البشرة بمركّب PHA، وبينعّم ملمسها، وبيعطيها مضادات أكسدة وترطيب منعش.",
    feats:["تجديد البشرة بمركّب PHA","تنعيم ملمس البشرة","مضادات أكسدة","ترطيب منعش"],
    specs:["PHA Complex 1.5%","Pomegranate Extract","Mugwort","200 ml"]},
-  {id:"glycolic", type:"toner", img:"water/glycolic.jpg", price:P,
+  {id:"glycolic", type:"toner", img:"water/glycolic.jpg", price:17,
    name:"تونر التقشير والتنقية", en:"Exfoliating and Clarifying Toner",
    desc:"تونر بحمض الجليكوليك 5% وAHA+BHA، للمسام وتوازن الدهون والرؤوس السوداء.",
    feats:["للمسام","لتوازن إفراز الدهون","للرؤوس السوداء"],
    specs:["Glycolic Acid 5%","AHA+BHA","200 ml"]},
-  {id:"sali", type:"cleanser", img:"water/sali.jpg", price:P,
+  {id:"sali", type:"cleanser", img:"water/sali.jpg", price:15,
    name:"غسول الحبوب بالساليسيليك", en:"Exfoliating Salicylic Acid Cleanser",
    desc:"جل بينظّف المسام من الدهون، وبيساعد يمنع الحبوب والرؤوس السوداء، بحمض الساليسيليك والنياسيناميد.",
    feats:["بيساعد يمنع الحبوب والرؤوس السوداء","بيوازن الدهون وبيخفّف اللمعة","بينظّف الوجه من الأوساخ وبقايا المكياج"],
    specs:["Salicylic Acid 0.5%","Niacinamide 1%","200 ml"]},
-  {id:"moist", type:"cream", img:"water/moist.jpg", price:P,
+  {id:"moist", type:"cream", img:"water/moist-ing.jpg", price:16,
    name:"كريم الترطيب اليومي بالسيراميد", en:"Hydration Booster Daily Moisturizing Cream",
    desc:"كريم يومي بيرطّب البشرة وبيقوّي حاجزها، بالسيراميد و4 أنواع من حمض الهيالورونيك.",
    feats:["ترطيب عميق وملمس ناعم","بيدعم حاجز البشرة","بيساعد يخفّف مظهر الخطوط الرفيعة","مظهر حيوي وممتلئ"],
    specs:["Ceramide","4D Hyaluronic Acid","Pentavitin","50 ml"]},
-  {id:"oilcream", type:"cream", img:"water/oilcream.jpg", price:P,
+  {id:"oilcream", type:"cream", img:"water/oilcream-ing.jpg", price:17,
    name:"كريم مرطّب خفيف للبشرة الدهنية", en:"Oil Control Lightweight Hydrating Cream",
    desc:"كريم خفيف بيرطّب البشرة الدهنية والمختلطة، وبيوازن دهونها، وبيترك الوجه بدون لمعة.",
    feats:["ترطيب لحد 72 ساعة حسب الشركة","بيوازن الدهون وبدون لمعة","خفيف وما بيتقّل على الوجه","بينفع تحت المكياج"],
    specs:["Succinic Acid 0.1%","8D Hyaluronic Acid 5%","50 ml"]},
-  {id:"eye", type:"cream", img:"water/eye.jpg", price:P,
+  {id:"eye", type:"cream", img:"water/eye-ing.jpg", price:15,
    name:"كريم محيط العين بالريتينول", en:"YouthGlow Eye Contour Cream",
    desc:"كريم للخطوط الرفيعة حوالين العين، بالريتينول والباكوتشيول. راسه معدن بارد، بتدلّكي فيه تحت العين.",
    feats:["بيساعد يخفّف مظهر الخطوط الرفيعة والتجاعيد","بيرطّب محيط العين وبيدعم حاجز البشرة","راس معدني بارد للتدليك","مظهر أنعم وأكثر إشراق"],
    specs:["Retinol + Bakuchiol","Botaniceutical Plus-10","Adenosine","12 ml"]},
-  {id:"sinoz", type:"cream", img:"water/sinoz.jpg", price:P, brand:"SiNOZ",
+  {id:"sinoz", type:"cream", img:"water/sinoz-ing.jpg", price:15, brand:"SiNOZ",
    name:"كريم العيون بالأفوكادو", en:"SiNOZ Avocado Bomb Revitalizing Eye Cream",
    desc:"كريم بيرطّب محيط العين، وبيستهدف مظهر الهالات والانتفاخ والخطوط الرفيعة، بزيت الأفوكادو والكافيين والببتيد.",
    feats:["لمظهر الهالات والانتفاخ","لمظهر الخطوط الرفيعة","ترطيب قوي بدون تقل","لطيف على محيط العين الحساس"],
    specs:["Avocado Oil","Liposomal Caffeine","Matrixyl 3000","15 ml"]},
-  {id:"spfdry", type:"spf", img:"water/spf-dry.jpg", price:P,
+  {id:"spfdry", type:"spf", img:"water/spf-dry-ing.jpg", price:17,
    name:"واقي شمس بدون لمعة SPF 50+", en:"Dry-Touch Protection SPF 50+",
    desc:"واقي مطفّي للبشرة الدهنية والمختلطة: بيحمي من الشمس والضوء الأزرق، وبدون لمعة.",
    feats:["بدون لمعة","حماية من أشعة UVA و UVB","حماية من الضوء الأزرق"],
    specs:["SPF 50+","⁦PA++++⁩","50 ml"]},
-  {id:"spfinv", type:"spf", img:"water/spf-inv.jpg", price:P,
+  {id:"spfinv", type:"spf", img:"water/spf-inv-ing.jpg", price:17,
    name:"واقي شمس مرطّب SPF 50+", en:"Invisible UV Protection SPF 50+",
    desc:"واقي شمس بيحمي وبيرطّب بنفس الوقت، وخصوصاً للبشرة الجافة.",
    feats:["بيحافظ على رطوبة البشرة","حماية من أشعة UVA و UVB","حماية من الضوء الأزرق"],
    specs:["SPF 50+","⁦PA++++⁩","50 ml"]},
-  {id:"spfblem", type:"spf", img:"water/spf-blem.jpg", price:P,
+  {id:"spfblem", type:"spf", img:"water/spf-blem-ing.jpg", price:19,
    name:"واقي شمس ملوّن SPF 50+", en:"Blemish Defense SPF 50+",
    desc:"واقي شمس بلون خفيف بيوحّد لون البشرة، وبيحميها من الشمس.",
    feats:["لون خفيف بيوحّد البشرة","حماية من أشعة UVA و UVB","حماية من الضوء الأزرق"],
    specs:["SPF 50+","⁦PA++++⁩","50 ml"]},
-  {id:"cleanser", type:"cleanser", img:"water/cleanser.jpg", price:P,
+  {id:"cleanser", type:"cleanser", img:"water/cleanser.jpg", price:15,
    name:"غسول الوجه المرطّب اللطيف", en:"Hydrating Gentle Facial Cleanser",
    desc:"تنظيف لطيف للبشرة، مع دعم حاجزها وترطيب أعلى.",
    feats:["تنظيف لطيف","بيدعم حاجز البشرة","ترطيب معزّز"],
    specs:["Hyaluronic Acid 0.5%","Sodium PCA 0.5%","Ceramide","200 ml"]},
-  {id:"bb", type:"bb", img:"water/bb.jpg", price:P,
+  {id:"bb", type:"bb", img:"water/bb-dry.jpg", price:14,
    name:"بي بي كريم لتوحيد اللون SPF 50+", en:"ToneCorrect BB Cream SPF 50+",
    desc:"بيفتّح وبيوحّد لون البشرة بالألفا أربوتين وفيتامين سي، مع حماية SPF 50+.",
    feats:["بيفتّح ويوحّد لون البشرة","فيه ألفا أربوتين وفيتامين سي","حماية SPF 50+"],
    specs:["Alpha-Arbutin","Vitamin C","SPF 50+","Light to Medium","40 ml"]},
-  {id:"bbmatte", type:"bb", img:"water/bbmatte.jpg", price:P,
+  {id:"bbmatte", type:"bb", img:"water/bbmatte-dry.jpg", price:14,
    name:"بي بي كريم بدون لمعة SPF 50+", en:"BareMatte BB Cream SPF 50+",
    desc:"لون خفيف بيوحّد البشرة الدهنية والمختلطة، وبيوازن الدهون، وبيترك الوجه مطفّي، مع حماية من الشمس.",
    feats:["مطفّي وبدون لمعة","بيوحّد لون البشرة ومظهر المسام","تغطية متوسطة وملمس خفيف","حماية من أشعة UVA و UVB"],
    specs:["Succinic Acid","Tasmanian Pepper","SPF 50+","Light to Medium","40 ml"]},
-  {id:"bbhydra", type:"bb", img:"water/bbhydra.jpg", price:P,
+  {id:"bbhydra", type:"bb", img:"water/bbhydra-dry.jpg", price:14,
    name:"بي بي كريم مرطّب SPF 50+", en:"HydraTone BB Cream SPF 50+",
    desc:"لون خفيف بيوحّد البشرة الجافة والمختلطة وبيرطّبها، بالسيراميد وحمض الهيالورونيك، مع حماية من الشمس.",
    feats:["ترطيب قوي ومظهر مضوّي","بيوحّد لون البشرة","تغطية خفيفة لمتوسطة","حماية من أشعة UVA و UVB"],
-   specs:["4D Hyaluronic Acid","Ceramide Complex","SPF 50+","Light to Medium","40 ml"]}
+   specs:["4D Hyaluronic Acid","Ceramide Complex","SPF 50+","Light to Medium","40 ml"]},
+  
+  {id:"teatree", type:"body", img:"oriental/teatree.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+   name:"صابون شجرة الشاي", en:"Tea Tree Soap",
+   desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بزيت شجرة الشاي وزبدة الشيا وملح البحر الميت.", feats:[], specs:[]},
+  {id:"rosemary", type:"body", img:"oriental/rosemary.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+   name:"صابون إكليل الجبل", en:"Rosemary Soap",
+   desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بورق إكليل الجبل وزيته. للجسم والوجه وفروة الراس.", feats:[], specs:[]},
+  {id:"deadsea", type:"body", img:"oriental/deadsea.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+   name:"صابون البحر الميت", en:"Dead Sea Soap",
+   desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بطينة البحر الميت وملحه وزبدة المانجا.", feats:[], specs:[]},
+  {id:"aroma", type:"body", img:"oriental/aroma.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+   name:"زبدة الجسم Aroma", en:"Aroma Body Butter",
+   desc:"زبدة جسم نباتية، خفيفة وبتنمتص بسرعة، وريحتها فانيلا وجيرانيوم وكينا.", feats:[], specs:[]},
+  {id:"legacy", type:"body", img:"oriental/legacy.jpg", price:TRIAL ? 5 : null, brand:"Oriental Nuts",
+   name:"زبدة الجسم Legacy", en:"Legacy Body Butter",
+   desc:"زبدة جسم نباتية غنية للبشرة الجافة، بزبدة الشيا والكاكاو وزيت الأرجان.", feats:[], specs:[]}
 ];
 const W_BASE = "للاستعمال الخارجي بس. جرّبيه أول على جزء صغير من البشرة، وإذا صار تهيّج وقّفيه واستشيري طبيب جلدية. بعيد عن العيون، وإذا لمسها اغسليها بمي كتير. ما بينصح فيه للبشرة المتهيّجة. بعيد عن متناول الأطفال.";
 const W_SUN = " استعملي واقي شمس طول فترة استعماله.";
@@ -704,7 +963,24 @@ const SPF_HOW = "آخر خطوة بروتينك، بكمية متساوية عل
 const SPF_WARN = "للاستعمال الخارجي بس. جرّبيه أول على جزء صغير من البشرة، وإذا صار تهيّج وقّفيه واستشيري طبيب. بيتخزّن على حرارة الغرفة.";
 const BB_HOW = "بعد عنايتك اليومية، وزّعيه بالتساوي على وجهك بأصابعك أو بالفرشاة، قبل ما تطلعي من البيت. والمسا شيليه بغسول مناسب.";
 const BB_WARN = "للاستعمال الخارجي بس، وللوجه. جرّبيه أول على جزء صغير من البشرة، وإذا صار تهيّج وقّفيه واستشيري طبيب جلدية. بعيد عن العيون، وإذا لمسها اغسليها بمي كتير. بيتخزّن بمكان بارد ومعتم، بعيد عن متناول الأطفال.";
+const ON_FREE = "البارابين، والسيليكون، والكبريتات، والزيوت المعدنية، والعطور الصناعية، والألوان الصناعية، والفثالات.";
+const SOAP_WARN = "جرّبيها أول على جزء صغير من البشرة. بعيد عن العيون، وإذا لمستها اغسليها بمي فوراً. خلّيها بمكان ناشف بين الاستعمالات عشان تعيش أكثر. بعيد عن متناول الأطفال.";
 const INFO = {
+ teatree:{actives:[["زيت شجرة الشاي العطري","بينظّف البشرة الدهنية واللي بتطلعلها حبوب."],["قشور الصابون (Soap Nuts)","بتعطي رغوة نظيفة ولطيفة."],["زبدة الشيا وزيت الزيتون","بيرطّبوا البشرة وقت التنظيف."],["ملح البحر الميت","بيساعد ينقّي البشرة من الدهون الزائدة."]],
+  full:"زيت الزيتون، زيت جوز الهند، زيت الخروع، زيت الأفوكادو، زيت اللوز الحلو، زبدة الشيا، قشور الصابون، الماء المقطر، ملح البحر الميت، فيتامين E، زيت شجرة الشاي العطري.", free:ON_FREE,
+  warn:SOAP_WARN+" بحذر على البشرة الجافة كتير أو الحساسة كتير. مش على جرح مفتوح أو جلد متهيّج كتير، إلا باستشارة طبيب."},
+ rosemary:{actives:[["ورق إكليل الجبل وزيته العطري","بينظّفوا البشرة الدهنية وبيعطوا إحساس منعش."],["قشور الصابون (Soap Nuts)","بتعطي رغوة نظيفة ولطيفة."],["زبدة الشيا وزيت الزيتون","بيرطّبوا البشرة وقت التنظيف."],["ملح البحر الميت","بيساعد ينقّي البشرة."]],
+  full:"زيت الزيتون، زيت جوز الهند، زيت الخروع، زيت الأفوكادو، زيت اللوز الحلو، زبدة الشيا، ورق إكليل الجبل، قشور الصابون، الماء المقطر، ملح البحر الميت، فيتامين E، زيت إكليل الجبل العطري.", free:ON_FREE,
+  warn:"للحامل: مش بدون استشارة طبيب. "+SOAP_WARN+" بحذر على البشرة الحساسة كتير أو الجافة كتير."},
+ deadsea:{actives:[["طينة البحر الميت وملحه","معادن طبيعية بتساعد تنقّي البشرة."],["زبدة المانجا","بتعطي البشرة ملمس ناعم."],["زيت نخالة الأرز","مضاد أكسدة، للبشرة الباهتة."],["زيت نواة المشمش","خفيف، ولطيف على البشرة الحساسة."],["قشور الصابون (Soap Nuts)","بتعطي رغوة نظيفة ولطيفة."]],
+  full:"زيت الزيتون، زيت نواة المشمش، زيت نخالة الأرز، زيت الخروع، زيت الأفوكادو، زبدة المانجا، قشور الصابون (Soap Nuts)، طينة البحر الميت، الماء المقطر، ملح البحر الميت، فيتامين E.", free:ON_FREE,
+  warn:SOAP_WARN+" ما تكثّري منها على الوجه."},
+ aroma:{actives:[["زيت بذرة العنب والجوجوبا","ترطيب خفيف وبينمتص بسرعة."],["زبدة الشيا والمانجا","بيحبسوا الرطوبة بالبشرة."],["زبدة الأفوكادو","بتغذّي البشرة الجافة."],["زيت Buriti وزيت Baobab","مضادات أكسدة، وبيدعموا مرونة البشرة."],["الفانيلا والجيرانيوم والكينا","زيوت عطرية، ومنها الريحة."]],
+  full:"زبدة الشيا، زبدة الأفوكادو، زبدة المانجا، زيت بذرة العنب، زيت Buriti، زيت الجوجوبا، زيت Baobab، زيت الفانيلا العطري، زيت الجيرانيوم العطري، زيت زهرة الربيع، زيت الكينا العطري، زيت زهرة الكاميليا، فيتامين E.", free:ON_FREE,
+  warn:"للاستعمال الخارجي بس. جرّبيها أول على جزء صغير من البشرة. بعيد عن الشمس المباشرة ومتناول الأطفال."},
+ legacy:{actives:[["زبدة الشيا والكاكاو","ترطيب غني للبشرة الجافة."],["زيت الأرجان","بيدعم مرونة البشرة الناضجة."],["زيت نبق البحر","مضاد أكسدة."],["زيت فاكهة الورد (Rosehip)","بيلطّف مظهر الجفاف."],["خشب الصندل والياسمين وزهرة البرتقال","زيوت عطرية، ومنها الريحة."]],
+  full:"زبدة الشيا، زبدة الكاكاو، زبدة المانجا، زيت المكاديميا، زيت الأرجان، زيت الجوجوبا، زيت فاكهة الورد، زيت خشب الصندل العطري، زيت الياسمين العطري، زيت زهرة البرتقال العطري، زيت المورينجا، زيت نبق البحر، فيتامين E.", free:ON_FREE,
+  warn:"للاستعمال الخارجي بس. جرّبيها أول على جزء صغير من البشرة. بعيد عن متناول الأطفال."},
  sali:{solves:["المسام والرؤوس السوداء","الحبوب","توازن الدهون"],
   actives:[["حمض الساليسيليك","بيقشّر الخلايا الميتة من المسام وسطح البشرة."],["خلاصة الشاي الأخضر","بتهدّي البشرة وبتساعد على توازن الدهون."],["نياسيناميد","بيقوّي حاجز البشرة وبيوازن الدهون."],["Zinc PCA","بيوازن إفراز الدهون."]],
   how:"مرتين باليوم، الصبح والمسا: بلّلي وجهك بالمي، ودلّكيه بكمية كافية بحركات دائرية، واشطفيه بمي كتير.",
@@ -792,14 +1068,14 @@ const INFO = {
   actives:[["Witch Hazel","بيدعم ترطيب البشرة."],["Bilberry","مضاد أكسدة، وبيوازن دهون البشرة."],["Centella Asiatica","بتدعم الكولاجين ومضادات الأكسدة."],["Pentavitin","بيدعم حاجز البشرة وبيزيد قدرتها على الترطيب."],["Pepha Age","بيساعد يحمي من تأثير الضوء الأزرق والشمس."],["حمض الهيالورونيك (Hymagic-4D)","ترطيب على أكتر من طبقة."]],
   how:SPF_HOW, skin:"للبشرة الدهنية والمختلطة، واللي بتطلعلها حبوب.", warn:SPF_WARN},
  spfinv:{solves:["حماية UVA/UVB","البشرة اللي بدها ترطيب","عناية ضد علامات التقدم بالعمر"],
-  actives:[["حمض الهيالورونيك (4 أنواع)","ترطيب على أكتر من طبقة."],["زبدة الشيا","بترطّب البشرة."],["Centella Asiatica","بتهدّي البشرة وبتدعم تجديدها."],["غليسيرين","مرطّب بيسحب الرطوبة للبشرة."],["فلاتر الشمس","كيميائية ومعدنية (Zinc Oxide وTitanium Dioxide)."]],
+  actives:[["حمض الهيالورونيك (4 أنواع)","ترطيب على أكتر من طبقة."],["زبدة الشيا","بترطّب البشرة."],["Centella Asiatica","بتهدّي البشرة وبتدعم تجديدها."],["غليسيرين","مرطّب بيسحب الرطوبة للبشرة."],["فلاتر الشمس","كيميائية ومعدنية (Zinc Oxide و Titanium Dioxide)."]],
   how:SPF_HOW, skin:"لكل أنواع البشرة، وخصوصاً الجافة.", warn:SPF_WARN},
  spfblem:{solves:["حماية UVA/UVB","حماية من الضوء الأزرق","عدم توحيد اللون","البقع الداكنة"],
-  actives:[["أربوتين","بيساعد يفتّح البشرة ويوحّد لونها."],["نياسيناميد","مرطّب، وبيوازن لون البشرة."],["Pepha Age","بيساعد يحمي من تأثير الضوء الأزرق والشمس."],["فيتامين E","مضاد أكسدة، وبيساعد يمنع البقع والتجاعيد."],["حمض الهيالورونيك (4 أنواع)","ترطيب على أكتر من طبقة."],["فلاتر الشمس","معدنية (Zinc Oxide وTitanium Dioxide) وكيميائية."]],
+  actives:[["أربوتين","بيساعد يفتّح البشرة ويوحّد لونها."],["نياسيناميد","مرطّب، وبيوازن لون البشرة."],["Pepha Age","بيساعد يحمي من تأثير الضوء الأزرق والشمس."],["فيتامين E","مضاد أكسدة، وبيساعد يمنع البقع والتجاعيد."],["حمض الهيالورونيك (4 أنواع)","ترطيب على أكتر من طبقة."],["فلاتر الشمس","معدنية (Zinc Oxide و Titanium Dioxide) وكيميائية."]],
   how:SPF_HOW, skin:"لكل أنواع البشرة، وخصوصاً اللي فيها بقع.", warn:SPF_WARN}
 };
 const $ = s => document.querySelector(s);
-const money = n => `${n} ${CONFIG.currency}`;
+const money = n => n == null ? T("السعر قريباً") : `\u2066${CONFIG.currency}${n}\u2069`;
 function byId(id){ return PRODUCTS.find(p => p.id === id); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -848,13 +1124,13 @@ function tick(){ step(); requestAnimationFrame(tick); }
 // backup: keeps the words in step even when the browser slows its frames
 setInterval(() => { if (performance.now() - lastStep > 250) step(); }, 200);
 let held = reduce, inView = true, again = 0; // held = she stopped it herself
-const ptog = $("#ptog");
+const ptog = $("#ptog"); ptog.hidden = !reduce; 
 function film(){
   const open = document.body.classList.contains("pvopen") || document.body.classList.contains("bagopen");
   if (held || !inView || open){ clearTimeout(again); vid.pause(); }
   else if (vid.ended){ clearTimeout(again); again = setTimeout(() => { if (!held && inView){ vid.currentTime = 0; vid.play().catch(() => {}); } }, 2200); }
   else vid.play().catch(() => {});
-  ptog.classList.toggle("off", held); ptog.setAttribute("aria-label", held ? "شغّلي الفيديو" : "وقّفي الفيديو");
+  ptog.classList.toggle("off", held); ptog.setAttribute("aria-label", T(held ? "شغّلي الفيديو" : "وقّفي الفيديو"));
 }
 vid.addEventListener("ended", film);
 ptog.onclick = () => { held = !held; film(); };
@@ -867,15 +1143,34 @@ requestAnimationFrame(tick);
 
 /* ================= المتجر والسلة ================= */
 let cart = JSON.parse(localStorage.getItem("rameer-trial-cart") || "[]");
-cart = cart.filter(l => PRODUCTS.some(p => p.id === l.id) || /^box-/.test(l.id));
+
 const count = () => cart.reduce((s, l) => s + l.qty, 0);
 const total = () => cart.reduce((s, l) => s + l.qty * byId(l.id).price, 0);
 function save(bump){
   localStorage.setItem("rameer-trial-cart", JSON.stringify(cart));
-  const bd = $("#badge"); bd.textContent = count(); bd.classList.toggle("zero", !count());
+  const bd = $("#badge"), b2 = $("#pvBag .badge"); [bd, b2].forEach(b => { b.textContent = count(); b.classList.toggle("zero", !count()); });
   if (bump){ bd.classList.remove("bump"); void bd.offsetWidth; bd.classList.add("bump"); }
-  drawBag();
+  drawBag(); drawSlots();
 }
+/* مكان الزر على الكرت: «أضيفي»، ولما يصير منه بالسلة بيصير − العدد +. دايماً نفس رقم السلة */
+const inBag = id => cart.reduce((s, l) => s + (l.id === id ? l.qty : 0), 0);
+function drawSlots(){
+  document.querySelectorAll("[data-slot]").forEach(e => {
+    const id = e.dataset.slot, n = inBag(id), box = id.startsWith("box-"), had = e.contains(document.activeElement);
+    if (n && e.querySelector(".cnt")){ e.querySelector("span").textContent = n; return; }
+    if (!n && e.firstChild && !e.querySelector(".cnt")) return;
+    e.innerHTML = n ? `<div class="cnt" role="group" aria-label="الكمية"><button data-dec="${id}" aria-label="أقل">−</button><span aria-live="polite">${n}</span><button data-inc="${id}" aria-label="أكتر">+</button></div>`
+      : box ? `<button class="gold" data-first="${id}">أضيفي البوكس للسلة</button>` : `<button class="add" data-first="${id}">أضيفي</button>`;
+    if (had) e.querySelector(n ? "[data-inc]" : "button").focus({ preventScroll:true });
+  });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-first],[data-inc],[data-dec]"); if (!b) return;
+  const d = b.dataset; if (d.first) return add(d.first);
+  const id = d.inc || d.dec, i = cart.findIndex(l => l.id === id); if (i < 0) return;
+  if (d.inc) cart[i].qty++; else if (--cart[i].qty <= 0) cart.splice(i, 1);
+  save(!!d.inc);
+});
 function add(id, opt){
   const l = cart.find(x => x.id === id && (x.opt || "") === (opt || ""));
   if (l) l.qty++; else cart.push({ id, opt: opt || "", qty: 1 });
@@ -885,21 +1180,26 @@ $("#heroPrice").textContent = money(byId("arbutin").price);
 if ($("#mainPrice")) $("#mainPrice").textContent = money(byId("arbutin").price);
 $("#heroAdd").onclick = () => { add("arbutin"); go($("#shop")); };
 document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => add(b.dataset.add));
-const TYPES = [["serum","سيرومات"],["toner","تونر"],["cleanser","غسول"],["cream","كريمات الوجه والعيون"],["spf","واقي الشمس"],["bb","بي بي كريم"]];
+const TYPES = [["serum","سيرومات"],["toner","تونر"],["cleanser","غسول"],["cream","كريمات الوجه والعيون"],["spf","واقي الشمس"],["bb","بي بي كريم"],["body","صابون وعناية الجسم"]];
 let cat = "all";
-const CONCERNS = [["spots","بقع وكلف",["arbutin","vitc","bb","nia5","spfblem"]],["acne","حبوب ومسام",["nia5","nia10","toner","glycolic","sali","oilcream","spfdry","bbmatte"]],["hydra","ترطيب",["hyal","moist","oilcream","cleanser","pha","spfinv","bbhydra"]],["age","تجاعيد",["retinol","vitc","hyal","moist","eye","sinoz"]],["eyes","العيون",["eye","sinoz"]],["sun","حماية من الشمس",["spfdry","spfinv","spfblem","bb","bbmatte","bbhydra"]]];
+const CONCERNS = [["spots","بقع وكلف",["arbutin","vitc","bb","nia5","spfblem"]],["acne","حبوب ومسام",["nia5","nia10","toner","glycolic","sali","oilcream","spfdry","bbmatte"]],["hydra","ترطيب",["hyal","moist","oilcream","cleanser","pha","spfinv","bbhydra"]],["age","تجاعيد",["retinol","vitc","hyal","moist","eye","sinoz"]],["eyes","العيون",["eye","sinoz"]],["sun","حماية من الشمس",["spfdry","spfinv","spfblem","bb","bbmatte","bbhydra"]],["body","الجسم",["teatree","rosemary","deadsea","aroma","legacy"]]];
 const BOXES = [
-  {id:"box-oily", tab:"دهنية", type:"box", img:"boxes/oily.jpg", price:40, was:45, name:"بوكس البشرة الدهنية", en:"Oily Skin Box",
+  {id:"box-oily", tab:"دهنية", type:"box", img:"boxes/oily.jpg", price:null, name:"بوكس البشرة الدهنية", en:"Oily Skin Box",
    desc:"تلات خطوات للبشرة الدهنية: تنظيف المسام، والسيروم، والحماية من الشمس بدون لمعة.",
    items:[["toner","المسا: بعد تنظيف البشرة، بقطنة أو بإيدك. ما بدّه شطف."],["nia5","الصبح والمسا: كم قطرة على الوجه ما عدا حوالين العيون."],["spfdry","الصبح: آخر خطوة. وجدّديه كل 2–3 ساعات."]]},
-  {id:"box-dry", tab:"جافة", type:"box", img:"boxes/dry.jpg", price:40, was:45, name:"بوكس البشرة الجافة", en:"Dry Skin Box",
+  {id:"box-dry", tab:"جافة", type:"box", img:"boxes/dry.jpg", price:null, name:"بوكس البشرة الجافة", en:"Dry Skin Box",
    desc:"تلات خطوات للبشرة الجافة: غسول لطيف، وترطيب، وواقي شمس مرطّب.",
    items:[["cleanser","الصبح والمسا: دلّكي وجهك فيه وهو مبلول، واشطفيه."],["hyal","الصبح والمسا: كم قطرة بعد الغسول. ما بدّه شطف."],["spfinv","الصبح: آخر خطوة. وجدّديه كل 2–3 ساعات."]]},
-  {id:"box-spots", tab:"بقع وكلف", type:"box", img:"boxes/spots.jpg", price:40, was:45, name:"بوكس البقع والكلف", en:"Dark Spots Box",
+  {id:"box-spots", tab:"بقع وكلف", type:"box", img:"boxes/spots.jpg", price:null, name:"بوكس البقع والكلف", en:"Dark Spots Box",
    desc:"سيرومين لتوحيد اللون وتخفيف البقع، وواقي شمس ملوّن بيحمي من البقع الجديدة.",
-   items:[["vitc","الصبح: 1–2 قطرة بعد تنظيف البشرة، واستني لحد ما ينمتص."],["spfblem","الصبح: آخر خطوة، بعد السيروم. وجدّديه كل 2–3 ساعات."],["arbutin","المسا: كم قطرة بعد تنظيف البشرة. ما بينحط مع فيتامين سي بنفس الروتين."]]}
+   items:[["vitc","الصبح: 1–2 قطرة بعد تنظيف البشرة، واستني لحد ما ينمتص."],["spfblem","الصبح: آخر خطوة، بعد السيروم. وجدّديه كل 2–3 ساعات."],["arbutin","المسا: كم قطرة بعد تنظيف البشرة. ما بينحط مع فيتامين سي بنفس الروتين."]]},
+  {id:"box-body", tab:"الجسم", type:"box", img:"boxes/body.jpg", price:null, name:"بوكس الجسم للبشرة الجافة", en:"Dry Body Box",
+   desc:"خطوتين لجسم ناعم ومرطّب: صابون لطيف بطين البحر الميت، وبعده زبدة غنية للبشرة الجافة.",
+   items:[["deadsea","بالحمّام: بلّليها، ودلّكي فيها جسمك بلطف لحد ما ترغّي، واشطفي منيح."],["legacy","بعد الحمّام: دلّكيها بلطف على جسمك، وركّزي على الأماكن الأنشف."]]}
 ];
+BOXES.forEach(b => { if (TRIAL) b.price = b.items.reduce((s,[id]) => s + byId(id).price, 0); }); 
 PRODUCTS.push(...BOXES);
+cart = cart.filter(l => { const p = byId(l.id); return p && p.price != null; });
 /* keeps the plus of "SPF 50+" on its right side inside Arabic text */
 const ltr = t => t.replace(/SPF 50\+/g, "\u2066SPF 50+\u2069");
 PRODUCTS.forEach(p => { p.name = ltr(p.name); p.desc = ltr(p.desc); if (p.feats) p.feats = p.feats.map(ltr); });
@@ -926,7 +1226,12 @@ const LINES = {
  sinoz:"تحت عيونك باين تعب؟ هاد للهالات والانتفاخ.",
  spfdry:"بيحميكي من الشمس، ووجهك ما بيلمع.",
  spfinv:"بيحمي وبيرطّب، للبشرة الناشفة.",
- spfblem:"فيه لون خفيف، بيوحّد وبيحمي."
+ spfblem:"فيه لون خفيف، بيوحّد وبيحمي.",
+ teatree:"للبشرة الدهنية، واللي بتطلعلها حبوب.",
+ rosemary:"منعش، للجسم والوجه وفروة الراس.",
+ deadsea:"للبشرة الجافة والباهتة، وبدون زيوت عطرية.",
+ aroma:"خفيفة، وريحتها فانيلا وجيرانيوم.",
+ legacy:"غنية، للبشرة الجافة."
 };
 /* card title in two lines: what it is (bold) + what it is for; the full name stays in the product page and the order */
 const SHORT = {
@@ -938,8 +1243,15 @@ const SHORT = {
  moist:["كريم الترطيب اليومي","بالسيراميد"], oilcream:["كريم مرطّب خفيف","للبشرة الدهنية"],
  eye:["كريم محيط العين","بالريتينول"], sinoz:["كريم العيون","بالأفوكادو"],
  bbmatte:["بي بي كريم","بدون لمعة","SPF 50+"], bbhydra:["بي بي كريم","مرطّب","SPF 50+"], bb:["بي بي كريم","لتوحيد اللون","SPF 50+"],
- spfdry:["واقي شمس","بدون لمعة","SPF 50+"], spfinv:["واقي شمس مرطّب","","SPF 50+"], spfblem:["واقي شمس ملوّن","","SPF 50+"]
+ spfdry:["واقي شمس","بدون لمعة","SPF 50+"], spfinv:["واقي شمس مرطّب","","SPF 50+"], spfblem:["واقي شمس ملوّن","","SPF 50+"],
+ teatree:["صابون شجرة الشاي",""], rosemary:["صابون إكليل الجبل",""], deadsea:["صابون البحر الميت",""], aroma:["زبدة الجسم","","Aroma"], legacy:["زبدة الجسم","","Legacy"]
 };
+if (EN){
+  PRODUCTS.forEach(p => { const [name,a,b,c,line,desc] = EN.P[p.id]; p.name = name; p.desc = desc; if (LINES[p.id]) LINES[p.id] = line; if (SHORT[p.id]) SHORT[p.id] = [a,b,c]; });
+  BOXES.forEach(b => { b.tab = EN.TABS[b.id]; b.items.forEach((x,i) => { x[1] = EN.ITEMS[b.id][i]; }); });
+  TYPES.forEach(x => { x[1] = EN.TYPES[x[0]]; }); CONCERNS.forEach(x => { x[1] = EN.CONCERNS[x[0]]; });
+  Object.keys(EN.INFO).forEach(k => Object.assign(INFO[k], EN.INFO[k]));
+}
 const title = p => { const [a,b,c] = SHORT[p.id] || [p.name,""]; return `<b>${esc(a)}</b> <span>${esc(b)}${b && c ? " · " : ""}${c ? `<bdi dir="ltr">${c}</bdi>` : ""}</span>`; };
 const itemHTML = p => `
   <div class="item">
@@ -947,40 +1259,25 @@ const itemHTML = p => `
     <h4 data-open="${p.id}">${title(p)}</h4>
     <p class="ln">${esc(LINES[p.id]||"")}</p>
     ${p.options ? `<select data-opt="${p.id}" aria-label="النوع">${p.options.map(o => `<option>${esc(o)}</option>`).join("")}</select>` : ""}
-    <div class="row"><span class="pr">${money(p.price)}</span><button class="add" data-g="${p.id}">أضيفي</button></div>
+    <div class="row"><span class="pr${p.price == null ? " soon" : ""}">${money(p.price)}</span>${p.price == null ? `<button class="add" data-open="${p.id}">التفاصيل</button>` : `<div data-slot="${p.id}"></div>`}</div>
   </div>`;
 const bestFirst = a => [...a].sort((x,y) => (PICKS.indexOf(x.id)+1||99) - (PICKS.indexOf(y.id)+1||99));
 function drawGrid(){
 const cc = CONCERNS.find(c => c[0]===cat);
 $("#grid").innerHTML = cc ? bestFirst(PRODUCTS.filter(p => cc[2].includes(p.id))).map(itemHTML).join("")
-  : TYPES.map(([k,l]) => `<h3 class="gh">${l}</h3>` + bestFirst(PRODUCTS.filter(p => p.type===k)).map(itemHTML).join("")).join("");
-document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
-  const sel = document.querySelector(`[data-opt="${b.dataset.g}"]`); add(b.dataset.g, sel ? sel.value : "");
-});
+  : TYPES.map(([k,l]) => `<h3 class="gh" id="t-${k}">${l}</h3>` + bestFirst(PRODUCTS.filter(p => p.type===k)).map(itemHTML).join("")).join("");
+drawSlots();
 document.querySelectorAll("#grid [data-open]").forEach(el => el.onclick = () => openProd(el.dataset.open));
 }
-/* phone: going down hides the logo row, going up brings it back */
-const phone = matchMedia("(max-width:820px),(orientation:portrait)"), H = k => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k));
-let lastY = scrollY, hold = 0;
-const tight = v => document.body.classList.toggle("tight", v && phone.matches);
-const barH = () => document.body.classList.contains("tight") ? H("--sh") : H("--nh") + H("--sh");
-function go(el){ // the target lands right under the bar, whichever height the bar will have
-  const y = el.getBoundingClientRect().top + scrollY, down = y - barH() > scrollY + 4, up = y - barH() < scrollY - 4;
-  if (down) tight(true); else if (up) tight(false);
-  hold = performance.now() + 1200; lastY = y - barH(); scrollTo({ top: y - barH(), behavior: reduce ? "auto" : "smooth" });
-}
-addEventListener("scroll", () => {
-  if (performance.now() < hold){ if (Math.abs(scrollY - lastY) < 2) hold = 0; return; }
-  if (scrollY < 40) tight(false); else if (Math.abs(scrollY - lastY) > 8) tight(scrollY > lastY); else return;
-  lastY = scrollY;
-}, { passive:true });
-phone.addEventListener("change", () => tight(false));
-$(".nav").addEventListener("focusin", e => { if (e.target.matches(".logo")) tight(false); });
-$(".logo").onclick = e => { e.preventDefault(); tight(false); lastY = 0; hold = performance.now() + 1200; scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); };
+
+const H = k => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k));
+const barH = () => H("--nh") + H("--sh");
+const go = (el, gap = 0) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - gap - barH(), behavior: reduce ? "auto" : "smooth" }); // the target lands right under the bar
+$(".logo").onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); };
 document.querySelectorAll('a[href="#shop"]').forEach(a => a.onclick = e => { e.preventDefault(); go($("#shop")); });
 let spot = ""; // "boxes" while the boxes are on screen
 const CHIPS = [["all","الكل",PRODUCTS.filter(p => p.type!=="box").length],["boxes","البوكسات",BOXES.length],...CONCERNS.map(c => [c[0],c[1],c[2].length])];
-$("#ctabs").innerHTML = CHIPS.map(c => `<button data-cc="${c[0]}">${c[1]}<small>${c[2]}</small></button>`).join("");
+$("#ctabs").innerHTML = CHIPS.map(c => `<button data-cc="${c[0]}">${c[1]}</button>`).join("");
 const chips = [...document.querySelectorAll("[data-cc]")];
 function drawConcerns(){
   const now = spot || cat;
@@ -993,6 +1290,41 @@ chips.forEach(b => b.onclick = () => {
   $("#gTitle").textContent = c ? c[1] : ""; $("#gTitle").hidden = !c;
   drawGrid(); drawConcerns(); go($("#shop"));
 });
+/* ---------- قائمة الأقسام ---------- */
+
+const outOf = () => T(document.body.classList.contains("pvopen") ? "رجوع" : "الصفحة الرئيسية"); // السلة فوق صفحة منتج بترجع للمنتج
+const LAYER = {
+  menu:{ is:() => document.body.classList.contains("menuopen"), set(o){ document.body.classList.toggle("menuopen", o); $("#menuBtn").setAttribute("aria-expanded", o); (o ? $("#closeMenu") : $("#menuBtn")).focus({ preventScroll:true }); } },
+  bag:{ is:() => document.body.classList.contains("bagopen"), set(o){ document.body.classList.toggle("bagopen", o); if (o) $("#closeBag span").textContent = outOf(); } },
+  lb:{ is:() => $("#lb").classList.contains("on"), set(o){ $("#lb").classList.toggle("on", o); } },
+  info:{ is:() => document.body.classList.contains("infostep"), set(o){ const b = $("#bagBody"); if (o) b.dataset.y = b.scrollTop; document.body.classList.toggle("infostep", o); $("#closeBag span").textContent = o ? T("السلة") : outOf(); drawBag(); b.scrollTop = o ? 0 : +b.dataset.y || 0; } }
+};
+function layer(k, o){
+  const L = LAYER[k], st = history.state || {}; if (L.is() === o) return;
+  L.set(o);
+  if (o){ history.scrollRestoration = "manual"; history.pushState({ ...st, ov:k }, "", location.href); }
+  else if (st.ov === k) history.back();
+}
+addEventListener("popstate", e => { const k = e.state && e.state.ov; Object.keys(LAYER).forEach(n => { if (n !== k && LAYER[n].is()) LAYER[n].set(false); }); });
+if (history.state && history.state.ov){ const { ov, ...st } = history.state; history.replaceState(st, "", location.href); } // تحديث الصفحة والسلة مفتوحة
+const openMenu = o => layer("menu", o);
+$("#mlist").innerHTML = [...TYPES, ["boxes","البوكسات"]].map(([k,l]) => `<button data-mt="${k}">${l}</button>`).join("") + '<button id="myOrders">طلباتي</button>';
+$("#myOrders").onclick = () => { addEventListener("popstate", () => { history.pushState({ in:1 }, "", "#orders"); route(); }, { once:true }); openMenu(false); };
+$("#menuBtn").onclick = () => openMenu(true); $("#closeMenu").onclick = () => openMenu(false);
+$("#veil").addEventListener("click", () => { if (document.body.classList.contains("menuopen")) openMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menuopen")) openMenu(false); });
+document.querySelectorAll("[data-mt]").forEach(b => b.onclick = () => {
+  openMenu(false); const k = b.dataset.mt;
+  if (k === "boxes") return go($("#boxes"));
+  if (cat !== "all"){ cat = "all"; $("#gTitle").hidden = true; drawGrid(); }
+  spot = ""; drawConcerns(); go(document.getElementById("t-" + k), 18);
+});
+/* ---------- واتساب مباشر، وأسفل الصفحة (رابط إنستغرام وفيسبوك بـ CONFIG) ---------- */
+$("#wab").href = `https://wa.me/${CONFIG.whatsapp}`;
+$("#soc").innerHTML = [[`https://wa.me/${CONFIG.whatsapp}`,"واتساب",$("#wab").innerHTML],
+  [CONFIG.instagram,"إنستغرام",'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.500 20h9a3.5 3.5 0 0 0 3.5-3.500v-9A3.5 3.5 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.250-3.500a1.250 1.250 0 1 1 0 2.500 1.250 1.250 0 0 1 0-2.500z"/></svg>'],
+  [CONFIG.facebook,"فيسبوك",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 22v-8.200h2.800l.450-3.300H13.500V8.400c0-.950.270-1.600 1.650-1.600h1.750V3.850A23 23 0 0 0 14.350 3.700c-2.550 0-4.300 1.550-4.300 4.400v2.400H7.200v3.300h2.850V22z"/></svg>']
+].map(([u,l,i]) => u ? `<a href="${u}" target="_blank" rel="noopener"><i>${i}</i>${l}</a>` : `<span><i>${i}</i>${l}</span>`).join(""); // بدون رابط: الشكل بس، وما بينكبس
 function where(){ // strip is clear over the film, solid over the shop, and follows what is on screen
   const hh = barH(), x = $("#boxes").getBoundingClientRect(), mid = hh + (innerHeight - hh) * .45;
   const s2 = x.top < mid && x.bottom > mid ? "boxes" : "";
@@ -1002,15 +1334,15 @@ function where(){ // strip is clear over the film, solid over the shop, and foll
 addEventListener("scroll", where, { passive:true }); addEventListener("resize", where);
 /* ---------- البانر المتحرك: بيمشي لحاله، وبيوقف أول ما تلمسه ---------- */
 const SLIDE_MS = 6000;
-const LAYERS = {"box-oily":{"front":[0.6695238095238095,0.3304761904761905],"p":{"toner":[0.2381,0.29429,0.17738,0.40095],"nia5":[0.44167,0.40952,0.12024,0.27714],"spfdry":[0.58095,0.37429,0.18333,0.32095]},"c":[0.05008,0.09495,0.9,0.8991]},"box-dry":{"front":[0.6552380952380953,0.34476190476190477],"p":{"cleanser":[0.20714,0.26571,0.2,0.41429],"hyal":[0.43929,0.36762,0.13333,0.31238],"spfinv":[0.59643,0.32476,0.19881,0.35524]},"c":[0.05009,0.09497,0.89998,0.89908]},"box-spots":{"front":[0.6476190476190476,0.3523809523809524],"p":{"arbutin":[0.23452,0.3419,0.13929,0.32667],"spfblem":[0.39524,0.2819,0.2119,0.39143],"vitc":[0.63095,0.3419,0.1369,0.32476]},"c":[0.05007,0.09497,0.89998,0.89909]}};
+const LAYERS = {"box-body":{"front":[0.6342857142857142,0.36571428571428577],"p":{"deadsea":[0.15952,0.43143,0.34167,0.22571],"legacy":[0.53214,0.48286,0.34524,0.17429]},"c":[0,0,1,1]},"box-oily":{"front":[0.6695238095238095,0.3304761904761905],"p":{"toner":[0.2381,0.29429,0.17738,0.40095],"nia5":[0.44167,0.40952,0.12024,0.27714],"spfdry":[0.58095,0.37429,0.18333,0.32095]},"c":[0.05008,0.09495,0.9,0.8991]},"box-dry":{"front":[0.6552380952380953,0.34476190476190477],"p":{"cleanser":[0.20714,0.26571,0.2,0.41429],"hyal":[0.43929,0.36762,0.13333,0.31238],"spfinv":[0.59643,0.32476,0.19881,0.35524]},"c":[0.05009,0.09497,0.89998,0.89908]},"box-spots":{"front":[0.6476190476190476,0.3523809523809524],"p":{"arbutin":[0.23452,0.3419,0.13929,0.32667],"spfblem":[0.39524,0.2819,0.2119,0.39143],"vitc":[0.63095,0.3419,0.1369,0.32476]},"c":[0.05007,0.09497,0.89998,0.89909]}};
 let bi = 0, bStop = reduce, bSeen = false, bT0 = 0, bLeft = SLIDE_MS, bTimer = 0;
 const bs = $("#bslides");
 $("#btabs").innerHTML = BOXES.map((b,i) => `<button role="tab" data-bt="${i}">${b.tab}</button>`).join("");
 $("#bprog").innerHTML = BOXES.map(() => "<i><b></b></i>").join("");
 bs.innerHTML = BOXES.map(p => `<div class="bcard" role="tabpanel" aria-label="${esc(p.name)}"><div class="bph" data-open="${p.id}" role="img" aria-label="${esc(p.name)}" style="background-image:url('images/${p.img}')"><div class="stg" aria-hidden="true"></div></div>
   <div class="btx"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-  <ul>${p.items.map((x,n) => { const q = byId(x[0]); return `<li data-open="${q.id}" style="--n:${n}"><img src="images/${q.photo||q.img}" alt="" loading="lazy"><bdi>${esc(q.name)}</bdi></li>`; }).join("")}</ul>
-  <div class="bbuy"><span class="pr">${money(p.price)} <s>${p.was}</s></span><button class="gold" data-box="${p.id}">أضيفي البوكس للسلة</button></div>
+  <ul>${p.items.map((x,n) => { const q = byId(x[0]); return `<li data-open="${q.id}" style="--n:${n}"><img src="images/${q.photo||q.img}" alt="" loading="lazy"><bdi class="fn">${esc(q.name)}</bdi><b class="sn">${esc(ltr(SHORT[q.id] ? [].concat(SHORT[q.id]).slice(0,2).join(" ") : q.name))}</b></li>`; }).join("")}</ul>
+  <div class="bbuy"><span class="pr${p.price == null ? " soon" : ""}">${money(p.price)}</span>${p.price == null ? "" : `<div data-slot="${p.id}"></div>`}</div>
   <button class="more" data-open="${p.id}">كيف بينستعمل؟</button></div></div>`).join("");
 const bCards = [...bs.children], bBtns = [...document.querySelectorAll("[data-bt]")], bBars = [...document.querySelectorAll("#bprog i")];
 /* المنتجات بتطلع من جوّا البوكس: بوكس فاضي + كل منتج لحاله + وجه البوكس قدّامهم */
@@ -1050,16 +1382,127 @@ const bHalt = () => { if (!bStop){ bStop = true; bRun(); } };
 bBtns.forEach((b,i) => b.onclick = () => { bHalt(); bGo(i); });
 ["pointerdown","touchstart","wheel","keydown","focusin"].forEach(e => bs.addEventListener(e, ev => { if (e!=="wheel" || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) bHalt(); }, { passive:true }));
 bs.addEventListener("scroll", () => { if (!bStop) return; const r = bs.getBoundingClientRect().right; let k = 0, d = 1e9; bCards.forEach((c,i) => { const x = Math.abs(c.getBoundingClientRect().right - r); if (x < d){ d = x; k = i; } }); if (k !== bi){ bi = k; bMark(); } }, { passive:true });
-if (canRise) new IntersectionObserver((e,o) => { if (!e[0].isIntersecting) return; o.disconnect(); BOXES.forEach((b,i) => buildStage(bCards[i], b).then(() => { ready[i] = true; if (i !== bi || !bSeen) bCards[i].classList.add("wait"); }, () => {})); }, { rootMargin:"1200px" }).observe($("#boxes"));
+if (canRise) new IntersectionObserver((e,o) => { if (!e[0].isIntersecting) return; o.disconnect(); BOXES.forEach((b,i) => LAYERS[b.id] && buildStage(bCards[i], b).then(() => { ready[i] = true; if (i !== bi || !bSeen) bCards[i].classList.add("wait"); }, () => {})); }, { rootMargin:"1200px" }).observe($("#boxes"));
 new IntersectionObserver(e => { bSeen = e[0].isIntersecting; if (bSeen) bRise(); bRun(); }, { threshold:.35 }).observe($("#boxes"));
 document.addEventListener("visibilitychange", bRun);
 new MutationObserver(bRun).observe(document.body, { attributes:true, attributeFilter:["class"] });
 addEventListener("resize", () => bGo(bi, false));
 bs.querySelectorAll("[data-open]").forEach(el => el.onclick = () => openProd(el.dataset.open));
-bs.querySelectorAll("[data-box]").forEach(el => el.onclick = () => add(el.dataset.box, ""));
 bMark();
 drawGrid(); drawConcerns(); where();
+/* كلام صفحة كل منتج بالترتيب المعتمد: معلومات سريعة، وبينفعك إذا، وطريقة الاستعمال. المكوّنات والتنبيهات من INFO */
+const NEW = {
+ vitc:{desc:"للبشرة الباهتة واللون مش الموحّد. فيه فيتامين سي 10% وحمض الفيروليك 0.5%.",
+  facts:[["الحجم","30 مل"],["البشرة","كل الأنواع"],["متى","مرة باليوم"]],
+  good:["لون بشرتك مش موحّد، أو فيها بقع","وجهك باهت وبدّه نضارة","عندك خطوط رفيعة وتجاعيد","بشرتك بدها ترطيب"],
+  sub:"بتزيدي أو بتقلّلي حسب حاجة بشرتك.",
+  steps:["نظّفي بشرتك.","حطّي 1–2 قطرة كطبقة رفيعة.","استني دقايق لحد ما ينمتص.","حطّي المرطّب، وبعده واقي الشمس."],
+  note:["عندك سيروم الأربوتين كمان؟","ما تستعمليهم بنفس الروتين: واحد الصبح وواحد المسا."]},
+ arbutin:{facts:[["الحجم","30 مل"],["البشرة","كل الأنواع"],["متى","الصبح والمسا"]],
+  good:["عندك كلف، أو كلف حمل","ضلّت عندك آثار حبوب","عندك بقع من الشمس أو العمر","لون بشرتك مش موحّد"],
+  steps:["نظّفي بشرتك.","حطّي كم قطرة على وجهك.","الصبح: خلّي واقي الشمس آخر خطوة، من أول يوم."],
+  note:["عندك سيروم فيتامين سي كمان؟","ما تستعمليهم بنفس الروتين: واحد الصبح وواحد المسا."]},
+ nia10:{facts:[["الحجم","30 مل"],["البشرة","كل الأنواع"],["متى","كل يوم"]],
+  good:["بشرتك بتحمرّ","مسامك واسعة، أو عندك رؤوس سودا","بتطلعلك حبوب أو ضلّت آثارها","بشرتك دهنية أو باهتة"],
+  steps:["نظّفي بشرتك.","حطّي 1–2 قطرة كطبقة رفيعة.","خلّيه على وجهك، ما بدّه شطف."],
+  note:["بشرتك محمرّة أو حساسة هالفترة؟","استعمليه الصبح والمسا."]},
+ nia5:{facts:[["الحجم","30 مل"],["البشرة","الدهنية والمختلطة"],["متى","الصبح والمسا"]],
+  good:["مسامك مبيّنة","عندك حبوب ورؤوس سودا","بشرتك بتلمع","عندك بقع، أو لون بشرتك مش موحّد"],
+  steps:["نظّفي بشرتك.","حطّي كم قطرة على كل وجهك، ما عدا حوالين العيون.","استني لحد ما ينمتص، وبعدين باقي منتجاتك."],
+  note:["بشرتك جافة أو حساسة؟","الشركة ما بتنصح فيه لبشرتك."]},
+ hyal:{desc:"ترطيب عميق بحمض الهيالورونيك 2% وفيتامين B5.",
+  facts:[["الحجم","30 مل"],["البشرة","كل الأنواع"],["متى","الصبح والمسا"]],
+  good:["بشرتك جافة أو بدها ترطيب عميق","بدك وجهك يبيّن نضر وممتلئ","بدك ملمس ناعم","حاجز بشرتك بدّه دعم"],
+  steps:["نظّفي بشرتك، وخلّيها رطبة شوي.","حطّي كم قطرة. ما بدّه شطف.","حطّي مرطّبك بعده."]},
+ retinol:{facts:[["الحجم","30 مل"],["البشرة","ما عدا الجافة والحساسة"],["متى","المسا بس"]],
+  good:["بلّشت تبيّن عندك خطوط رفيعة وتجاعيد","بشرتك فقدت مرونتها","لون بشرتك مش موحّد","بدك تجدّدي بشرتك"],
+  steps:["المسا، نظّفي بشرتك.","حطّي كم قطرة على كل وجهك بحركات مساج.","خلّيه، ما بدّه شطف."],
+  alert:["للحامل","ما بينصح فيه للحامل، أو إذا في احتمال حمل."]},
+ toner:{facts:[["الحجم","200 مل"],["البشرة","الدهنية والمختلطة"],["متى","المسا"]],
+  good:["مسامك واسعة أو مسدودة","عندك حبوب ورؤوس سودا","ضلّت عندك آثار حبوب","وجهك بيلمع من الدهون"],
+  steps:["المسا، نظّفي بشرتك ونشّفيها.","مرّري التونر بقطنة أو بإيدك.","خلّيه، ما بدّه شطف."],
+  note:["بشرتك حساسة؟","ما بينصح فيه لبشرتك."]},
+ pha:{facts:[["الحجم","200 مل"],["البشرة","كل الأنواع حتى الحساسة"],["متى","الصبح والمسا"]],
+  good:["بشرتك حساسة وبدها تقشير لطيف","وجهك باهت وبدّه إشراقة","بدك ملمس أنعم","بشرتك بدها ترطيب"],
+  how:"استعمليه بروتين الصبح والمسا."},
+ glycolic:{facts:[["الحجم","200 مل"],["البشرة","العادية والمختلطة"],["متى","المسا"]],
+  good:["مسامك مبيّنة","عندك رؤوس سودا","لون بشرتك مش موحّد","بدك توازني دهون بشرتك"],
+  steps:["المسا، نظّفي بشرتك ونشّفيها.","مرّري التونر بقطنة.","خلّيه، ما بدّه شطف."],
+  note:["بشرتك حساسة؟","ما بينصح فيه لبشرتك."]},
+ cleanser:{facts:[["الحجم","200 مل"],["البشرة","الجافة والمختلطة"],["متى","الصبح والمسا"]],
+  good:["بدك غسول لطيف","بشرتك بدها ترطيب","حاجز بشرتك بدّه دعم"],
+  steps:["بلّلي وجهك بالمي.","دلّكيه بكمية كافية بحركات دائرية.","اشطفيه بمي كتير."]},
+ sali:{facts:[["الحجم","200 مل"],["البشرة","الدهنية والمختلطة"],["متى","الصبح والمسا"]],
+  good:["بتطلعلك حبوب","عندك رؤوس سودا ومسام مسدودة","بشرتك دهنية وبتلمع","بدك تشيلي الأوساخ وبقايا المكياج"],
+  steps:["بلّلي وجهك بالمي.","دلّكيه بكمية كافية بحركات دائرية.","اشطفيه بمي كتير."]},
+ moist:{facts:[["الحجم","50 مل"],["البشرة","كل الأنواع"],["متى","الصبح والمسا"]],
+  good:["بشرتك جافة وبدها ترطيب كل يوم","حاجز بشرتك بدّه دعم","عندك خطوط رفيعة","بدك وجهك يبيّن حيوي وممتلئ"],
+  steps:["نظّفي بشرتك.","وزّعيه على كل وجهك بحركات مساج."]},
+ oilcream:{facts:[["الحجم","50 مل"],["البشرة","الدهنية والمختلطة"],["متى","الصبح والمسا"]],
+  desc:"كريم خفيف بيرطّب البشرة الدهنية والمختلطة لحد 72 ساعة حسب الشركة، وبيوازن دهونها، وبدون لمعة.",
+  good:["بشرتك دهنية، وبدها ترطيب","وجهك بيلمع","بتحبي الكريم الخفيف","بدك كريم تحت المكياج"],
+  steps:["نظّفي بشرتك.","وزّعيه على وجهك ورقبتك بحركات مساج."]},
+ eye:{facts:[["الحجم","12 مل"],["البشرة","كل الأنواع"],["متى","المسا بس"]],
+  good:["عندك خطوط رفيعة وتجاعيد حوالين العين","محيط عينك جاف","بدك مظهر أنعم وأكثر إشراق"],
+  sub:"بلّشي بمرة لمرتين بالأسبوع، وزيدي حسب تحمّل بشرتك.",
+  steps:["المسا، نظّفي بشرتك.","دلّكي فيه تحت العين بشويش، براسه المعدني البارد.","خلّيه، ما بدّه شطف."],
+  alert:["للحامل","ما بينصح فيه للحامل، أو إذا في احتمال حمل."]},
+ sinoz:{facts:[["الحجم","15 مل"],["البشرة","كل الأنواع"],["متى","الصبح والمسا"]],
+  good:["عندك هالات","تحت عيونك منتفخ","عندك خطوط رفيعة","محيط عينك جاف أو حساس"],
+  steps:["خدي قد حبة العدس.","طبطبيها بأصابعك حوالين العين، من جوّا لبرّا.","بدون شدّ."],
+  note:["ومرة بالأسبوع كماسك","حطّي طبقة سميكة 5 دقايق، وبعدين شيلي الزيادة."]},
+ spfdry:{facts:[["الحجم","50 مل"],["البشرة","الدهنية والمختلطة"],["الحماية","\u2066SPF 50+ PA++++\u2069"]],
+  good:["بشرتك دهنية، أو بتطلعلك حبوب","ما بتحبي اللمعة بعد واقي الشمس","بدك حماية من UVA و UVB والضوء الأزرق","عندك بقع، أو لون بشرتك مش موحّد"], spf:1},
+ spfinv:{facts:[["الحجم","50 مل"],["البشرة","كل الأنواع"],["الحماية","\u2066SPF 50+ PA++++\u2069"]],
+  good:["بشرتك جافة وبدها ترطيب","بدك حماية من UVA و UVB والضوء الأزرق","بتهتمي بعلامات التقدم بالعمر"], spf:1},
+ spfblem:{facts:[["الحجم","50 مل"],["البشرة","كل الأنواع"],["الحماية","\u2066SPF 50+ PA++++\u2069"]],
+  good:["عندك بقع","بدك لون خفيف بيوحّد بشرتك","بدك حماية من UVA و UVB والضوء الأزرق"], spf:1},
+ bb:{facts:[["الحجم","40 مل"],["اللون","فاتح لوسط"],["الحماية","\u2066SPF 50+\u2069"]],
+  good:["عندك بقع، أو لون بشرتك مش موحّد","بدك تحمي بشرتك من بقع شمس جديدة","بدك لون وحماية بكريم واحد"], bb:1},
+ bbmatte:{facts:[["الحجم","40 مل"],["اللون","فاتح لوسط"],["الحماية","\u2066SPF 50+\u2069"]],
+  good:["بشرتك دهنية أو مختلطة","ما بتحبي اللمعة","مسامك مبيّنة","بدك تغطية متوسطة وملمس خفيف"], bb:1},
+ bbhydra:{facts:[["الحجم","40 مل"],["اللون","فاتح لوسط"],["الحماية","\u2066SPF 50+\u2069"]],
+  good:["بشرتك جافة أو مختلطة","وجهك باهت وبدّه ترطيب","لون بشرتك مش موحّد","بدك تغطية خفيفة لمتوسطة"], bb:1},
+ teatree:{facts:[["الوزن","85 غ"],["البشرة","الدهنية والمختلطة"],["متى","مرة لمرتين باليوم"]],
+  good:["بشرتك دهنية أو مختلطة","بتطلعلك حبوب","بدك تنظيف عميق، وبدون ما تنشف بشرتك"],
+  steps:["بلّلي الصابونة بالمي.","دلّكي فيها وجهك أو جسمك بلطف لحد ما ترغّي.","اشطفي منيح."],
+  note:["للوجه","الأفضل المسا. وإذا بشرتك جافة، مش كل يوم."]},
+ rosemary:{facts:[["الوزن","85 غ"],["البشرة","الدهنية والمختلطة"],["متى","مرة لمرتين باليوم"]],
+  good:["بشرتك دهنية أو مختلطة","فروة راسك دهنية","بشرتك باهتة","بتحبي ريحة الأعشاب المنعشة"],
+  steps:["بلّلي الصابونة بالمي.","دلّكي فيها جسمك أو وجهك أو فروة راسك بلطف لحد ما ترغّي.","اشطفي منيح."],
+  alert:["للحامل","اسألي طبيبك قبل ما تستعمليها، لأنه فيها زيت إكليل الجبل العطري."]},
+ deadsea:{facts:[["الوزن","85 غ"],["البشرة","الجافة والعادية"],["متى","مرة لمرتين باليوم"]],
+  good:["بشرتك جافة أو عادية","بشرتك باهتة وبدها نضارة","بشرتك حساسة، وما بدك زيوت عطرية"],
+  steps:["بلّلي الصابونة بالمي.","دلّكي فيها جسمك أو وجهك بلطف لحد ما ترغّي.","اشطفي منيح."],
+  note:["بشرتك دهنية كتير؟","ما بتكفيكي لحالها، لأنها بتغذّي أكثر ما بتشيل الدهون."]},
+ aroma:{facts:[["البشرة","كل الأنواع"],["القوام","خفيف"],["متى","الصبح والمسا"]],
+  good:["جسمك جاف، أو بشرتك باهتة","بتحبي الترطيب الخفيف اللي بينمتص بسرعة","بتحبي ريحة الفانيلا والجيرانيوم"],
+  steps:["نظّفي بشرتك.","دلّكيها بلطف على جسمك.","عشان تضل الريحة: حطّي على الرسغين، وورا الدينين، والرقبة."]},
+ legacy:{facts:[["البشرة","الجافة والناضجة"],["القوام","غني"],["متى","الصبح والمسا"]],
+  good:["بشرتك جافة كتير","بشرتك ناضجة وبدها مرونة","بتحبي ريحة خشب الصندل والياسمين وزهر البرتقال"],
+  steps:["نظّفي بشرتك.","دلّكيها بلطف على جسمك.","ركّزي على الأماكن الأنشف."],
+  note:["وجهك دهني أو بتطلعلك حبوب؟","ما بتناسب وجهك كخيار أساسي، لأنها تقيلة."]}
+};
+Object.values(NEW).forEach(n => {
+  if (n.spf){ n.steps = ["خلّيه آخر خطوة بروتينك.","وزّعيه بكمية متساوية على كل وجهك.","جدّديه كل 2–3 ساعات خلال النهار."]; }
+  if (n.bb){ n.steps = ["خلّصي عنايتك اليومية.","وزّعيه بالتساوي على وجهك بأصابعك أو بالفرشاة، قبل ما تطلعي.","المسا، شيليه بغسول مناسب."]; }
+});
+if (EN) Object.keys(NEW).forEach(k => { NEW[k] = Object.assign({ desc:EN.P[k][5] }, EN.NEW[k]); });
+function newInfo(p){
+  const n = NEW[p.id], f = INFO[p.id], li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
+  const box = (x, c) => x ? `<div class="nt${c||""}"><b>${esc(x[0])}</b>${esc(x[1])}</div>` : "";
+  const chips = p.specs.filter(x => !/\bml$|^Light to|SPF|PA\+/.test(x));
+  const warn = f.warn ? [...new Set(f.warn.split(/\.\s+/).map(x => x.replace(/\.$/, "").trim()).filter(Boolean))] : [];
+  return `<div class="nw"><div class="fx">${n.facts.map(x => `<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join("")}</div>
+  ${n.alert ? box(n.alert, " al") : ""}
+  <section class="cd"><h4>بينفعك إذا</h4><ul class="ok">${li(n.good)}</ul></section>
+  <section class="cd"><h4>طريقة الاستعمال</h4>${n.sub ? `<p class="sub2">${esc(n.sub)}</p>` : ""}${n.steps ? `<ol>${li(n.steps)}</ol>` : `<p class="one">${esc(n.how)}</p>`}${box(n.note)}</section>
+  <details><summary>${f.full ? "المكوّنات" : "المكوّنات الفعّالة"}</summary>${chips.length ? `<div class="chips">${chips.map(x => `<span><bdi>${esc(x)}</bdi></span>`).join("")}</div>` : ""}${f.actives.map(x => `<div class="ig"><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join("")}${f.full ? `<div class="ig"><b>كل المكوّنات</b><p>${esc(f.full)}</p></div><div class="ig"><b>خالي من</b><p>${esc(f.free)}</p></div>` : ""}</details>
+  ${warn.length ? `<details><summary>تنبيهات</summary><ul>${warn.map(x => `<li>${esc(x)}.</li>`).join("")}</ul></details>` : ""}
+  <div class="src">${p.brand === "Oriental Nuts" ? `الماركة: <bdi>Oriental Nuts</bdi>. والمعلومات من الشركة.` : `المصدر: موقع <bdi>${esc(p.brand||"The Purest Solutions")}</bdi> الرسمي، والعلبة.`}</div></div>`;
+}
 function offInfo(p){
+  if (NEW[p.id]) return newInfo(p);
   if (p.items) return `<div class="off"><h3>شو جوّا البوكس</h3>` + p.items.map((x,i) => { const q = byId(x[0]), f = INFO[x[0]]; return `<section class="bi" data-go="${x[0]}"><img src="images/${q.photo||q.img}" alt=""><div><h4>${i+1}. <bdi>${esc(boxItem(x))}</bdi></h4><p>${esc(x[1]||f.how||"")}</p></div></section>`; }).join("") + `<div class="src">كبسة على أي منتج بتفتح مواصفاته.</div></div>`;
   const f = INFO[p.id] || {}; const sec = (t, h) => `<section><h4>${t}</h4>${h}</section>`;
   const pairs = a => a.map(x => `<p><b>${esc(x[0])}:</b> ${esc(x[1])}</p>`).join("");
@@ -1088,9 +1531,9 @@ const GALLERY = {
  spfdry:["spfdry-ingredients","spfdry-carton"],
  spfinv:["spfinv-ingredients","spfinv-carton"],
  spfblem:["spfblem-ingredients","spfblem-carton"],
- bb:["bb-ingredients","bb-carton","bb-scene","bbs-compare"],
- bbmatte:["bbmatte-ingredients","bbmatte-carton","bbmatte-scene","bbs-compare"],
- bbhydra:["bbhydra-ingredients","bbhydra-carton","bbhydra-scene","bbs-compare"],
+ bb:["bb-ingredients","bb-carton","bb-scene","bbs-compare-dry"],
+ bbmatte:["bbmatte-ingredients","bbmatte-carton","bbmatte-scene","bbs-compare-dry"],
+ bbhydra:["bbhydra-ingredients","bbhydra-carton","bbhydra-scene","bbs-compare-dry"],
  sali:["sali-ingredients","sali-carton"],
  moist:["moist-ingredients","moist-carton"],
  oilcream:["oilcream-ingredients","oilcream-carton","oilcream-scene"],
@@ -1100,7 +1543,7 @@ const GALLERY = {
 const GCAP = {ingredients:"المكوّنات الفعّالة", carton:"العلبة والكرتونة", scene:"المنتج عن قريب", compare:"مقارنة بين التونرات"};
 function shots(p){
   const a = [["images/" + (p.photo||p.img), p.name]];
-  (GALLERY[p.id]||[]).forEach(n => a.push(["images/gallery/" + n + ".jpg", n==="bbs-compare" ? "أي بي بي كريم لبشرتك؟" : GCAP[n.split("-")[1]]]));
+  (GALLERY[p.id]||[]).forEach(n => a.push(["images/gallery/" + (EN && /ingredients|compare/.test(n) ? "en/" : "") + n + ".jpg", n==="bbs-compare-dry" ? "أي بي بي كريم لبشرتك؟" : GCAP[n.split("-")[1]]]));
   if (p.photo) a.push(["images/" + p.img, "صورة من رامير"]);
   return a;
 }
@@ -1117,78 +1560,270 @@ function wireGal(p){
 }
 function openLb(p, i){
   const l = $("#lb"); l.innerHTML = `<div class="ls">${shots(p).map(([u,c]) => `<figure><img src="${u}" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div><button class="lx" aria-label="إغلاق">✕</button>`;
-  l.classList.add("on"); const s = l.firstChild; s.scrollLeft = -i * s.clientWidth; if (Math.abs(s.scrollLeft) < 2 && i) s.scrollLeft = s.children[i].offsetLeft;
-  l.querySelector(".lx").onclick = () => l.classList.remove("on"); l.onclick = e => { if (e.target.tagName === "FIGURE") l.classList.remove("on"); };
+  layer("lb", true); const s = l.firstChild; s.scrollLeft = -i * s.clientWidth; if (Math.abs(s.scrollLeft) < 2 && i) s.scrollLeft = s.children[i].offsetLeft;
+  l.querySelector(".lx").onclick = () => layer("lb", false); l.onclick = e => { if (e.target.tagName === "FIGURE") layer("lb", false); };
 }
-addEventListener("keydown", e => { if (e.key === "Escape") $("#lb").classList.remove("on"); });
-function openProd(id){ if (location.hash !== "#p/" + id) location.hash = "p/" + id; else showProd(id); }
+addEventListener("keydown", e => { if (e.key === "Escape") layer("lb", false); });
+function openProd(id){ if (location.hash !== "#p/" + id) history.pushState({in:1}, "", "#p/" + id); showProd(id); }
 function showProd(id){
   const p = byId(id); if (!p) return closeProd();
   let qty = 1;
   $("#pvIn").innerHTML = `
     ${galHTML(p)}
     <div>
-      <h2>${esc(p.name)}</h2><div class="en">${esc(p.en)}</div>
+      <h2>${esc(p.name)}</h2>${EN && p.en === p.name ? "" : `<div class="en">${esc(p.en)}</div>`}
       <div class="pr">${money(p.price)}${p.was?` <s>${p.was}</s>`:""}</div>
-      <p class="desc">${esc(p.desc)}</p>
+      <p class="desc">${esc((NEW[p.id] && NEW[p.id].desc) || p.desc)}</p>
       ${p.options ? `<h4>اختاري النوع</h4><select id="pvOpt">${p.options.map(o => `<option>${esc(o)}</option>`).join("")}</select>` : ""}
       ${offInfo(p)}
-      <div class="buy">
+      ${p.price == null ? `<div class="buy"><button class="pill dark" disabled>السعر قريباً</button></div>` : `<div class="buy">
         <div class="ctr"><button id="pvMinus" aria-label="أقل">−</button><span id="pvQ">1</span><button id="pvPlus" aria-label="أكتر">+</button></div>
         <button class="pill dark" id="pvAdd">أضيفي للسلة</button>
-      </div>
+      </div>`}
       
     </div>`;
   document.querySelectorAll("#pvIn [data-go]").forEach(el => el.onclick = () => openProd(el.dataset.go));
+  if (p.price != null){
   $("#pvPlus").onclick = () => { $("#pvQ").textContent = ++qty; };
   $("#pvMinus").onclick = () => { if (qty > 1) $("#pvQ").textContent = --qty; };
   $("#pvAdd").onclick = () => { const o = $("#pvOpt") ? $("#pvOpt").value : ""; for (let i = 0; i < qty; i++) add(p.id, o); };
+  }
   wireGal(p); $("#pv").scrollTop = 0; document.body.classList.add("pvopen");
 }
+
+function fromBag(id){
+  if (location.hash === "#p/" + id) return openBag(false);
+  if (!document.body.classList.contains("pvopen")){ LAYER.bag.set(false); history.replaceState({ in:1 }, "", "#p/" + id); return showProd(id); } // صفحة المنتج بتاخد مكان السلة
+  addEventListener("popstate", () => { history.replaceState(history.state, "", "#p/" + id); showProd(id); }, { once:true }); openBag(false); // السلة فوق صفحة منتج تاني
+}
 function closeProd(){ document.body.classList.remove("pvopen"); }
-function route(){ $("#lb").classList.remove("on"); const m = location.hash.match(/^#p\/([\w-]+)/); if (m) showProd(m[1]); else closeProd(); }
+function route(){ showOrder(location.hash); $("#lb").classList.remove("on"); const m = location.hash.match(/^#p\/([\w-]+)/); if (m) showProd(m[1]); else closeProd(); }
 addEventListener("hashchange", route);
-$("#pvBack").onclick = () => { if (location.hash.startsWith("#p/")) history.back(); else closeProd(); };
+$("#pvBack").onclick = () => { if (history.state && history.state.in) return history.back(); history.replaceState(null, "", location.pathname + location.search); closeProd(); }; // رابط مبعوت مباشرة: الرجوع بيفتح المتجر
 document.querySelectorAll("[data-open]").forEach(el => el.onclick = () => openProd(el.dataset.open));
 const info = JSON.parse(localStorage.getItem("rameer-info") || "{}");
+const pieces = n => EN ? n + (n === 1 ? " item" : " items") : n === 1 ? "قطعة وحدة" : n === 2 ? "قطعتين" : n + (n < 11 ? " قطع" : " قطعة");
+const more = () => {
+  if (!document.body.classList.contains("pvopen")){ openBag(false); return go($("#shop")); }
+  addEventListener("popstate", () => { history.replaceState(null, "", location.pathname + location.search); closeProd(); go($("#shop")); }, { once:true }); openBag(false);
+};
+
+const PAIR = {
+ moist:"hyal cleanser spfinv pha bbhydra sinoz nia10", pha:"hyal moist spfinv cleanser bbhydra sinoz nia10", hyal:"moist spfinv cleanser pha bbhydra sinoz",
+ cleanser:"hyal moist spfinv pha bbhydra sinoz", spfinv:"moist hyal cleanser pha bbhydra sinoz", bbhydra:"cleanser moist hyal spfinv pha sinoz", nia10:"spfinv moist hyal cleanser bb sinoz",
+ vitc:"spfblem moist hyal bb cleanser sinoz", arbutin:"spfblem moist cleanser bb hyal sinoz", spfblem:"arbutin moist cleanser bb hyal sinoz", bb:"arbutin spfblem cleanser moist hyal sinoz",
+ retinol:"spfinv moist hyal bb sinoz", eye:"spfinv moist hyal cleanser bb", sinoz:"moist hyal spfinv cleanser pha bbhydra", glycolic:"spfinv moist hyal cleanser bb sinoz",
+ nia5:"spfdry oilcream sali bbmatte hyal sinoz", toner:"spfdry oilcream nia5 bbmatte hyal sinoz", sali:"spfdry oilcream nia5 bbmatte hyal sinoz", oilcream:"sali spfdry nia5 bbmatte hyal sinoz",
+ spfdry:"oilcream nia5 sali bbmatte hyal sinoz", bbmatte:"oilcream nia5 sali spfdry hyal sinoz",
+ "box-oily":"oilcream bbmatte hyal sinoz", "box-dry":"moist pha bbhydra sinoz nia10", "box-spots":"moist cleanser bb hyal sinoz",
+ teatree:"aroma legacy deadsea", rosemary:"legacy aroma deadsea", deadsea:"legacy aroma teatree", aroma:"deadsea teatree legacy", legacy:"deadsea teatree aroma", "box-body":"aroma teatree"
+};
+/* ما بينجمعوا: أربوتين مع فيتامين سي (من الشركة)، والباقي احتياط منّا. والريتينول وكريم العين وإكليل الجبل ما بينقترحوا أبداً (الحامل) */
+const CLASH = [["arbutin","vitc"],["retinol","vitc"],["retinol","sali"],["retinol","toner"],["retinol","glycolic"],["retinol","pha"],["eye","pha"],["eye","sali"],["eye","toner"],["sali","toner"],["sali","glycolic"],["pha","toner"],["pha","glycolic"],["pha","sali"],["nia5","nia10"]];
+const OILY = ["nia5","toner","sali","oilcream","spfdry","bbmatte"], DRY = ["cleanser","bbhydra","spfinv"], ROLE = { eye:"eyes", sinoz:"eyes", rosemary:"r1", teatree:"r2", deadsea:"r3", aroma:"r4", legacy:"r5" };
+const role = id => ROLE[id] || byId(id).type;
+let lastSug = [];
+function suggest(){
+  const have = cart.flatMap(l => byId(l.id).items ? byId(l.id).items.map(x => x[0]) : [l.id]), score = {};
+  cart.forEach(l => (PAIR[l.id] || "").split(" ").filter(Boolean).forEach((id, k) => score[id] = (score[id] || 0) + 10 - k));
+  if (have.some(id => ["vitc","arbutin","nia10","retinol","toner","glycolic","sali","eye"].includes(id))) Object.keys(score).forEach(id => { if (role(id) === "spf") score[id] += 50; }); // هدول الشركة بتطلب معهم واقي شمس
+  const oily = have.some(id => OILY.includes(id)), dry = have.some(id => ["cleanser","bbhydra"].includes(id)), out = [];
+  const fits = (id, max) => { const all = have.concat(out), same = all.filter(x => role(x) === role(id)).length;
+    return byId(id).price != null && !all.includes(id) && !(OILY.includes(id) && dry) && !(DRY.includes(id) && oily && id !== "spfinv") && same < (role(id) === "serum" ? max : 1) && !CLASH.some(c => c.includes(id) && all.some(x => x !== id && c.includes(x))); };
+  const rank = Object.keys(score).sort((a, b) => score[b] - score[a]), order = lastSug.filter(id => rank.includes(id)).concat(rank.filter(id => !lastSug.includes(id))); // اللي كان ظاهر بيضل مكانه
+  order.forEach(id => { if (out.length < 6 && fits(id, 1)) out.push(id); });
+  order.forEach(id => { if (out.length < 6 && fits(id, 2)) out.push(id); });
+  const kind = id => byId(id).type, face = out.filter(id => kind(id) !== "body");
+  
+  const more = order.concat("hyal moist sinoz cleanser spfinv nia10 vitc arbutin spfblem bb pha glycolic bbhydra oilcream nia5 spfdry bbmatte sali toner".split(" ")).filter((id, k, a) => a.indexOf(id) === k && kind(id) !== "body" && !have.includes(id) && !face.includes(id) && byId(id).price != null
+    && !(OILY.includes(id) && (dry || !oily)) && !(DRY.includes(id) && oily && id !== "spfinv") && !CLASH.some(c => c.includes(id) && have.some(x => c.includes(x))));
+  [2, 3].forEach(max => more.forEach(id => { if (face.length < 8 && !face.includes(id) && have.concat(face).filter(x => role(x) === role(id)).length < max) face.push(id); }));
+  lastSug = face;
+  
+  const body = (oily && !dry ? "teatree deadsea aroma legacy" : dry ? "deadsea legacy aroma" : "deadsea teatree legacy aroma").split(" ").filter(id => !have.includes(id) && byId(id).price != null), res = [];
+  if (have.every(id => kind(id) === "body")) return body.concat(face).slice(0, 12);
+  for (let k = 0; k < 4; k++) res.push(...face.slice(k * 2, k * 2 + 2), ...body.slice(k, k + 1));
+  return res;
+}
+let sugX = 0, sugT = 0;
+function routine(){
+  const L = suggest(); if (!L.length) return "";
+  const n = Math.ceil(L.length / 3);
+  return `<section class="rt" id="rt" aria-label="منتجات قد تهمّك"><div class="rth"><h3>منتجات قد تهمّك</h3>${n > 1 ? `<button id="rtNext" aria-label="منتجات تانية"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>` : ""}</div>
+    <div class="rts" id="rts">${L.map(id => { const p = byId(id), t = SHORT[id] || [p.name, ""]; return `<div class="rc" data-id="${id}"><div class="ph" style="background-image:url(images/${p.photo || p.img})"><button data-sug="${id}" aria-label="${T("أضيفي")} ${esc(p.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="nm"><b>${t[0]}</b> <span>${t[1]}</span></div><div class="pr">${money(p.price)}</div></div>`; }).join("")}</div>
+    ${n > 1 ? `<div class="rtd" aria-hidden="true">${"<i></i>".repeat(n)}</div>` : ""}</section>`;
+}
+function bindRoutine(body){
+  const w = $("#rts"); if (!w) return; w.scrollLeft = sugX;
+  const dots = body.querySelectorAll(".rtd i"), dir = EN ? 1 : -1, max = () => w.scrollWidth - w.clientWidth;
+  const mark = () => { sugX = w.scrollLeft; const k = max() > 4 ? Math.round(Math.abs(sugX) / max() * (dots.length - 1)) : 0; dots.forEach((d, i) => d.classList.toggle("on", i === k)); };
+  w.addEventListener("scroll", mark, { passive:true }); mark();
+  if ($("#rtNext")) $("#rtNext").onclick = () => w.scrollTo({ left: Math.abs(w.scrollLeft) > max() - 8 ? 0 : dir * Math.min(max(), Math.abs(w.scrollLeft) + w.clientWidth + 10), behavior:"smooth" });
+  body.querySelectorAll("[data-sug]").forEach(b => b.onclick = () => { // المنتج بينزل بالسلة فوق، والبانر بيضل مكانه تحت إيدها
+    if (Date.now() - sugT < 500) return; sugT = Date.now(); // كبستين ورا بعض ما بيضيفوا المنتج اللي إجا مكانه بالغلط
+    const y = $("#rt").getBoundingClientRect().top; add(b.dataset.sug); if ($("#rt")) body.scrollTop += $("#rt").getBoundingClientRect().top - y; });
+}
 function drawBag(){
-  const body = $("#bagBody");
-  if (!cart.length){ body.innerHTML = `<div class="empty">سلّتك فاضية</div>`; return; }
-  body.innerHTML = cart.map((l, i) => { const p = byId(l.id); return `
-    <div class="line"><div class="ph" style="background-image:url(images/${p.photo||p.img})"></div>
-      <div><div class="nm">${esc(p.name)}</div>${l.opt ? `<div class="sub" dir="ltr" style="text-align:right">${esc(l.opt)}</div>` : ""}<div class="sub">${money(p.price)} للحبة</div></div>
-      <div class="qty"><button data-m="${i}">−</button><span>${l.qty}</span><button data-p="${i}">+</button></div></div>`; }).join("") + `
-    <div class="tot"><span>المجموع</span><span>${money(total())}</span></div>
-    <div class="form">
-      <input id="f-name" placeholder="الاسم" value="${esc(info.name || "")}">
-      <input id="f-phone" placeholder="رقم التلفون (07xxxxxxxx)" inputmode="tel" value="${esc(info.phone || "")}">
-      <input id="f-area" placeholder="المنطقة" value="${esc(info.area || "")}">
-      <input id="f-mark" placeholder="أقرب معلم" value="${esc(info.mark || "")}">
-      <button class="send" id="send">إرسال الطلب على الواتساب</button>
-    </div>`;
+  const body = $("#bagBody"), top = body.scrollTop; settle();
+  ["name","phone","area","note","mark"].forEach(k => { const f = $("#f-" + k); if (f) info[k] = f.value; }); // الرجوع للسلة ما بيمسح اللي كتبته
+  if (!cart.length){ body.innerHTML = `<div class="empty">سلّتك فاضية<button id="moreBtn">شوفي كل المنتجات</button></div>`; $("#moreBtn").onclick = more; return; }
+  if (LAYER.info.is()) return drawInfo(body);
+  body.innerHTML = `<div class="ctop"><div><bdi>سلّتك</bdi> <small>${pieces(count())}</small></div><button id="moreBtn">+ أضيفي منتجات</button></div>` + cart.map((l, i) => { const p = byId(l.id); return `
+    <div class="line"><button class="ph" data-go="${p.id}" aria-label="${esc(p.name)}" style="background-image:url(images/${p.photo||p.img})"></button>
+      <div><button class="nm" data-go="${p.id}">${esc(p.name)}</button>${l.opt ? `<div class="sub" dir="ltr" style="text-align:right">${esc(l.opt)}</div>` : ""}</div>
+      <div class="lp"><b>${money(p.price * l.qty)}</b><div class="qty"><button data-m="${i}">−</button><span>${l.qty}</span><button data-p="${i}">+</button></div></div></div>`; }).join("") + routine() + `
+    <div class="sum">
+      <div class="all"><span>قيمة السلة</span><b>${money(total())}</b></div>
+    </div>
+    <button class="send" id="next">متابعة الطلب</button>`;
   body.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { cart[b.dataset.p].qty++; save(); });
   body.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { const l = cart[b.dataset.m]; if (--l.qty <= 0) cart.splice(b.dataset.m, 1); save(); });
-  $("#send").onclick = () => { const m = msg(); if (m) window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank"); };
+  body.querySelectorAll("[data-go]").forEach(b => b.onclick = () => fromBag(b.dataset.go));
+  body.scrollTop = top; bindRoutine(body);
+  $("#moreBtn").onclick = more;
+  $("#next").onclick = () => layer("info", true);
 }
+
+let areasAsked = false;
+function loadAreas(){ if (areasAsked) return; areasAsked = true; const e = document.createElement("script"); e.src = "areas.js"; e.onerror = () => { areasAsked = false; e.remove(); }; document.head.append(e); }
+const areasOf = g => ((window.AREAS || {})[g] || []).map(([a, e]) => EN ? [a, e || T(a), a] : [a, a, e || ""]);
+const plain = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670'’‘`ʿʾ]/g, "").replace(/ة/g, "ه").replace(/[ىی]/g, "ي").replace(/[-\s]+/g, " ").trim();
+const bare = x => x.replace(/(^| )(ال|al |el |ad |ar |as |at |az |an )(?=\S)/g, "$1");
+function filterList(list, q){
+  q = plain(q); if (!q) return list; const b = bare(q), out = [[], [], []];
+  list.forEach(o => { let best = 3; o.slice(1).forEach(t => { if (!t) return; const n = plain(t), m = bare(n);
+      best = Math.min(best, n.startsWith(q) || m.startsWith(b) ? 0 : (" " + n).includes(" " + q) || (" " + m).includes(" " + b) ? 1 : q.length > 2 && n.includes(q) ? 2 : 3); });
+    if (best < 3) out[best].push(o); });
+  return out.flat();
+}
+const settle = () => { const a = document.activeElement; if (a && a.closest(".cb")) a.blur(); }; // الخانة المفتوحة بترجّع المختار قبل القراءة
+function combo(k, get, pick, strict){
+  const i = $("#f-" + k), l = $("#l-" + k), hint = i.placeholder; let L = [], at = -1, held = "";
+  const hide = () => { l.hidden = true; at = -1; i.setAttribute("aria-expanded", "false"); i.removeAttribute("aria-activedescendant"); };
+  const show = q => { L = filterList(get(), q); at = -1;
+    l.innerHTML = L.length ? L.map((o, n) => `<button type="button" role="option" id="${k}-${n}" data-n="${n}" tabindex="-1">${esc(o[1])}</button>`).join("") : strict ? `<p>${T("ما في محافظة بهالاسم")}</p>` : "";
+    l.hidden = !l.innerHTML; l.scrollTop = 0; i.setAttribute("aria-expanded", String(!l.hidden)); };
+  const choose = o => { held = ""; i.value = o[1]; i.classList.remove("bad"); pick(strict ? o[0] : o[1]); hide(); };
+  i.addEventListener("focus", () => {
+    if (get().some(o => o[1] === i.value.trim())){ held = i.value; i.placeholder = held; i.value = ""; } 
+    show(i.value);
+    if (innerWidth < 800) setTimeout(() => { const b = $("#bagBody"); b.scrollBy({ top: i.closest(".cb").getBoundingClientRect().top - b.getBoundingClientRect().top - 10, behavior:"smooth" }); }, 60); }); // عشان القائمة تبيّن فوق الكيبورد
+  
+  const arrow = e => { const b = i.getBoundingClientRect(); return EN ? e.clientX > b.right - 50 : e.clientX < b.left + 50; }; let wasOpen = false;
+  i.addEventListener("pointerdown", e => { wasOpen = !l.hidden; if (arrow(e)){ if (!wasOpen) i.inputMode = "none"; } else if (i.inputMode === "none"){ i.inputMode = "text"; i.blur(); } });
+  i.addEventListener("click", e => { if (arrow(e) && wasOpen) return i.blur(); if (l.hidden) show(i.value); });
+  i.addEventListener("input", () => { show(i.value); if (!strict) pick(i.value.trim()); });
+  i.addEventListener("blur", () => { if (strict){ const q = plain(i.value), o = q && (get().find(o => plain(o[1]) === q) || (L.length === 1 && L[0])); if (o) i.value = o[1]; else i.value = held; if (o || !held) pick(o ? o[0] : ""); } else { if (!i.value.trim()) i.value = held; pick(i.value.trim()); } held = ""; i.placeholder = hint; if (l.hidden || i.inputMode === "none") i.inputMode = "text"; hide(); });
+  i.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !l.hidden){ e.stopPropagation(); return hide(); }
+    if (e.key === "Enter"){ e.preventDefault(); const o = L[at] || (strict || i.value.trim() ? !l.hidden && L[0] : null); if (o && (strict || at >= 0)) choose(o); else hide(); return; }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return; e.preventDefault(); if (l.hidden) show(i.value); if (!L.length) return;
+    at = (at + (e.key === "ArrowDown" ? 1 : at < 0 ? 0 : -1) + L.length) % L.length;
+    l.querySelectorAll("button").forEach((b, n) => { b.classList.toggle("on", n === at); if (n === at){ b.scrollIntoView({ block:"nearest" }); i.setAttribute("aria-activedescendant", b.id); } }); });
+  l.addEventListener("mousedown", e => e.preventDefault()); // عشان الخانة ما تسكّر قبل ما تنحسب الكبسة
+  l.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b){ choose(L[b.dataset.n]); i.blur(); } });
+}
+
+function drawNote(open){
+  const n = $("#nt"), has = (info.note || "").trim();
+  n.innerHTML = `<button class="ntb" id="ntBtn" aria-expanded="${open}">ملاحظات</button>` + (open ? `<textarea id="f-note" rows="3" maxlength="300" aria-label="ملاحظات">${esc(info.note || "")}</textarea><button class="nts" id="ntSave">حفظ</button>` : has ? `<p></p>` : "");
+  if (!open && has) n.querySelector("p").textContent = has;
+  const keep = () => { info.note = $("#f-note").value.trim(); drawNote(false); $("#ntBtn").focus({ preventScroll:true }); };
+  $("#ntBtn").onclick = () => { if (open) return keep(); drawNote(true); const t = $("#f-note"); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
+  if (open) $("#ntSave").onclick = keep;
+}
+
+function drawInfo(body){
+  const C = DELIVERY[info.country]; if (!C || !C.gov.includes(info.gov)){ if (areasOf(info.gov).some(a => a[1] === info.area)) info.area = ""; info.gov = ""; } // تغيّر البلد: المحافظة ومنطقتها بيتصفّروا
+  const inp = (k, l, x = "") => `<label><span>${l}</span><input id="f-${k}" value="${esc(info[k] || "")}" ${x}></label>`;
+  const cb = (k, l, v, ph, off) => `<div class="cb"><label><span>${l}</span><input id="f-${k}" value="${esc(v)}" placeholder="${T(ph)}" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="l-${k}" autocomplete="off" autocorrect="off" spellcheck="false"${off ? " disabled" : ""}></label><div class="cbl" id="l-${k}" role="listbox" aria-label="${l}" hidden></div></div>`;
+  body.innerHTML = `<h3 class="ih">معلومات التوصيل</h3>
+    <div class="form">
+      ${inp("name", "الاسم", 'autocomplete="name"')}
+      ${inp("phone", "رقم التلفون (09 أو 07)", 'type="tel" inputmode="tel" autocomplete="tel"')}
+      <div class="to"><span>البلد</span><div class="seg" role="group" aria-label="البلد">${Object.entries(DELIVERY).map(([k, c]) => `<button data-to="${k}" aria-pressed="${k === info.country}">${c.name}</button>`).join("")}</div></div>
+      ${cb("gov", "المحافظة", T(info.gov || ""), C ? "اختاري المحافظة" : "اختاري البلد أول", !C)}
+      ${cb("area", "المنطقة", info.area || "", "اكتبي أول حرف أو اختاري")}
+      <div class="nt" id="nt"></div>
+      ${inp("mark", "أقرب معلم")}
+    </div>
+    <div class="sum" id="isum" aria-live="polite"></div>
+    <button class="send" id="send">تأكيد الطلب على الواتساب</button>`;
+  const bill = () => { const D = feeOf(info.country, info.gov), wait = D === undefined, ask = C ? "اختاري المحافظة" : "اختاري البلد";
+    $("#isum").innerHTML = `<div><span>قيمة السلة</span><span>${inJd(info.country) ? `<small>${jd(toJd(total()))}</small> ` : ""}<b>${money(total())}</b></span></div>
+      <div><span>قيمة التوصيل</span>${wait ? `<small>${ask}</small>` : D === null ? `<small>بنأكّدها على الواتساب</small>` : `<b>${feeText(info.country, D)}</b>`}</div>
+      <div class="all"><span>المجموع الكلي</span>${wait ? `<small>بعد ${C ? "اختيار المحافظة" : "اختيار البلد"}</small>` : `<span><b>${sumText(info.country, total(), D)}</b>${D === null ? ` <small>+ التوصيل</small>` : ""}</span>`}</div>`; };
+  bill();
+  body.querySelectorAll("input").forEach(f => f.addEventListener("input", () => f.classList.remove("bad"))); // الأحمر بيروح أول ما تكتب
+  loadAreas(); drawNote(false);
+  combo("gov", () => C ? C.gov.map(g => [g, T(g)]) : [], g => { if (g === info.gov) return;
+    if (areasOf(info.gov).some(a => a[1] === $("#f-area").value.trim())) $("#f-area").value = info.area = ""; // منطقة من محافظة تانية
+    info.gov = g; bill(); }, true);
+  combo("area", () => areasOf(info.gov), v => info.area = v, false);
+  body.querySelectorAll("[data-to]").forEach(b => b.onclick = () => { const k = b.dataset.to, y = body.scrollTop; info.country = k; drawBag(); body.scrollTop = y; body.querySelector(`[data-to="${k}"]`).focus({ preventScroll:true }); });
+  $("#send").onclick = () => { const m = msg(); if (!m) return; window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank");
+    sentAt = Date.now(); localStorage.setItem("rameer-trial-cart", "[]"); keepOrder(m.slice(m.lastIndexOf("#o/"))); };
+}
+
+let sentAt = 0;
+document.addEventListener("visibilitychange", () => { if (!document.hidden || !sentAt || Date.now() - sentAt > 60000) return;
+  sentAt = 0; cart = []; info.note = ""; if (LAYER.bag.is()) openBag(false); save(); });
 function msg(){
-  const v = k => $("#f-" + k).value.trim(); let ok = true;
+  settle(); if ($("#f-note")) info.note = $("#f-note").value; // كتبت وما كبست حفظ: ما بتضيع
+  const v = k => k === "gov" ? info.gov : k === "note" ? (info.note || "").replace(/\s+/g, " ").trim() : $("#f-" + k).value.trim(); let ok = true;
   const check = (k, c) => { $("#f-" + k).classList.toggle("bad", !c); if (!c) ok = false; };
-  const phone = v("phone").replace(/[\s-]/g, "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-  check("name", v("name")); check("phone", /^07\d{8}$/.test(phone)); check("area", v("area")); check("mark", v("mark"));
-  if (!ok) return null;
-  localStorage.setItem("rameer-info", JSON.stringify({ name: v("name"), phone, area: v("area"), mark: v("mark") }));
+  const phone = v("phone").replace(/[\s-]/g, "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/^(?:\+|00)?(?:962|963)0?(?=[79]\d{8}$)/, "0"); /* 07 الأردن، 09 سوريا */
+  check("name", v("name")); check("phone", /^0[79]\d{8}$/.test(phone)); check("area", v("area")); check("mark", v("mark")); check("gov", v("gov"));
+  const C = DELIVERY[info.country]; $("#bagBody .to").classList.toggle("bad", !C); if (!C) ok = false;
+  if (!ok){ toast(T("عبّي الخانات الناقصة")); $("#bagBody .bad").scrollIntoView({ block:"center" }); return null; }
+  localStorage.setItem("rameer-info", JSON.stringify({ name: v("name"), phone, area: v("area"), mark: v("mark"), gov: v("gov"), country: info.country }));
   const d = new Date(), z = n => String(n).padStart(2, "0");
-  const nums = ["1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"], line = "━━━━━━━━━━━━━━";
+  const no = `${z(d.getDate())}${z(d.getMonth() + 1)}-${z(d.getHours())}${z(d.getMinutes())}`, line = (EN ? "" : "\u200f") + "━━━━━━━━━━━━", D = feeOf(info.country, v("gov"));
   const items = cart.map((l, i) => { const p = byId(l.id);
-    return `${nums[i] || (i + 1) + "."} *${p.name}*${l.opt ? `\n      النوع: ${l.opt}` : ""}${p.items ? "\n" + p.items.map(x => "      • " + boxItem(x)).join("\n") : ""}\n      الكمية: ${l.qty} × ${money(p.price)} = *${money(p.price * l.qty)}*`; });
-  return ["🌿 *طلب جديد | RAMEER Skincare*", `🧾 رقم الطلب: R-${z(d.getDate())}${z(d.getMonth() + 1)}-${z(d.getHours())}${z(d.getMinutes())}`, line,
-    "👤 *معلومات التواصل*", `الاسم: ${v("name")}`, `التلفون: ${phone}`, "", "📍 *عنوان التوصيل*", `المنطقة: ${v("area")}`, `أقرب معلم: ${v("mark")}`, line,
-    "🛍️ *الطلب*", "", items.join("\n\n"), line, `📦 عدد القطع: ${count()}`, `💰 *المجموع: ${money(total())}*`, line, "شكراً لاختيارك رامير 🤍"].join("\n");
+    return `*${i + 1}. ${p.name}*${l.opt ? `\n${T("النوع")}: ${l.opt}` : ""}${p.items ? p.items.map(x => "\n• " + boxItem(x)).join("") : ""}\n${T("العدد")}: ${l.qty} × ${money(p.price)} = *${money(p.price * l.qty)}*`; });
+  // رابط الطلب بالصور: فيه المنتجات والعدد والبلد بس. الاسم والرقم والعنوان بيضلوا بالرسالة
+  const link = `${TRIAL ? location.origin + location.pathname : "https://rameer-skincare.github.io/"}#o/${no}/${info.country}/${D == null ? "x" : D * 100}/${cart.map(l => [l.id, l.qty, byId(l.id).price * 100].join(".")).join("/")}`;
+  return [`🌿 *${T("طلب جديد")} | RAMEER*`, `${T("رقم الطلب")}: R-${no}`, "",
+    `🛍️ *${T("المنتجات")}* (${pieces(count())})`, "", items.join("\n\n"), line,
+    `💰 *${T("الحساب")}*`, `${T("قيمة السلة")}: ${money(total())}${inJd(info.country) ? ` (${jd(toJd(total()))})` : ""}`, `${T("التوصيل إلى")} ${T(C.name)}: ${D == null ? T("بنأكّدها على الواتساب") : feeText(info.country, D)}`, `*${T("المجموع الكلي")}: ${sumText(info.country, total(), D)}*${D == null ? ` (${T("بدون التوصيل")})` : ""}`, line,
+    `👤 *${T("معلومات التواصل")}*`, `${T("الاسم")}: ${v("name")}`, `${T("التلفون")}: ${phone}`, "",
+    `📍 *${T("عنوان التوصيل")}*`, `${T(C.name)}${EN ? ", " : "، "}${T(v("gov"))}`, `${T("المنطقة")}: ${v("area")}`, ...(v("note") ? [`${T("ملاحظات")}: ${v("note")}`] : []), `${T("أقرب معلم")}: ${v("mark")}`, line,
+    `📷 *${T("الطلب بالصور")}:*`, link].join("\n");
 }
-const openBag = o => document.body.classList.toggle("bagopen", o);
-$("#bagBtn").onclick = () => openBag(true); $("#closeBag").onclick = () => openBag(false); $("#veil").onclick = () => openBag(false);
+
+const myOrders = () => { try { const a = JSON.parse(localStorage.getItem("rameer-orders") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const keepOrder = l => localStorage.setItem("rameer-orders", JSON.stringify([{ l, t:Date.now() }, ...myOrders().filter(o => o.l !== l)].slice(0, 30)));
+const readOrder = h => { const m = String(h).match(/^#o\/(\d{4}-\d{4})\/(jo|sy)\/(x|\d{1,5})\/([\w.\/-]+)$/);
+  const L = m ? m[4].split("/").map(x => x.match(/^([\w-]+)\.([1-9]\d?)\.(\d{1,6})$/)).filter(x => x && byId(x[1])).map(x => ({ p:byId(x[1]), n:+x[2], c:x[3] / 100 })) : [];
+  return L.length ? { no:m[1], k:m[2], D:m[3] === "x" ? null : m[3] / 100, L, n:L.reduce((a, l) => a + l.n, 0), sum:L.reduce((a, l) => a + l.n * l.c, 0) } : null; };
+const ordBack = () => { $("#ordBack").onclick = () => { if (history.state && history.state.in) return history.back(); history.replaceState(null, "", location.pathname + location.search); route(); }; };
+function showOrders(){
+  const box = $("#ord"), A = myOrders().map(o => ({ ...o, o:readOrder(o.l) })).filter(x => x.o), z = n => String(n).padStart(2, "0");
+  document.body.classList.add("ordopen");
+  box.innerHTML = `<div class="oin mine"><button class="obk" id="ordBack"><i aria-hidden="true">→</i> <span>الصفحة الرئيسية</span></button><h2>طلباتي</h2>
+    ${A.map(({ t, o }, i) => { const d = new Date(t); return `<button class="mo" data-o="${i}"><span class="mp">${o.L.slice(0, 3).map(({ p }) => `<i style="background-image:url(images/${p.photo || p.img})"></i>`).join("")}</span>
+      <span class="mt"><b dir="ltr">R-${o.no}</b><small><bdi>${z(d.getDate())}/${z(d.getMonth() + 1)}/${d.getFullYear()}</bdi> · <bdi>${pieces(o.n)}</bdi></small></span><b class="ms">${sumText(o.k, o.sum, o.D)}</b></button>`; }).join("")}
+    ${A.length ? "" : `<p class="onote">ما في طلبات لسا</p>`}</div>`;
+  ordBack(); box.scrollTop = 0;
+  box.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { history.pushState({ in:1 }, "", A[b.dataset.o].l); route(); });
+}
+
+function showOrder(h){
+  if (h === "#orders") return showOrders();
+  const box = $("#ord"), O = readOrder(h); document.body.classList.toggle("ordopen", !!O); if (!O){ box.innerHTML = ""; return; }
+  const { no, k, D, L, n:N, sum } = O, C = DELIVERY[k], own = history.state && history.state.in; // من «طلباتي» إلها رجوع، ومن رابط الواتساب لأ
+  box.innerHTML = `<div class="oin">${own ? `<button class="obk" id="ordBack"><i aria-hidden="true">→</i> <span>طلباتي</span></button>` : ""}<img class="olg" src="images/logo/full.webp" alt="RAMEER">
+    <div class="ohd"><div><small>رقم الطلب</small><b dir="ltr">R-${no}</b></div><div><small>التوصيل إلى</small><b>${C.name}</b></div><div><small>عدد القطع</small><b>${N}</b></div></div>
+    ${L.map(({ p, n, c }) => `<div class="ol"><div class="ph" style="background-image:url(images/${p.photo || p.img})"><i>${n}</i></div><div><div class="nm">${esc(p.name)}</div>${p.items ? `<ul>${p.items.map(x => `<li>${esc(boxItem(x))}</li>`).join("")}</ul>` : ""}<div class="sub"><bdi>${T("العدد")}: ${n}</bdi> × <bdi>${money(c)}</bdi></div></div><b class="lt">${money(n * c)}</b></div>`).join("")}
+    <div class="sum"><div><span>قيمة السلة</span><span>${inJd(k) ? `<small>${jd(toJd(sum))}</small> ` : ""}<b>${money(sum)}</b></span></div><div><span>قيمة التوصيل</span>${D == null ? `<small>بنأكّدها على الواتساب</small>` : `<b>${feeText(k, D)}</b>`}</div><div class="all"><span>المجموع الكلي</span><span><b>${sumText(k, sum, D)}</b>${D == null ? ` <small>+ التوصيل</small>` : ""}</span></div></div>
+    <p class="onote">الاسم والعنوان برسالة الواتساب</p></div>`;
+  if (own) ordBack();
+  box.scrollTop = 0;
+}
+const openBag = o => { if (!o && LAYER.info.is()) return history.go(-2); layer("bag", o); }; // من صفحة المعلومات: بتتسكّر هي والسلة سوا
+$("#bagBtn").onclick = $("#pvBag").onclick = () => openBag(true); $("#closeBag").onclick = () => LAYER.info.is() ? layer("info", false) : openBag(false); $("#veil").onclick = () => openBag(false);
 let tmr; function toast(s){ const el = $("#toast"); el.textContent = s; el.classList.add("on"); clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("on"), 1600); }
-save(false); route();
+cart = cart.filter(l => byId(l.id) && byId(l.id).price != null); save(false); route();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 });
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>
