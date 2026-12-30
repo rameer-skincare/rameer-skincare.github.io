@@ -203,7 +203,7 @@ return {
   "العلبة والكرتونة":"The product and its carton","المنتج عن قريب":"The product up close","مقارنة بين التونرات":"Comparing the toners","أي بي بي كريم لبشرتك؟":"Which BB cream for your skin?","صورة من رامير":"Photo from RAMEER","إغلاق":"Close",
   "أضيفي للسلة":"Add to cart","أقل":"Less","أكتر":"More","انضاف للسلة":"Added to your cart","سلّتك فاضية":"Your cart is empty","المجموع":"Total",
   "الاسم":"Name","رقم التلفون (09 أو 07)":"Phone number (09 or 07)","المنطقة":"Area","أقرب معلم":"Nearest landmark","إرسال الطلب على الواتساب":"Send the order on WhatsApp","للحبة":"each","اللغة: إنجليزي":"Language: Arabic",
-  "طلب جديد":"New order","طلباتي":"My orders","ما في طلبات لسا":"No orders yet","رقم الطلب":"Order no.","معلومات التواصل":"Contact","التلفون":"Phone","عنوان التوصيل":"Delivery address","الطلب":"The order","الكمية":"Quantity","عدد القطع":"Items","شكراً لاختيارك رامير":"Thank you for choosing RAMEER","النوع":"Type"
+  "طلب جديد":"New order","مجاني":"Free","طلباتي":"My orders","ما في طلبات لسا":"No orders yet","رقم الطلب":"Order no.","معلومات التواصل":"Contact","التلفون":"Phone","عنوان التوصيل":"Delivery address","الطلب":"The order","الكمية":"Quantity","عدد القطع":"Items","شكراً لاختيارك رامير":"Thank you for choosing RAMEER","النوع":"Type"
  }
 };
 })();

@@ -601,8 +601,8 @@ footer{margin-top:30px}
 .dl b{right:calc(var(--e)/-2)} .dr b{left:calc(var(--e)/-2)}
 .door img{height:66%;width:auto;display:block}
 .door.go b{animation:demb .3s cubic-bezier(.16,1,.3,1) both}
-.door.go .dl{animation:dopl .8s cubic-bezier(.65,0,.2,1) .7s both}
-.door.go .dr{animation:dopr .8s cubic-bezier(.65,0,.2,1) .7s both}
+.door.go .dl{animation:dopl .8s cubic-bezier(.65,0,.2,1) .95s both}
+.door.go .dr{animation:dopr .8s cubic-bezier(.65,0,.2,1) .95s both}
 @keyframes demb{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes dopl{to{transform:translateX(-101%)}}
 @keyframes dopr{to{transform:translateX(101%)}}
@@ -662,6 +662,7 @@ html[dir="ltr"] .form .cb input{background-position:right 16px center} .form inp
 .form input:disabled{opacity:1;color:var(--ink2);background-color:transparent}
 .cb{position:relative} .cbl{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:6;max-height:236px;overflow:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(28,42,32,.16)} .cbl[hidden]{display:none}
 .cbl button{display:block;width:100%;min-height:46px;padding:10px 14px;border:0;border-bottom:1px solid rgba(28,42,32,.07);background:none;font-size:16px;text-align:start;color:var(--ink)} .cbl button:last-child{border-bottom:0} .cbl button.on,.cbl button:hover{background:#f1ebdf} .cbl p{margin:0;padding:13px 14px;font-size:14.5px;color:var(--ink2)}
+.sum .fr s{color:var(--ink2);margin-inline-end:8px;text-decoration-thickness:1.5px} .sum .fr b{color:#17603c}
 .sum .all{font-weight:700;font-size:17px} .sum .all b{font-size:20px}
 
 .cnt{display:flex;align-items:center;justify-content:space-between;height:34px;border-radius:99px;background:#17382a;color:#fff;font:600 15px/1 "Inter Tight",sans-serif}
@@ -694,7 +695,7 @@ html[dir=ltr] .bs{right:auto;left:10px} html[dir=ltr] .toall{left:auto;right:0}
   const d = document.getElementById("door"), H = document.documentElement; let seen = false;
   try { seen = !!sessionStorage.getItem("door"); sessionStorage.setItem("door", "1"); } catch (e) {}
   if (seen || /^#[po]\//.test(location.hash) || matchMedia("(prefers-reduced-motion: reduce)").matches){ H.classList.add("nodoor"); return; }
-  const go = () => { if (d.classList.contains("go")) return; d.classList.add("go"); setTimeout(() => d.remove(), 1550); };
+  const go = () => { if (d.classList.contains("go")) return; d.classList.add("go"); setTimeout(() => d.remove(), 1800); };
   const im = d.querySelector("img"); im.complete && im.naturalWidth ? go() : (im.onload = go, setTimeout(go, 1500));
   d.onclick = () => d.remove();
 })();
@@ -810,10 +811,12 @@ const CONFIG = { whatsapp:"962777688096", currency:"$", instagram:"", facebook:"
 
 const TRIAL = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname);
 
-const DELIVERY = { jo:{ name:"الأردن", fee: 5, cheap:{ "عمّان":3 }, gov:["عمّان","إربد","الزرقاء","البلقاء","مادبا","جرش","عجلون","المفرق","الكرك","الطفيلة","معان","العقبة"] }, sy:{ name:"سوريا", fee: 5, gov:["دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","درعا","السويداء","القنيطرة","دير الزور","الرقة","الحسكة"] } };
+const DELIVERY = { jo:{ name:"الأردن", fee: 5, cheap:{ "عمّان":3 }, gov:["عمّان","إربد","الزرقاء","البلقاء","مادبا","جرش","عجلون","المفرق","الكرك","الطفيلة","معان","العقبة"] }, sy:{ name:"سوريا", fee: 0, was: 10, gov:["دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","درعا","السويداء","القنيطرة","دير الزور","الرقة","الحسكة"] } };
 const FEE_OK = true;
 const JOD = 0.71, jd = n => `\u2066${n}\u2069 ${T("د.أ")}`, toJd = n => Math.round(n * JOD);
 
+const isFree = (k, D) => D === 0 && DELIVERY[k].was; // توصيل مجاني: السعر القديم مشطوب
+const feeHtml = (k, D) => isFree(k, D) ? `<span class="fr"><s>${money(DELIVERY[k].was)}</s> <b>مجاني</b></span>` : `<b>${feeText(k, D)}</b>`;
 const inJd = k => k === "jo", feeText = (k, D) => inJd(k) ? jd(D) : money(D), sumText = (k, sum, D) => inJd(k) ? jd(toJd(sum) + (D || 0)) : money(sum + (D || 0));
 /* undefined: لسا ما اختارت · null: لسا ما تأكدت القيمة · رقم: قيمة التوصيل */
 const feeOf = (k, g) => { const c = DELIVERY[k]; if (!c) return undefined; if (!FEE_OK) return null; return c.cheap ? (g ? c.cheap[g] ?? c.fee : undefined) : c.fee; };
@@ -1751,7 +1754,7 @@ function drawInfo(body){
     <button class="send" id="send">تأكيد الطلب على الواتساب</button>`;
   const bill = () => { const D = feeOf(info.country, info.gov), wait = D === undefined, ask = C ? "اختاري المحافظة" : "اختاري البلد";
     $("#isum").innerHTML = `<div><span>قيمة السلة</span><span>${inJd(info.country) ? `<small>${jd(toJd(total()))}</small> ` : ""}<b>${money(total())}</b></span></div>
-      <div><span>قيمة التوصيل</span>${wait ? `<small>${ask}</small>` : D === null ? `<small>بنأكّدها على الواتساب</small>` : `<b>${feeText(info.country, D)}</b>`}</div>
+      <div><span>قيمة التوصيل</span>${wait ? `<small>${ask}</small>` : D === null ? `<small>بنأكّدها على الواتساب</small>` : feeHtml(info.country, D)}</div>
       <div class="all"><span>المجموع الكلي</span>${wait ? `<small>بعد ${C ? "اختيار المحافظة" : "اختيار البلد"}</small>` : `<span><b>${sumText(info.country, total(), D)}</b>${D === null ? ` <small>+ التوصيل</small>` : ""}</span>`}</div>`; };
   bill();
   body.querySelectorAll("input").forEach(f => f.addEventListener("input", () => f.classList.remove("bad"))); // الأحمر بيروح أول ما تكتب
@@ -1785,7 +1788,7 @@ function msg(){
   const link = `${TRIAL ? location.origin + location.pathname : "https://rameer-skincare.github.io/"}#o/${no}/${info.country}/${D == null ? "x" : D * 100}/${cart.map(l => [l.id, l.qty, byId(l.id).price * 100].join(".")).join("/")}`;
   return [`🌿 *${T("طلب جديد")} | RAMEER*`, `${T("رقم الطلب")}: R-${no}`, "",
     `🛍️ *${T("المنتجات")}* (${pieces(count())})`, "", items.join("\n\n"), line,
-    `💰 *${T("الحساب")}*`, `${T("قيمة السلة")}: ${money(total())}${inJd(info.country) ? ` (${jd(toJd(total()))})` : ""}`, `${T("التوصيل إلى")} ${T(C.name)}: ${D == null ? T("بنأكّدها على الواتساب") : feeText(info.country, D)}`, `*${T("المجموع الكلي")}: ${sumText(info.country, total(), D)}*${D == null ? ` (${T("بدون التوصيل")})` : ""}`, line,
+    `💰 *${T("الحساب")}*`, `${T("قيمة السلة")}: ${money(total())}${inJd(info.country) ? ` (${jd(toJd(total()))})` : ""}`, `${T("التوصيل إلى")} ${T(C.name)}: ${D == null ? T("بنأكّدها على الواتساب") : isFree(info.country, D) ? `~${CONFIG.currency}${C.was}~ ${T("مجاني")}` : feeText(info.country, D)}`, `*${T("المجموع الكلي")}: ${sumText(info.country, total(), D)}*${D == null ? ` (${T("بدون التوصيل")})` : ""}`, line,
     `👤 *${T("معلومات التواصل")}*`, `${T("الاسم")}: ${v("name")}`, `${T("التلفون")}: ${phone}`, "",
     `📍 *${T("عنوان التوصيل")}*`, `${T(C.name)}${EN ? ", " : "، "}${T(v("gov"))}`, `${T("المنطقة")}: ${v("area")}`, ...(v("note") ? [`${T("ملاحظات")}: ${v("note")}`] : []), `${T("أقرب معلم")}: ${v("mark")}`, line,
     `📷 *${T("الطلب بالصور")}:*`, link].join("\n");
@@ -1815,7 +1818,7 @@ function showOrder(h){
   box.innerHTML = `<div class="oin">${own ? `<button class="obk" id="ordBack"><i aria-hidden="true">→</i> <span>طلباتي</span></button>` : ""}<img class="olg" src="images/logo/full.webp" alt="RAMEER">
     <div class="ohd"><div><small>رقم الطلب</small><b dir="ltr">R-${no}</b></div><div><small>التوصيل إلى</small><b>${C.name}</b></div><div><small>عدد القطع</small><b>${N}</b></div></div>
     ${L.map(({ p, n, c }) => `<div class="ol"><div class="ph" style="background-image:url(images/${p.photo || p.img})"><i>${n}</i></div><div><div class="nm">${esc(p.name)}</div>${p.items ? `<ul>${p.items.map(x => `<li>${esc(boxItem(x))}</li>`).join("")}</ul>` : ""}<div class="sub"><bdi>${T("العدد")}: ${n}</bdi> × <bdi>${money(c)}</bdi></div></div><b class="lt">${money(n * c)}</b></div>`).join("")}
-    <div class="sum"><div><span>قيمة السلة</span><span>${inJd(k) ? `<small>${jd(toJd(sum))}</small> ` : ""}<b>${money(sum)}</b></span></div><div><span>قيمة التوصيل</span>${D == null ? `<small>بنأكّدها على الواتساب</small>` : `<b>${feeText(k, D)}</b>`}</div><div class="all"><span>المجموع الكلي</span><span><b>${sumText(k, sum, D)}</b>${D == null ? ` <small>+ التوصيل</small>` : ""}</span></div></div>
+    <div class="sum"><div><span>قيمة السلة</span><span>${inJd(k) ? `<small>${jd(toJd(sum))}</small> ` : ""}<b>${money(sum)}</b></span></div><div><span>قيمة التوصيل</span>${D == null ? `<small>بنأكّدها على الواتساب</small>` : feeHtml(k, D)}</div><div class="all"><span>المجموع الكلي</span><span><b>${sumText(k, sum, D)}</b>${D == null ? ` <small>+ التوصيل</small>` : ""}</span></div></div>
     <p class="onote">الاسم والعنوان برسالة الواتساب</p></div>`;
   if (own) ordBack();
   box.scrollTop = 0;
