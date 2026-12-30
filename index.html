@@ -1302,6 +1302,17 @@ const LAYER = {
   lb:{ is:() => $("#lb").classList.contains("on"), set(o){ $("#lb").classList.toggle("on", o); } },
   info:{ is:() => document.body.classList.contains("infostep"), set(o){ const b = $("#bagBody"); if (o) b.dataset.y = b.scrollTop; document.body.classList.toggle("infostep", o); $("#closeBag span").textContent = o ? T("السلة") : outOf(); drawBag(); b.scrollTop = o ? 0 : +b.dataset.y || 0; } }
 };
+
+let here = { s:history.state, h:location.hash }, rising = false;
+const mark = () => { here = { s:history.state, h:location.hash }; };
+["pushState","replaceState"].forEach(k => { const f = history[k]; history[k] = function(){ f.apply(history, arguments); mark(); }; });
+const atHome = x => !x.h && !(x.s && (x.s.ov || x.s.in));
+addEventListener("popstate", () => { const was = here; mark(); if (!atHome(was) || !atHome(here)) return;
+  if (scrollY > 40){ rising = true; scrollTo({ top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } else history.back(); });
+addEventListener("scroll", () => { if (scrollY < 41) rising = false;
+  if (rising || scrollY < 240 || !atHome({ s:history.state, h:location.hash }) || (history.state && history.state.dn)) return;
+  history.scrollRestoration = "manual"; history.pushState({ ...history.state, dn:1 }, "", location.href); history.scrollRestoration = "auto"; }, { passive:true });
+["touchstart","wheel","keydown"].forEach(k => addEventListener(k, () => { rising = false; }, { passive:true }));
 function layer(k, o){
   const L = LAYER[k], st = history.state || {}; if (L.is() === o) return;
   L.set(o);
@@ -1567,6 +1578,11 @@ function openLb(p, i){
   l.querySelector(".lx").onclick = () => layer("lb", false); l.onclick = e => { if (e.target.tagName === "FIGURE") layer("lb", false); };
 }
 addEventListener("keydown", e => { if (e.key === "Escape") layer("lb", false); });
+
+$("#pv").addEventListener("click", e => { const d = e.target.closest("summary") && e.target.closest("details"); if (!d) return;
+  setTimeout(() => { if (!d.open) return; const v = $("#pv"), b = d.getBoundingClientRect(), bar = v.querySelector(".buy"), k = bar && bar.getBoundingClientRect();
+    const low = (k && k.top > innerHeight / 2 && k.top > b.top ? Math.min(k.top, innerHeight) : innerHeight) - 14, high = 68;
+    const y = Math.min(b.bottom - low, b.top - high); if (y > 0) v.scrollBy({ top:y, behavior:reduce ? "auto" : "smooth" }); }, 30); });
 function openProd(id){ if (location.hash !== "#p/" + id) history.pushState({in:1}, "", "#p/" + id); showProd(id); }
 function showProd(id){
   const p = byId(id); if (!p) return closeProd();
@@ -1608,7 +1624,9 @@ const info = JSON.parse(localStorage.getItem("rameer-info") || "{}");
 const pieces = n => EN ? n + (n === 1 ? " item" : " items") : n === 1 ? "قطعة وحدة" : n === 2 ? "قطعتين" : n + (n < 11 ? " قطع" : " قطعة");
 const more = () => {
   if (!document.body.classList.contains("pvopen")){ openBag(false); return go($("#shop")); }
-  addEventListener("popstate", () => { history.replaceState(null, "", location.pathname + location.search); closeProd(); go($("#shop")); }, { once:true }); openBag(false);
+  addEventListener("popstate", () => { // السلة تسكّرت، وبعدها صفحة المنتج، وبننزل على المنتجات
+    if (!(history.state && history.state.in)){ history.replaceState(null, "", location.pathname + location.search); closeProd(); return go($("#shop")); }
+    addEventListener("popstate", () => { closeProd(); requestAnimationFrame(() => go($("#shop"))); }, { once:true }); history.back(); }, { once:true }); openBag(false);
 };
 
 const PAIR = {
