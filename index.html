@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="bubbles-v7.js"></script>
+<script src="light-v3.js"></script>
 <script>
 /* اللغة: عربي دايماً إلا إذا الزبونة كبست EN. الترجمة كلها بملف en.js */
 try { if (localStorage.getItem("rameer-lang") === "en"){ document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; document.write('<script src="en.js"><\/script>'); } } catch (e) {}
@@ -1565,16 +1567,19 @@ function galHTML(p){
   const a = shots(p);
   return `<div class="gal${a.length>1?"":" one"}"><div class="gmain" id="gmain">${a.map(([u,c],i) => `<img src="${u}" alt="${esc(c)}" data-z="${i}"${i>1?' loading="lazy"':""}>`).join("")}</div>${a.length>1?`<div class="gth" id="gth">${a.map(([u,c],i) => `<button data-th="${i}" class="${i?"":"on"}" aria-label="${esc(c)}"><img src="${u}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>`;
 }
+const LIVE = new Set(["hyal","arbutin","retinol","vitc","nia10","nia5","toner","glycolic","pha","cleanser","sali","moist","oilcream","eye","sinoz","spfdry","spfinv","spfblem","bb","bbmatte","bbhydra","teatree","rosemary","deadsea","aroma","legacy"]);
 function wireGal(p){
   const m = $("#gmain"), im = [...m.children], th = [...document.querySelectorAll("[data-th]")];
   const go = i => m.scrollTo({ left: im[i].offsetLeft - im[0].offsetLeft, behavior: reduce ? "auto" : "smooth" });
   th.forEach(b => b.onclick = () => go(+b.dataset.th));
   m.onscroll = () => { const r = m.getBoundingClientRect().right; let k = 0, d = 1e9; im.forEach((e,i) => { const x = Math.abs(e.getBoundingClientRect().right - r); if (x < d) { d = x; k = i; } }); th.forEach((b,i) => b.classList.toggle("on", i===k)); };
   im.forEach((e,i) => e.onclick = () => openLb(p, i));
+  if (LIVE.has(p.id)) alive(m, p.id, {img:im[0]});
 }
 function openLb(p, i){
   const l = $("#lb"); l.innerHTML = `<div class="ls">${shots(p).map(([u,c]) => `<figure><img src="${u}" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div><button class="lx" aria-label="إغلاق">✕</button>`;
-  layer("lb", true); const s = l.firstChild; s.scrollLeft = -i * s.clientWidth; if (Math.abs(s.scrollLeft) < 2 && i) s.scrollLeft = s.children[i].offsetLeft;
+  layer("lb", true); if (LIVE.has(p.id)) alive(l.querySelector("figure"), p.id, {img:l.querySelector("figure img")});
+  const s = l.firstChild; s.scrollLeft = -i * s.clientWidth; if (Math.abs(s.scrollLeft) < 2 && i) s.scrollLeft = s.children[i].offsetLeft;
   l.querySelector(".lx").onclick = () => layer("lb", false); l.onclick = e => { if (e.target.tagName === "FIGURE") layer("lb", false); };
 }
 addEventListener("keydown", e => { if (e.key === "Escape") layer("lb", false); });
@@ -1847,6 +1852,8 @@ let tmr; function toast(s){ const el = $("#toast"); el.textContent = s; el.class
 cart = cart.filter(l => byId(l.id) && byId(l.id).price != null); save(false); route();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 });
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+aliveCards([...LIVE]); new MutationObserver(() => aliveCards([...LIVE])).observe($("#grid"), {childList:true});
 </script>
 </body>
 </html>
