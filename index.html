@@ -832,11 +832,13 @@ const TRIAL = location.protocol === "file:" || /^(localhost|127\.)/.test(locatio
 
 const DELIVERY = { jo:{ name:"الأردن", fee: 5, cheap:{ "عمّان":3 }, gov:["عمّان","إربد","الزرقاء","البلقاء","مادبا","جرش","عجلون","المفرق","الكرك","الطفيلة","معان","العقبة"] }, sy:{ name:"سوريا", fee: 0, was: 10, gov:["دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","درعا","السويداء","القنيطرة","دير الزور","الرقة","الحسكة"] } };
 const FEE_OK = true;
-const JOD = 0.71, jd = n => `\u2066${n}\u2069 ${T("د.أ")}`, toJd = n => Math.round(n * JOD);
+const JOD = 0.71, jd = n => `\u2066${n}\u2069 ${T("د.أ")}`, toJd = n => Math.round(n * JOD), cents = n => Math.round(n * 100) / 100;
+/* المنتج اللي سعره محدد بالدينار (jod) بينحسب بالزبط، والباقي بيتحوّل من الدولار لأقرب دينار */
+const jdSum = L => { let x = 0, r = 0; L.forEach(({ p, n, c }) => p.jod && c === p.price ? x += p.jod * n : r += c * n); return x + toJd(r); };
 
 const isFree = (k, D) => D === 0 && DELIVERY[k].was; // توصيل مجاني: السعر القديم مشطوب
 const feeHtml = (k, D) => isFree(k, D) ? `<span class="fr"><s>${money(DELIVERY[k].was)}</s> <b>مجاني</b></span>` : `<b>${feeText(k, D)}</b>`;
-const inJd = k => k === "jo", feeText = (k, D) => inJd(k) ? jd(D) : money(D), sumText = (k, sum, D) => inJd(k) ? jd(toJd(sum) + (D || 0)) : money(sum + (D || 0));
+const inJd = k => k === "jo", feeText = (k, D) => inJd(k) ? jd(D) : money(D), sumText = (k, L, D) => inJd(k) ? jd(jdSum(L) + (D || 0)) : money(L.reduce((s, l) => s + l.n * l.c, 0) + (D || 0));
 /* undefined: لسا ما اختارت · null: لسا ما تأكدت القيمة · رقم: قيمة التوصيل */
 const feeOf = (k, g) => { const c = DELIVERY[k]; if (!c) return undefined; if (!FEE_OK) return null; return c.cheap ? (g ? c.cheap[g] ?? c.fee : undefined) : c.fee; };
 /* ================= الإنجليزي ================= */
@@ -963,19 +965,19 @@ const PRODUCTS = [
    feats:["ترطيب قوي ومظهر مضوّي","بيوحّد لون البشرة","تغطية خفيفة لمتوسطة","حماية من أشعة UVA و UVB"],
    specs:["4D Hyaluronic Acid","Ceramide Complex","SPF 50+","Light to Medium","40 ml"]},
   
-  {id:"teatree", type:"body", img:"oriental/teatree.jpg", price:5, brand:"Oriental Nuts",
+  {id:"teatree", type:"body", img:"oriental/teatree.jpg", price:6.5, jod:4.5, brand:"Oriental Nuts",
    name:"صابون شجرة الشاي", en:"Tea Tree Soap",
    desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بزيت شجرة الشاي وزبدة الشيا وملح البحر الميت.", feats:[], specs:[]},
-  {id:"rosemary", type:"body", img:"oriental/rosemary.jpg", price:5, brand:"Oriental Nuts",
+  {id:"rosemary", type:"body", img:"oriental/rosemary.jpg", price:6.5, jod:4.5, brand:"Oriental Nuts",
    name:"صابون إكليل الجبل", en:"Rosemary Soap",
    desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بأوراق إكليل الجبل وزيته. للجسم والوجه وفروة الرأس.", feats:[], specs:[]},
-  {id:"deadsea", type:"body", img:"oriental/deadsea.jpg", price:5, brand:"Oriental Nuts",
+  {id:"deadsea", type:"body", img:"oriental/deadsea.jpg", price:6.5, jod:4.5, brand:"Oriental Nuts",
    name:"صابون البحر الميت", en:"Dead Sea Soap",
    desc:"صابون طبيعي مصنوع يدوياً بالطريقة الباردة، بطين البحر الميت وملحه وزبدة المانجا.", feats:[], specs:[]},
-  {id:"aroma", type:"body", img:"oriental/aroma.jpg", price:5, brand:"Oriental Nuts",
+  {id:"aroma", type:"body", img:"oriental/aroma.jpg", price:8.5, jod:6, brand:"Oriental Nuts",
    name:"زبدة الجسم Aroma", en:"Aroma Body Butter",
    desc:"زبدة جسم نباتية خفيفة، تمتصها البشرة بسرعة، برائحة الفانيلا والجيرانيوم والكينا.", feats:[], specs:[]},
-  {id:"legacy", type:"body", img:"oriental/legacy.jpg", price:5, brand:"Oriental Nuts",
+  {id:"legacy", type:"body", img:"oriental/legacy.jpg", price:13, jod:9, brand:"Oriental Nuts",
    name:"زبدة الجسم Legacy", en:"Legacy Body Butter",
    desc:"زبدة جسم نباتية غنية للبشرة الجافة، بزبدة الشيا والكاكاو وزيت الأرجان.", feats:[], specs:[]}
 ];
@@ -1097,7 +1099,7 @@ const INFO = {
   how:SPF_HOW, skin:"لكل أنواع البشرة، وخصوصاً اللي فيها بقع.", warn:SPF_WARN}
 };
 const $ = s => document.querySelector(s);
-const money = n => n == null ? T("السعر قريباً") : `\u2066${CONFIG.currency}${n}\u2069`;
+const money = n => n == null ? T("السعر قريباً") : `\u2066${CONFIG.currency}${Number.isInteger(cents(n)) ? cents(n) : cents(n).toFixed(2)}\u2069`;
 function byId(id){ return PRODUCTS.find(p => p.id === id); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1167,7 +1169,7 @@ requestAnimationFrame(tick);
 let cart = JSON.parse(localStorage.getItem("rameer-trial-cart") || "[]");
 
 const count = () => cart.reduce((s, l) => s + l.qty, 0);
-const total = () => cart.reduce((s, l) => s + l.qty * byId(l.id).price, 0);
+const total = () => cents(cart.reduce((s, l) => s + l.qty * byId(l.id).price, 0)), lines = () => cart.map(l => ({ p:byId(l.id), n:l.qty, c:byId(l.id).price }));
 function save(bump){
   localStorage.setItem("rameer-trial-cart", JSON.stringify(cart));
   const bd = $("#badge"), b2 = $("#pvBag .badge"); [bd, b2].forEach(b => { b.textContent = count(); b.classList.toggle("zero", !count()); });
@@ -1219,7 +1221,9 @@ const BOXES = [
    desc:"خطوتان لجسم ناعم ومرطّب: صابون لطيف بطين البحر الميت، ثم زبدة غنية للبشرة الجافة.",
    items:[["deadsea","أثناء الاستحمام: بلّليها، ودلّكي بها جسمك بلطف حتى تتكوّن الرغوة، ثم اشطفيه جيداً."],["legacy","بعد الاستحمام: دلّكيها بلطف على جسمك، وركّزي على المناطق الأكثر جفافاً."]]}
 ];
-BOXES.forEach(b => { b.price = b.items.reduce((s,[id]) => s + byId(id).price, 0); }); 
+
+const BOX_PRICE = { "box-oily":44, "box-dry":42, "box-spots":43, "box-body":19 };
+BOXES.forEach(b => { const I = b.items.map(([id]) => byId(id)); b.price = BOX_PRICE[b.id]; if (I.every(p => p.jod)) b.jod = I.reduce((s, p) => s + p.jod, 0); });
 PRODUCTS.push(...BOXES);
 cart = cart.filter(l => { const p = byId(l.id); return p && p.price != null; });
 /* keeps the plus of "SPF 50+" on its right side inside Arabic text */
@@ -1699,7 +1703,7 @@ function drawBag(){
 }
 
 let areasAsked = false;
-function loadAreas(){ if (areasAsked) return; areasAsked = true; const e = document.createElement("script"); e.src = "areas.js"; e.onerror = () => { areasAsked = false; e.remove(); }; document.head.append(e); }
+function loadAreas(){ if (areasAsked) return; areasAsked = true; const e = document.createElement("script"); e.src = "areas-v2.js"; e.onerror = () => { areasAsked = false; e.remove(); }; document.head.append(e); }
 const areasOf = g => ((window.AREAS || {})[g] || []).map(([a, e]) => EN ? [a, e || T(a), a] : [a, a, e || ""]);
 const plain = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670'’‘`ʿʾ]/g, "").replace(/ة/g, "ه").replace(/[ىی]/g, "ي").replace(/[-\s]+/g, " ").trim();
 const bare = x => x.replace(/(^| )(ال|al |el |ad |ar |as |at |az |an )(?=\S)/g, "$1");
@@ -1764,9 +1768,9 @@ function drawInfo(body){
     <div class="sum" id="isum" aria-live="polite"></div>
     <button class="send" id="send">تأكيد الطلب عبر الواتساب</button>`;
   const bill = () => { const D = feeOf(info.country, info.gov), wait = D === undefined, ask = C ? "اختاري المحافظة" : "اختاري البلد";
-    $("#isum").innerHTML = `<div><span>قيمة السلة</span><span>${inJd(info.country) ? `<small>${jd(toJd(total()))}</small> ` : ""}<b>${money(total())}</b></span></div>
+    $("#isum").innerHTML = `<div><span>قيمة السلة</span><span>${inJd(info.country) ? `<small>${jd(jdSum(lines()))}</small> ` : ""}<b>${money(total())}</b></span></div>
       <div><span>قيمة التوصيل</span>${wait ? `<small>${ask}</small>` : D === null ? `<small>نؤكّدها لكِ عبر الواتساب</small>` : feeHtml(info.country, D)}</div>
-      <div class="all"><span>المجموع الكلي</span>${wait ? `<small>بعد ${C ? "اختيار المحافظة" : "اختيار البلد"}</small>` : `<span><b>${sumText(info.country, total(), D)}</b>${D === null ? ` <small>+ التوصيل</small>` : ""}</span>`}</div>`; };
+      <div class="all"><span>المجموع الكلي</span>${wait ? `<small>بعد ${C ? "اختيار المحافظة" : "اختيار البلد"}</small>` : `<span><b>${sumText(info.country, lines(), D)}</b>${D === null ? ` <small>+ التوصيل</small>` : ""}</span>`}</div>`; };
   bill();
   body.querySelectorAll("input").forEach(f => f.addEventListener("input", () => f.classList.remove("bad"))); // الأحمر بيروح أول ما تكتب
   loadAreas(); drawNote(false);
@@ -1796,10 +1800,10 @@ function msg(){
   const items = cart.map((l, i) => { const p = byId(l.id);
     return `*${i + 1}. ${p.name}*${l.opt ? `\n${T("النوع")}: ${l.opt}` : ""}${p.items ? p.items.map(x => "\n• " + boxItem(x)).join("") : ""}\n${T("العدد")}: ${l.qty} × ${money(p.price)} = *${money(p.price * l.qty)}*`; });
   // رابط الطلب بالصور: فيه المنتجات والعدد والبلد بس. الاسم والرقم والعنوان بيضلوا بالرسالة
-  const link = `${TRIAL ? location.origin + location.pathname : "https://rameer-skincare.github.io/"}#o/${no}/${info.country}/${D == null ? "x" : D * 100}/${cart.map(l => [l.id, l.qty, byId(l.id).price * 100].join(".")).join("/")}`;
+  const link = `${TRIAL ? location.origin + location.pathname : "https://rameer-skincare.github.io/"}#o/${no}/${info.country}/${D == null ? "x" : D * 100}/${cart.map(l => [l.id, l.qty, Math.round(byId(l.id).price * 100)].join(".")).join("/")}`;
   return [`🌿 *${T("طلب جديد")} | RAMEER*`, `${T("رقم الطلب")}: R-${no}`, "",
     `🛍️ *${T("المنتجات")}* (${pieces(count())})`, "", items.join("\n\n"), line,
-    `💰 *${T("الحساب")}*`, `${T("قيمة السلة")}: ${money(total())}${inJd(info.country) ? ` (${jd(toJd(total()))})` : ""}`, `${T("التوصيل إلى")} ${T(C.name)}: ${D == null ? T("نؤكّدها لكِ عبر الواتساب") : isFree(info.country, D) ? `~${CONFIG.currency}${C.was}~ ${T("مجاني")}` : feeText(info.country, D)}`, `*${T("المجموع الكلي")}: ${sumText(info.country, total(), D)}*${D == null ? ` (${T("بدون التوصيل")})` : ""}`, line,
+    `💰 *${T("الحساب")}*`, `${T("قيمة السلة")}: ${money(total())}${inJd(info.country) ? ` (${jd(jdSum(lines()))})` : ""}`, `${T("التوصيل إلى")} ${T(C.name)}: ${D == null ? T("نؤكّدها لكِ عبر الواتساب") : isFree(info.country, D) ? `~${CONFIG.currency}${C.was}~ ${T("مجاني")}` : feeText(info.country, D)}`, `*${T("المجموع الكلي")}: ${sumText(info.country, lines(), D)}*${D == null ? ` (${T("بدون التوصيل")})` : ""}`, line,
     `👤 *${T("معلومات التواصل")}*`, `${T("الاسم")}: ${v("name")}`, `${T("الهاتف")}: ${phone}`, "",
     `📍 *${T("عنوان التوصيل")}*`, `${T(C.name)}${EN ? ", " : "، "}${T(v("gov"))}`, `${T("المنطقة")}: ${v("area")}`, ...(v("note") ? [`${T("ملاحظات")}: ${v("note")}`] : []), `${T("أقرب معلم")}: ${v("mark")}`, line,
     `📷 *${T("الطلب بالصور")}:*`, link].join("\n");
@@ -1809,14 +1813,14 @@ const myOrders = () => { try { const a = JSON.parse(localStorage.getItem("rameer
 const keepOrder = l => localStorage.setItem("rameer-orders", JSON.stringify([{ l, t:Date.now() }, ...myOrders().filter(o => o.l !== l)].slice(0, 30)));
 const readOrder = h => { const m = String(h).match(/^#o\/(\d{4}-\d{4})\/(jo|sy)\/(x|\d{1,5})\/([\w.\/-]+)$/);
   const L = m ? m[4].split("/").map(x => x.match(/^([\w-]+)\.([1-9]\d?)\.(\d{1,6})$/)).filter(x => x && byId(x[1])).map(x => ({ p:byId(x[1]), n:+x[2], c:x[3] / 100 })) : [];
-  return L.length ? { no:m[1], k:m[2], D:m[3] === "x" ? null : m[3] / 100, L, n:L.reduce((a, l) => a + l.n, 0), sum:L.reduce((a, l) => a + l.n * l.c, 0) } : null; };
+  return L.length ? { no:m[1], k:m[2], D:m[3] === "x" ? null : m[3] / 100, L, n:L.reduce((a, l) => a + l.n, 0), sum:cents(L.reduce((a, l) => a + l.n * l.c, 0)) } : null; };
 const ordBack = () => { $("#ordBack").onclick = () => { if (history.state && history.state.in) return history.back(); history.replaceState(null, "", location.pathname + location.search); route(); }; };
 function showOrders(){
   const box = $("#ord"), A = myOrders().map(o => ({ ...o, o:readOrder(o.l) })).filter(x => x.o), z = n => String(n).padStart(2, "0");
   document.body.classList.add("ordopen");
   box.innerHTML = `<div class="oin mine"><button class="obk" id="ordBack"><i aria-hidden="true">→</i> <span>الصفحة الرئيسية</span></button><h2>طلباتي</h2>
     ${A.map(({ t, o }, i) => { const d = new Date(t); return `<button class="mo" data-o="${i}"><span class="mp">${o.L.slice(0, 3).map(({ p }) => `<i style="background-image:url(images/${p.photo || p.img})"></i>`).join("")}</span>
-      <span class="mt"><b dir="ltr">R-${o.no}</b><small><bdi>${z(d.getDate())}/${z(d.getMonth() + 1)}/${d.getFullYear()}</bdi> · <bdi>${pieces(o.n)}</bdi></small></span><b class="ms">${sumText(o.k, o.sum, o.D)}</b></button>`; }).join("")}
+      <span class="mt"><b dir="ltr">R-${o.no}</b><small><bdi>${z(d.getDate())}/${z(d.getMonth() + 1)}/${d.getFullYear()}</bdi> · <bdi>${pieces(o.n)}</bdi></small></span><b class="ms">${sumText(o.k, o.L, o.D)}</b></button>`; }).join("")}
     ${A.length ? "" : `<p class="onote">لا توجد طلبات بعد</p>`}</div>`;
   ordBack(); box.scrollTop = 0;
   box.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { history.pushState({ in:1 }, "", A[b.dataset.o].l); route(); });
@@ -1829,7 +1833,7 @@ function showOrder(h){
   box.innerHTML = `<div class="oin">${own ? `<button class="obk" id="ordBack"><i aria-hidden="true">→</i> <span>طلباتي</span></button>` : ""}<img class="olg" src="images/logo/full.webp" alt="RAMEER">
     <div class="ohd"><div><small>رقم الطلب</small><b dir="ltr">R-${no}</b></div><div><small>التوصيل إلى</small><b>${C.name}</b></div><div><small>عدد القطع</small><b>${N}</b></div></div>
     ${L.map(({ p, n, c }) => `<div class="ol"><div class="ph" style="background-image:url(images/${p.photo || p.img})"><i>${n}</i></div><div><div class="nm">${esc(p.name)}</div>${p.items ? `<ul>${p.items.map(x => `<li>${esc(boxItem(x))}</li>`).join("")}</ul>` : ""}<div class="sub"><bdi>${T("العدد")}: ${n}</bdi> × <bdi>${money(c)}</bdi></div></div><b class="lt">${money(n * c)}</b></div>`).join("")}
-    <div class="sum"><div><span>قيمة السلة</span><span>${inJd(k) ? `<small>${jd(toJd(sum))}</small> ` : ""}<b>${money(sum)}</b></span></div><div><span>قيمة التوصيل</span>${D == null ? `<small>نؤكّدها لكِ عبر الواتساب</small>` : feeHtml(k, D)}</div><div class="all"><span>المجموع الكلي</span><span><b>${sumText(k, sum, D)}</b>${D == null ? ` <small>+ التوصيل</small>` : ""}</span></div></div>
+    <div class="sum"><div><span>قيمة السلة</span><span>${inJd(k) ? `<small>${jd(jdSum(L))}</small> ` : ""}<b>${money(sum)}</b></span></div><div><span>قيمة التوصيل</span>${D == null ? `<small>نؤكّدها لكِ عبر الواتساب</small>` : feeHtml(k, D)}</div><div class="all"><span>المجموع الكلي</span><span><b>${sumText(k, L, D)}</b>${D == null ? ` <small>+ التوصيل</small>` : ""}</span></div></div>
     <p class="onote">الاسم والعنوان في رسالة الواتساب</p></div>`;
   if (own) ordBack();
   box.scrollTop = 0;
